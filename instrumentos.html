@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Estación meteorológica: instrumentos análogos y actuales, a qué altura se instalan y cómo se leen. Ficha 1: garita y termómetros.">
+<title>Estación meteorológica · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica</p>
+  <h1>Instrumentos de medición</h1>
+  <p class="lead">Un dato mal medido lleva a una mala decisión de riego, de siembra o de protección contra heladas. En cada ficha verás el instrumento análogo, su versión actual, dónde se instala y cómo se lee.</p>
+  <ol class="index">
+    <li class="live"><a href="#garita">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li>4. Anemómetro y veleta</li>
+    <li>5. Radiación y brillo solar</li>
+    <li>6. Barómetro y barógrafo</li>
+    <li>7. Tanque evaporímetro</li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="garita">
+  <h2>1. La garita: dónde se mide la temperatura del aire</h2>
+  <p class="sec-lead">Los termómetros de una estación se guardan dentro de un abrigo, la <a href="glosario.html#garita-meteorologica">garita meteorológica</a> (en inglés, <em>Stevenson screen</em>). Sirve para reducir efectos del entorno, como la topografía y las sombras, que pueden sesgar las lecturas.</p>
+  <div class="duo">
+    <div class="card" id="garitaCard">
+      <svg id="garitaSvg" viewBox="0 0 320 340" role="img" aria-label="Esquema de una garita meteorológica sobre patas, con una regla de altura y la franja de 1.25 a 2.00 metros">
+        <rect id="band" x="52" y="70" width="252" height="90" fill="var(--s3)" opacity=".16"/>
+        <text x="300" y="84" text-anchor="end">franja 1.25 a 2.00 m</text>
+        <rect x="0" y="310" width="320" height="30" fill="var(--ground)"/>
+        <g id="ruler"></g>
+        <line id="leg1" x1="140" x2="128" y2="310" stroke="var(--wood2)" stroke-width="7"/>
+        <line id="leg2" x1="220" x2="232" y2="310" stroke="var(--wood2)" stroke-width="7"/>
+        <g id="box">
+          <rect x="130" y="-38" width="100" height="76" fill="var(--page)" stroke="var(--wood2)" stroke-width="3"/>
+          <!-- interior -->
+          <g aria-hidden="true">
+            <rect x="162" y="-28" width="7" height="48" rx="3.5" fill="var(--wood)" stroke="var(--ink2)"/>
+            <rect x="164" y="-8" width="3" height="28" fill="var(--alc)"/><circle cx="165.500" cy="22" r="5" fill="var(--alc)"/>
+            <path d="M190 -22 V14 q7 12 14 0 V-22" fill="none" stroke="var(--ink2)" stroke-width="5"/>
+            <path d="M190 -4 V14 q7 12 14 0 V-10" fill="none" stroke="var(--hg)" stroke-width="3"/>
+          </g>
+          <g id="door">
+            <rect x="130" y="-38" width="100" height="76" fill="var(--wood)" stroke="var(--wood2)" stroke-width="3"/>
+            <path d="M136 -28H224M136 -18H224M136 -8H224M136 2H224M136 12H224M136 22H224M136 30H224" stroke="var(--wood2)" stroke-width="4"/>
+          </g>
+          <path d="M120 -38 L130 -50 H230 L240 -38 Z" fill="var(--wood)" stroke="var(--wood2)" stroke-width="3"/>
+          <line x1="52" x2="128" y1="0" y2="0" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 4"/>
+        </g>
+        <text id="hLabel" x="58" y="0" style="fill:var(--ink);font-weight:700"></text>
+      </svg>
+      <p style="text-align:center"><button type="button" id="doorBtn" aria-pressed="false">Abrir la puerta</button></p>
+      <p class="src" style="text-align:center">Esquema propio, no está a escala en el ancho ni en el tamaño de los termómetros.</p>
+    </div>
+    <div class="card">
+      <h3>¿A qué altura?</h3>
+      <p>La temperatura del aire en superficie es la que se mide <strong>entre 1.25 y 2 m</strong> sobre el suelo, y es distinta de la temperatura del suelo. La helada se define con la temperatura dentro de la garita en ese rango. Goyal indica 2 m como nivel reglamentario de las casetas de observación.</p>
+      <div class="ctl">
+        <label for="height">Mueve la altura del termómetro: <span id="hVal"></span></label>
+        <input type="range" id="height" min="0.5" max="2.4" step="0.05" value="1.5">
+      </div>
+      <p class="verdict" id="hVerdict" aria-live="polite"></p>
+      <p class="src">Una investigación dentro de un cultivo puede necesitar otras alturas. Las mediciones agrometeorológicas no siempre siguen los estándares de la OMM, aunque Lalić recomienda usar sensores que los cumplan cuando se recogen datos de forma continua.</p>
+      <p class="src">Fuentes: Goyal y Ramírez, p. 66 y 76; Lalić et al. (2018), p. 161 y 257; lecciones en inglés, diapositiva 46.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lectura">
+  <h2>Un mismo día, dos formas de medirlo</h2>
+  <p class="sec-lead">Pulsa «Reproducir» y mira qué registra cada instrumento. El día es un <strong>ejemplo inventado para practicar</strong>: no son datos de una estación.</p>
+  <div class="card">
+    <div class="controls">
+      <button type="button" class="primary" id="playBtn">▶ Reproducir</button>
+      <div class="grow"><label for="time">Hora: <strong id="timeVal"></strong></label><input type="range" id="time" min="0" max="24" step="0.25" value="0"></div>
+      <button type="button" id="resetBtn">🧲 Reiniciar índices</button>
+    </div>
+  </div>
+  <div class="duo" style="margin-top:16px">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <h3>Termómetro de Six (máximas y mínimas)</h3>
+      <svg id="six" viewBox="0 0 280 440" role="img" aria-label="Termómetro de Six animado"></svg>
+      <div class="readout" aria-live="off">
+        <div><span>Actual</span><strong id="aNow"></strong></div>
+        <div><span>Mínima</span><strong id="aMin"></strong></div>
+        <div><span>Máxima</span><strong id="aMax"></strong></div>
+      </div>
+      <p><strong>Cómo funciona.</strong> Es un tubo de vidrio en U con una escala en cada brazo. El alcohol del brazo de la mínima se dilata y se contrae con la temperatura y desplaza el mercurio. El mercurio empuja dos índices, que se quedan en el punto más extremo al que llegaron.</p>
+      <p><strong>Cómo se lee.</strong></p>
+      <ul class="clean">
+        <li><strong>Temperatura actual:</strong> el nivel del mercurio, igual en los dos brazos.</li>
+        <li><strong>Mínima y máxima:</strong> el extremo del índice que toca el mercurio, que en este dibujo es el inferior.</li>
+        <li><strong>Ojo:</strong> la escala del brazo izquierdo está al revés: los grados aumentan hacia abajo.</li>
+        <li><strong>Después de anotar:</strong> se bajan los índices hasta el mercurio con un imán pequeño, normalmente cada 24 horas.</li>
+      </ul>
+      <p class="src">Fuentes: lecciones en inglés, diapositivas 47 a 50; Lalić et al. (2018), p. 256. Dibujo propio con una escala recortada, de −5 a 35 °C.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Actual</span>
+      <h3>Sensor electrónico y registrador de datos</h3>
+      <svg viewBox="0 0 300 190" role="img" aria-label="Sensor dentro de un protector de radiación, conectado por cable a un registrador de datos">
+        <g fill="var(--wood)" stroke="var(--wood2)" stroke-width="2">
+          <path d="M34 36 Q70 16 106 36 Z"/><path d="M30 54 Q70 36 110 54 Z"/><path d="M30 72 Q70 54 110 72 Z"/><path d="M30 90 Q70 72 110 90 Z"/><path d="M30 108 Q70 90 110 108 Z"/>
+        </g>
+        <rect x="66" y="108" width="8" height="70" fill="var(--wood2)"/>
+        <rect x="65" y="56" width="10" height="40" rx="4" fill="var(--hg)"/>
+        <path class="flow" d="M75 96 C120 150 150 150 180 110" fill="none" stroke="var(--s1)" stroke-width="3"/>
+        <rect x="180" y="62" width="100" height="78" rx="8" fill="var(--page)" stroke="var(--ink2)" stroke-width="2"/>
+        <rect x="190" y="74" width="80" height="32" rx="4" fill="var(--grid)"/>
+        <text id="lcd" x="230" y="96" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700"></text>
+        <text x="230" y="127" text-anchor="middle">registrador</text>
+        <text x="70" y="14" text-anchor="middle">protector de radiación</text>
+        <text x="148" y="170" text-anchor="middle">señal eléctrica</text>
+      </svg>
+      <div class="readout">
+        <div><span>Actual</span><strong id="dNow"></strong></div>
+        <div><span>Mínima</span><strong id="dMin"></strong></div>
+        <div><span>Máxima</span><strong id="dMax"></strong></div>
+      </div>
+      <p><strong>Cómo funciona.</strong> La señal eléctrica del sensor se digitaliza, se guarda y puede enviarse a distancia, sin que un observador tenga que leer el instrumento. La estación necesita energía: red, batería o panel solar.</p>
+      <ul class="clean">
+        <li><strong>Sensor:</strong> los de resistencia de platino (Pt100, Pt500, Pt1000) son, según Lalić, mejor opción que los termistores NTC, que son muy baratos.</li>
+        <li><strong>Rango y exactitud:</strong> un rango común es de −40 a +60 °C. La exactitud debe ser de 0.5 °C o mejor, idealmente 0.1 °C.</li>
+        <li><strong>Protección:</strong> va dentro de un protector contra la radiación solar directa, casi siempre sin ventilación forzada. A menudo comparte carcasa con el sensor de humedad.</li>
+      </ul>
+      <figure>
+        <img src="img/lalic-fig-13-5.png" alt="Dos protectores pasivos de radiación para sensores de temperatura y humedad: a la izquierda, uno montado en un brazo horizontal; a la derecha, uno cilíndrico de muchos platos">
+        <figcaption>Protectores pasivos de radiación para sensores de temperatura y humedad. Figura 13.5 de Lalić et al. (2018), <em>Agricultural Meteorology and Climatology</em>, p. 264, Firenze University Press. Fuentes de las fotos: Pacher (izquierda) y BOKU-Met (derecha). El libro declara licencias Creative Commons (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">BY-NC-ND 4.0</a> y BY 4.0). Imagen sin modificaciones, recortada de la página, con fines educativos no comerciales.</figcaption>
+      </figure>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 256, 263 y 264. Dibujo del esquema: propio.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Si solo miras tres veces al día</h3>
+    <p>En las estaciones con observador, según las normas de la OMM, los sensores se leen a las 7, 14 y 21 horas locales. La tabla se llena a medida que avanza el día.</p>
+    <table>
+      <thead><tr><th>Lectura</th><th>7:00</th><th>14:00</th><th>21:00</th></tr></thead>
+      <tbody><tr><th>Temperatura (°C)</th><td id="o7">–</td><td id="o14">–</td><td id="o21">–</td></tr></tbody>
+    </table>
+    <p id="obsNote" style="margin-top:10px" aria-live="polite"></p>
+    <p class="src">Horario: Lalić et al. (2018), p. 255.</p>
+  </div>
+</section>
+
+<section id="taller">
+  <h2>Taller: lee el termómetro</h2>
+  <p class="sec-lead">Eres quien hace la lectura de la mañana en la finca. Anota los tres valores antes de bajar los índices. Se acepta un margen de 0.5 °C y puedes escribir decimales con punto o con coma.</p>
+  <div class="duo">
+    <div class="card"><svg id="quizSix" viewBox="0 0 280 440" role="img" aria-label="Termómetro de Six con una lectura para resolver"></svg></div>
+    <div class="card">
+      <form id="quiz" autocomplete="off">
+        <div class="q"><label for="qNow">Temperatura actual (°C)</label><input id="qNow" inputmode="decimal"></div>
+        <div class="q"><label for="qMin">Temperatura mínima (°C)</label><input id="qMin" inputmode="decimal"></div>
+        <div class="q"><label for="qMax">Temperatura máxima (°C)</label><input id="qMax" inputmode="decimal"></div>
+        <div class="q"><label for="qAmp">Amplitud térmica: máxima − mínima (°C)</label><input id="qAmp" inputmode="decimal"></div>
+        <div class="q"><label for="qMean">Media diaria: (máxima + mínima) / 2 (°C)</label><input id="qMean" inputmode="decimal"></div>
+        <div class="controls">
+          <button type="submit" class="primary">Comprobar</button>
+          <button type="button" id="newQ">Otra lectura</button>
+          <button type="button" id="solve">Ver respuesta</button>
+        </div>
+        <p id="feedback" aria-live="polite"></p>
+      </form>
+      <p class="src">La media con la máxima y la mínima es una de las formas de calcular el promedio diario; la otra usa las lecturas de cada hora (Goyal y Ramírez, p. 277). Las lecturas del taller se generan al azar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Sol directo:</strong> el sensor de temperatura necesita un protector contra la radiación (Lalić, p. 264).</li>
+      <li><strong>Entorno:</strong> la topografía y las sombras pueden sesgar las lecturas (lecciones en inglés, diapositiva 46).</li>
+      <li><strong>Mantenimiento:</strong> en las estaciones agrícolas es frecuente que casi no se calibren los sensores, que no se revise si los datos son creíbles y que no se limpien los equipos (Lalić, p. 262).</li>
+      <li><strong>Tapas del sensor:</strong> acumulan polvo, agroquímicos y humedad, y crean un microclima propio que distorsiona las medidas, sobre todo la humedad relativa. Hay que cambiarlas con frecuencia (Lalić, p. 265).</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Lalić, Eitzinger, Dalla Marta, Orlandini, Firanj Sremac y Pacher (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. ISBN 978-88-6453-795-5. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. Lecciones en inglés <em>Principles of Agroclimatology.</em></p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function f1(v) { return v.toFixed(1); }
+
+  /* ---------- garita ---------- */
+  var GROUND = 310, PXM = 120;
+  function yH(m) { return GROUND - m * PXM; }
+  var r = '<line x1="46" x2="46" y1="' + yH(2.5) + '" y2="' + GROUND + '" stroke="var(--axis)" stroke-width="2"/>';
+  for (var m = 0; m <= 2.5; m += 0.5) r += '<line x1="40" x2="46" y1="' + yH(m) + '" y2="' + yH(m) + '" stroke="var(--axis)" stroke-width="2"/><text x="36" y="' + (yH(m) + 4) + '" text-anchor="end">' + m.toFixed(1) + '</text>';
+  $('ruler').innerHTML = r + '<text x="8" y="' + (yH(2.5) - 8) + '">metros</text>';
+  $('band').setAttribute('y', yH(2)); $('band').setAttribute('height', 0.75 * PXM);
+  function setHeight() {
+    var h = parseFloat($('height').value), y = yH(h);
+    $('box').setAttribute('transform', 'translate(0 ' + y + ')');
+    var bottom = Math.min(y + 38, GROUND);
+    ['leg1', 'leg2'].forEach(function (id) { $(id).setAttribute('y1', bottom); });
+    $('hLabel').setAttribute('y', y - 6); $('hLabel').textContent = h.toFixed(2) + ' m';
+    $('hVal').textContent = h.toFixed(2) + ' m';
+    var v = $('hVerdict'), ok = h >= 1.25 - 1e-9 && h <= 2 + 1e-9;
+    v.className = 'verdict' + (ok ? '' : ' bad');
+    v.textContent = ok ? 'Dentro del rango: es la altura de la temperatura del aire en superficie.'
+      : (h < 1.25 ? 'Por debajo del rango. Este dato no corresponde a la temperatura del aire en superficie como la define una estación.'
+                  : 'Por encima del rango. Este dato no corresponde a la temperatura del aire en superficie como la define una estación.');
+  }
+  $('height').addEventListener('input', setHeight); setHeight();
+  $('doorBtn').addEventListener('click', function () {
+    var open = $('garitaCard').classList.toggle('open');
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Cerrar la puerta' : 'Abrir la puerta';
+  });
+
+  /* ---------- termometro de Six ---------- */
+  var LO = -5, HI = 35, TOP = 70, BOT = 350;
+  function yR(t) { return BOT - (t - LO) / (HI - LO) * (BOT - TOP); } // brazo de maxima: sube con T
+  function yL(t) { return TOP + (t - LO) / (HI - LO) * (BOT - TOP); } // brazo de minima: escala invertida
+  function drawSix(svg, now, min, max) {
+    var s = '<rect x="20" y="8" width="240" height="424" rx="18" fill="var(--page)" stroke="var(--border)"/>';
+    [[95, yL, 1], [185, yR, -1]].forEach(function (a) {
+      var x = a[0], y = a[1], side = a[2];
+      for (var t = LO; t <= HI; t++) {
+        var big = t % 5 === 0, len = big ? 14 : 7;
+        var x1 = x - side * 11, x2 = x1 - side * len;
+        s += '<line x1="' + x1 + '" x2="' + x2 + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--axis)" stroke-width="' + (big ? 1.6 : 1) + '"/>';
+        if (big) s += '<text x="' + (x2 - side * 4) + '" y="' + (y(t) + 4) + '" text-anchor="' + (side === 1 ? 'end' : 'start') + '">' + t + '</text>';
+      }
+    });
+    var tube = 'M95 56 V366 C95 412 185 412 185 366 V56';
+    s += '<path d="' + tube + '" fill="none" stroke="var(--axis)" stroke-width="18" stroke-linecap="round"/>';
+    s += '<path d="' + tube + '" fill="none" stroke="var(--surface)" stroke-width="14" stroke-linecap="round"/>';
+    // alcohol sobre el mercurio
+    s += '<path d="M95 56 V' + yL(now) + '" stroke="var(--alc)" stroke-width="8" opacity=".45" fill="none"/>';
+    s += '<path d="M185 76 V' + yR(now) + '" stroke="var(--alc)" stroke-width="8" opacity=".45" fill="none"/>';
+    // mercurio
+    s += '<path d="M95 ' + yL(now) + ' V366 C95 412 185 412 185 366 V' + yR(now) + '" fill="none" stroke="var(--hg)" stroke-width="10"/>';
+    // bulbos
+    s += '<rect x="82" y="34" width="26" height="30" rx="12" fill="var(--alc)" opacity=".7"/>';
+    s += '<rect x="172" y="34" width="26" height="42" rx="12" fill="var(--surface)" stroke="var(--axis)"/>';
+    s += '<rect x="176" y="58" width="18" height="14" rx="6" fill="var(--alc)" opacity=".45"/>';
+    // indices: el extremo inferior marca la lectura
+    s += '<rect x="91" y="' + (yL(min) - 15) + '" width="8" height="15" rx="2" fill="var(--s1)" stroke="var(--ink)" stroke-width="1"/>';
+    s += '<rect x="181" y="' + (yR(max) - 15) + '" width="8" height="15" rx="2" fill="var(--s2)" stroke="var(--ink)" stroke-width="1"/>';
+    s += '<text x="68" y="28" text-anchor="middle" style="font-weight:700">MÍN</text><text x="212" y="28" text-anchor="middle" style="font-weight:700">MÁX</text>';
+    s += '<text x="140" y="428" text-anchor="middle">°C</text>';
+    svg.innerHTML = s;
+  }
+
+  /* ---------- simulador ---------- */
+  // dia de ejemplo inventado, un valor por hora de 0 a 24
+  var DAY = [11, 10.2, 9.6, 9, 8.5, 8, 8.4, 10, 12.5, 14.5, 16.5, 18, 19.2, 20, 19.6, 18.5, 17, 15.8, 14.5, 13.6, 13, 12.4, 12, 11.5, 11.2];
+  function temp(h) { var i = Math.floor(h); if (i >= 24) return DAY[24]; return DAY[i] + (DAY[i + 1] - DAY[i]) * (h - i); }
+  var t = 0, since = 0, timer = null;
+  function extremes(a, b) {
+    var lo = temp(a), hi = lo, pts = [b];
+    for (var k = Math.ceil(a); k <= b; k++) pts.push(k);
+    pts.forEach(function (p) { var v = temp(p); if (v < lo) lo = v; if (v > hi) hi = v; });
+    return { lo: lo, hi: hi };
+  }
+  function clock(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh + ':' + (mm < 10 ? '0' : '') + mm; }
+  function render() {
+    if (since > t) since = 0;
+    var now = temp(t), e = extremes(since, t), d = extremes(0, t);
+    drawSix($('six'), now, e.lo, e.hi);
+    $('time').value = t; $('timeVal').textContent = clock(t);
+    $('aNow').textContent = f1(now) + '°'; $('aMin').textContent = f1(e.lo) + '°'; $('aMax').textContent = f1(e.hi) + '°';
+    // el registrador conserva todo el dia: los imanes no lo afectan
+    $('dNow').textContent = f1(now) + '°'; $('dMin').textContent = f1(d.lo) + '°'; $('dMax').textContent = f1(d.hi) + '°';
+    $('lcd').textContent = f1(now) + ' °C';
+    [7, 14, 21].forEach(function (h) { $('o' + h).textContent = t >= h ? f1(temp(h)) : '–'; });
+    var note = '';
+    if (t >= 21) {
+      var all = extremes(0, t), o = [temp(7), temp(14), temp(21)];
+      note = 'En este día de ejemplo, la lectura más baja de las tres fue ' + f1(Math.min.apply(null, o)) + ' °C, pero la mínima fue ' + f1(all.lo) + ' °C. La más alta fue ' + f1(Math.max.apply(null, o)) + ' °C y la máxima, ' + f1(all.hi) + ' °C. Si te preocupa el frío en el cultivo, necesitas el registro de la mínima.';
+    }
+    if ($('obsNote').textContent !== note) $('obsNote').textContent = note;
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } $('playBtn').textContent = '▶ Reproducir'; }
+  $('playBtn').addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (t >= 24) { t = 0; since = 0; }
+    this.textContent = '⏸ Pausar';
+    timer = setInterval(function () { t = Math.min(24, t + 0.25); render(); if (t >= 24) stop(); }, 140);
+  });
+  $('time').addEventListener('input', function () { stop(); t = parseFloat(this.value); render(); });
+  $('resetBtn').addEventListener('click', function () { since = t; render(); });
+  render();
+
+  /* ---------- taller ---------- */
+  var Q;
+  var IDS = ['qNow', 'qMin', 'qMax', 'qAmp', 'qMean'], TOL = [0.5, 0.5, 0.5, 1, 0.5];
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function newQuiz() {
+    var min = rnd(1, 13), max = min + rnd(7, 17), now = rnd(min + 2, max - 2);
+    Q = [now, min, max, max - min, (max + min) / 2];
+    drawSix($('quizSix'), now, min, max);
+    IDS.forEach(function (id) { $(id).value = ''; $(id).className = ''; $(id).removeAttribute('aria-invalid'); });
+    $('feedback').textContent = '';
+  }
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var good = 0, empty = 0;
+    IDS.forEach(function (id, i) {
+      var el = $(id), raw = el.value.trim().replace(',', '.').replace('−', '-');
+      if (raw === '') { el.className = ''; el.removeAttribute('aria-invalid'); empty++; return; }
+      var ok = Math.abs(Number(raw) - Q[i]) <= TOL[i] + 1e-9;
+      el.className = ok ? 'ok' : 'no'; el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (ok) good++;
+    });
+    $('feedback').textContent = good === 5 ? '¡Las cinco correctas! Ya puedes bajar los índices.'
+      : good + ' de 5 correctas' + (empty ? ' (faltan ' + empty + ')' : '') + '. Si falla la mínima, recuerda que su escala aumenta hacia abajo.';
+  });
+  $('newQ').addEventListener('click', newQuiz);
+  $('solve').addEventListener('click', function () {
+    $('feedback').textContent = 'Actual ' + Q[0] + ' °C, mínima ' + Q[1] + ' °C, máxima ' + Q[2] + ' °C, amplitud ' + Q[3] + ' °C, media ' + Q[4] + ' °C.';
+  });
+  newQuiz();
+})();
+</script>
+</body>
+</html>

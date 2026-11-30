@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 2 de instrumentos: psicrómetro, termohigrógrafo y sensor capacitivo de humedad.">
+<title>Psicrómetro e higrógrafo · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+#psy { max-width: 310px; }
+fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.days { display: flex; flex-wrap: wrap; gap: 8px; }
+.days label { border: 1px solid var(--axis); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 2</p>
+  <h1>Psicrómetro e higrógrafo</h1>
+  <p class="lead">La humedad del aire no se lee directamente en un psicrómetro: se leen dos temperaturas y se calcula. En esta ficha verás cómo, y qué hacen hoy los sensores electrónicos.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li class="live"><a href="#psicrometro">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li>4. Anemómetro y veleta</li>
+    <li>5. Radiación y brillo solar</li>
+    <li>6. Barómetro y barógrafo</li>
+    <li>7. Tanque evaporímetro</li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="psicrometro">
+  <h2>Dos termómetros que miden la humedad</h2>
+  <p class="sec-lead">El <strong>psicrómetro</strong> tiene un termómetro de <em>bulbo seco</em>, que mide la temperatura del aire, y uno de <em>bulbo húmedo</em>, cubierto con una mecha de algodón mojada. Al evaporarse, el agua enfría el bulbo húmedo. Cuanto más seco está el aire, más rápida es la evaporación y mayor es la diferencia entre las dos lecturas. En la estación se instala dentro de la <a href="instrumentos.html#garita">garita</a>.</p>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <h3>Psicrómetro</h3>
+      <svg id="psy" viewBox="0 0 300 440" role="img" aria-label="Psicrómetro: termómetro de bulbo seco y termómetro de bulbo húmedo"></svg>
+      <p style="text-align:center"><button type="button" class="primary" id="wetBtn">💧 Mojar la mecha</button></p>
+      <div class="readout">
+        <div><span>Bulbo seco</span><strong id="rT"></strong></div>
+        <div><span>Bulbo húmedo</span><strong id="rTw"></strong></div>
+        <div><span>Diferencia</span><strong id="rD"></strong></div>
+      </div>
+      <p class="src">Dibujo propio, con escala de −10 a 40 °C. La rapidez de la animación no representa el tiempo real. Use agua destilada o desionizada y mantenga la mecha mojada: si se seca, la lectura del bulbo húmedo sube.</p>
+    </div>
+    <div class="card">
+      <h3>Cambia el aire</h3>
+      <div class="ctl"><label for="sT">Temperatura del aire: <span id="vT"></span></label><input type="range" id="sT" min="5" max="35" step="0.5" value="18"></div>
+      <div class="ctl"><label for="sH">Humedad relativa real del aire: <span id="vH"></span></label><input type="range" id="sH" min="25" max="100" step="1" value="70"></div>
+      <div class="ctl"><label for="sP">Presión atmosférica: <span id="vP"></span></label><input type="range" id="sP" min="650" max="1013" step="1" value="750"></div>
+      <div class="ctl"><label for="sA">Tipo de psicrómetro (constante A, en °C⁻¹)</label>
+        <select id="sA">
+          <option value="0.000662">Ventilado, tipo Assmann (cerca de 5 m/s): 0.000662</option>
+          <option value="0.0008">Ventilación natural (cerca de 1 m/s): 0.000800</option>
+          <option value="0.0012" selected>No ventilado: 0.001200</option>
+        </select>
+      </div>
+      <p class="src">Goyal aplica la constante 0.001200 al psicrómetro no ventilado dentro de caseta; Lalić la describe para uno no ventilado en interiores. La presión baja con la altitud: 750 hPa es un valor de ejemplo para un sitio alto, usa la presión medida en tu sitio.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>De dos temperaturas a la humedad, paso a paso</h3>
+    <table>
+      <thead><tr><th>Paso</th><th>Ecuación</th><th>Con tus valores</th></tr></thead>
+      <tbody>
+        <tr><td>1. Presión de saturación a la temperatura del aire</td><td>e<sub>s</sub> = 6.1078 · exp[17.27 T / (T + 237.3)]</td><td id="s1v"></td></tr>
+        <tr><td>2. Presión de saturación a la del bulbo húmedo</td><td>misma ecuación, con T<sub>w</sub></td><td id="s2v"></td></tr>
+        <tr><td>3. Presión de vapor real</td><td>e = e<sub>s,w</sub> − A · P · (T − T<sub>w</sub>)</td><td id="s3v"></td></tr>
+        <tr><td>4. Humedad relativa</td><td>HR = 100 · e / e<sub>s</sub></td><td id="s4v"></td></tr>
+        <tr><td>5. Déficit de presión de vapor</td><td>DPV = e<sub>s</sub> − e</td><td id="s5v"></td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:8px">T y T<sub>w</sub> en °C; presiones en hPa. La tabla calcula con los valores sin redondear. Ver <a href="glosario.html#humedad-relativa">humedad relativa</a> y <a href="glosario.html#deficit-de-presion-de-vapor">déficit de presión de vapor</a>.</p>
+    <p class="verdict" id="aEffect" aria-live="polite"></p>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 314 y 315 (ec. E4.9 a E4.11 y valores de A, tomados de Allen et al., 1998); Goyal y Ramírez, p. 114 y 115; mecha de algodón y agua destilada: <a href="https://www.nps.gov/subjects/museums/upload/03-01_508.pdf" rel="noopener">National Park Service, Conserve O Gram 3/1</a>.</p>
+  </div>
+</section>
+
+<section id="higrografo">
+  <h2>El registro continuo: termohigrógrafo y sensor</h2>
+  <p class="sec-lead">La gráfica de esta semana es un <strong>ejemplo inventado para practicar</strong>.</p>
+  <div class="card">
+    <span class="tag">Análogo</span>
+    <h3>Termohigrógrafo</h3>
+    <p>Mide la temperatura con la dilatación de una lámina <strong>bimetálica</strong> y la humedad con los cambios de longitud de un <strong>cabello</strong>, que se alarga cuando la humedad relativa sube y se acorta cuando baja. Dos plumillas dibujan las curvas en un papel que dura una semana.</p>
+    <svg id="chart" viewBox="0 0 720 300" role="img" aria-label="Gráfica semanal de temperatura y humedad relativa que se va dibujando"></svg>
+    <div class="controls">
+      <button type="button" class="primary" id="playW">▶ Reproducir la semana</button>
+      <div class="grow"><label for="wk">Momento: <strong id="wkV"></strong></label><input type="range" id="wk" min="0" max="168" step="1" value="168"></div>
+    </div>
+    <svg id="hair" viewBox="0 0 360 84" role="img" aria-label="Esquema del cabello que cambia de longitud y mueve la plumilla" style="max-width:460px"></svg>
+    <p class="src">El cambio de longitud del dibujo está muy exagerado. Fuentes: Lalić et al. (2018), p. 256; sentido del cambio de longitud del cabello: <a href="https://www.scientificamerican.com/article/bring-science-home-hair-hygrometer/" rel="noopener">Scientific American, Hair hygrometer</a>.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Ejercicio: ¿qué puedes concluir de los días nublados?</h3>
+    <form id="quiz" autocomplete="off">
+      <fieldset><legend>1. Mira la gráfica de la semana. ¿Qué días parecen nublados?</legend>
+        <div class="days"><label><input type="checkbox" name="dia" value="0"> Lun</label><label><input type="checkbox" name="dia" value="1"> Mar</label><label><input type="checkbox" name="dia" value="2"> Mié</label><label><input type="checkbox" name="dia" value="3"> Jue</label><label><input type="checkbox" name="dia" value="4"> Vie</label><label><input type="checkbox" name="dia" value="5"> Sáb</label><label><input type="checkbox" name="dia" value="6"> Dom</label></div>
+      </fieldset>
+      <fieldset><legend>2. ¿Cuál conclusión se sostiene con estos datos?</legend>
+        <label class="opt"><input type="radio" name="con" value="a"> Esos días llovió.</label>
+        <label class="opt"><input type="radio" name="con" value="b"> Las curvas son compatibles con cielo nublado, pero para confirmarlo falta un registro de brillo solar o de radiación.</label>
+        <label class="opt"><input type="radio" name="con" value="c"> La humedad relativa más alta en la tarde demuestra por sí sola que había mucha más agua en el aire.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden></p>
+    </form>
+    <p class="src">Fuentes: la variación diaria de la temperatura del aire depende, entre otros factores, de la nubosidad, y es mayor con cielo despejado (Lalić et al., 2018, p. 46); la presión de saturación depende solo de la temperatura (p. 60).</p>
+  </div>
+
+  <div class="card" style="margin-top:16px" id="opuestas">
+    <h3>¿La humedad relativa siempre va al contrario de la temperatura?</h3>
+    <p>No, la humedad relativa no siempre va en oposición a la temperatura. Es el patrón típico, pero no una regla.</p>
+    <p><strong>Por qué suelen ir al revés:</strong> la humedad relativa compara el vapor que hay en el aire con el máximo que puede haber, y ese máximo depende solo de la temperatura. Si la cantidad de vapor no cambia, al calentarse el aire la humedad relativa baja. Con el mismo vapor (12 hPa):</p>
+    <table style="max-width:520px;margin-bottom:12px">
+      <tbody>
+        <tr><th scope="row">Temperatura</th><td>10 °C</td><td>15 °C</td><td>20 °C</td></tr>
+        <tr><th scope="row">Humedad relativa</th><td>97.7 %</td><td>70.4 %</td><td>51.3 %</td></tr>
+      </tbody>
+    </table>
+    <p>Lalić (p. 60) dice que las variaciones diarias y anuales de la humedad relativa son inversas a las de la temperatura.</p>
+    <p><strong>Cuándo se rompe el patrón:</strong> cuando también cambia la cantidad de vapor. Lalić (p. 61) muestra un caso dentro de la vegetación: después del amanecer, a 2 m la humedad relativa baja, pero a 20 cm sigue subiendo aunque el aire ya se calienta. La evaporación del suelo, y posiblemente la formación de rocío, aportan tanto vapor que superan el efecto de la temperatura. Esto importa al decidir dónde poner un sensor si te preocupan las enfermedades, porque dentro del cultivo la humedad puede ser distinta de la que marca la garita.</p>
+    <p class="src">La semana de la gráfica es inventada: sus dos curvas se ven casi como un espejo. Fuente: Lalić et al. (2018), p. 60 y 61. La tabla es un cálculo propio con la ecuación de esta ficha.</p>
+  </div>
+  <div class="duo" style="margin-top:16px">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <h3>Sensor capacitivo de humedad</h3>
+      <p>La mayoría de los sensores electrónicos de humedad usa un elemento <strong>capacitivo</strong>. Suele venir en la misma carcasa que el sensor de temperatura, dentro de un protector de radiación, y envía los datos a un <a href="instrumentos.html#lectura">registrador</a>.</p>
+      <figure>
+        <img src="img/lalic-fig-13-6.png" alt="Elemento capacitivo de humedad con dos patas metálicas" style="max-width:130px">
+        <figcaption>Elemento capacitivo de humedad. Figura 13.6 de Lalić et al. (2018), p. 265. Foto: Pacher.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/lalic-fig-13-7.png" alt="Dos tapas protectoras de sensores: una larga de malla y una corta con filtro" style="max-width:210px">
+        <figcaption>Tapas protectoras del sensor, de malla metálica y de papel filtro. Figura 13.7 de Lalić et al. (2018), p. 265. Foto: Pacher.</figcaption>
+      </figure>
+      <p class="src">Figuras de <em>Agricultural Meteorology and Climatology</em>, Firenze University Press. El libro declara licencias Creative Commons (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">BY-NC-ND 4.0</a> y BY 4.0). Imágenes sin modificaciones, recortadas de la página, con fines educativos no comerciales.</p>
+    </div>
+    <div class="card">
+      <h3>Dónde falla</h3>
+      <ul class="clean">
+        <li><strong>Cerca de la saturación</strong> pierde exactitud.</li>
+        <li><strong>Polvo y agroquímicos</strong> lo afectan mucho.</li>
+        <li><strong>Deriva:</strong> con el tiempo tiende a marcar más humedad de la que hay. En los primeros cinco años no debería pasar del 5 %.</li>
+        <li><strong>Recalibración o cambio:</strong> debe ser frecuente.</li>
+        <li><strong>Tapa sucia, húmeda o con moho:</strong> suele hacer leer de más. Eso puede llevar a <strong>subestimar la evapotranspiración</strong> y a <strong>sobrestimar la presión de enfermedades</strong>.</li>
+      </ul>
+      <p><strong>El psicrómetro no ha desaparecido:</strong> por su exactitud todavía se usa en estaciones modernas para medir la humedad y para calibrar los sensores electrónicos.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 256, 264 y 265.</p>
+    </div>
+  </div>
+</section>
+
+<section id="decision">
+  <h2>Por qué le importa al agrónomo</h2>
+  <div class="card">
+    <p>Con humedad relativa baja aumenta la resistencia de los estomas, se reduce el intercambio de gases y con él la fotosíntesis y la transpiración. Un sensor que lee mal la humedad afecta dos decisiones: cuánto regar y cuándo prevenir una enfermedad. Antes de actuar sobre un dato raro, compáralo con un psicrómetro y revisa la tapa del sensor.</p>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 62 a 68, 256 y 265.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Lalić, Eitzinger, Dalla Marta, Orlandini, Firanj Sremac y Pacher (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. ISBN 978-88-6453-795-5. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. Allen et al. (1998), FAO-56.</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function es(T) { return 6.1078 * Math.exp(17.27 * T / (T + 237.3)); }
+  function psy(T, Tw, A, P) { var s = es(T), sw = es(Tw), e = sw - A * P * (T - Tw); return { es: s, esw: sw, e: e, hr: 100 * e / s, dpv: s - e }; }
+  function wetBulb(T, hr, A, P) {
+    var target = hr / 100 * es(T), lo = -30, hi = T;
+    for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (es(m) - A * P * (T - m) > target) hi = m; else lo = m; }
+    return (lo + hi) / 2;
+  }
+  window.AgroHum = { es: es, psy: psy, wetBulb: wetBulb };
+
+  var LO = -10, HI = 40, TOP = 40, BOT = 360;
+  function y(t) { return BOT - (t - LO) / (HI - LO) * (BOT - TOP); }
+  function drawPsy(svg, T, Tw, wet) {
+    var s = '<rect x="20" y="8" width="260" height="424" rx="18" fill="var(--page)" stroke="var(--border)"/>';
+    [[100, T, -1], [200, Tw, 1]].forEach(function (a) {
+      var x = a[0], v = a[1], side = a[2];
+      for (var t = LO; t <= HI; t++) {
+        var big = t % 5 === 0, x1 = x + side * 11, x2 = x1 + side * (big ? 13 : 7);
+        s += '<line x1="' + x1 + '" x2="' + x2 + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--axis)" stroke-width="' + (big ? 1.6 : 1) + '"/>';
+        if (big) s += '<text x="' + (x2 + side * 4) + '" y="' + (y(t) + 4) + '" text-anchor="' + (side < 0 ? 'end' : 'start') + '">' + t + '</text>';
+      }
+      s += '<rect x="' + (x - 8) + '" y="26" width="16" height="352" rx="8" fill="var(--surface)" stroke="var(--axis)"/>';
+      s += '<rect x="' + (x - 3) + '" y="' + y(v) + '" width="6" height="' + (378 - y(v)) + '" fill="var(--alc)"/>';
+      s += '<circle cx="' + x + '" cy="382" r="12" fill="var(--alc)"/>';
+    });
+    // mecha y deposito de agua
+    s += '<rect x="186" y="368" width="28" height="30" rx="10" fill="var(--wood)" stroke="var(--wood2)" stroke-width="2" opacity=".85"/>';
+    s += '<path d="M200 398 V406" stroke="var(--wood2)" stroke-width="8"/>';
+    s += '<rect x="178" y="402" width="44" height="22" rx="5" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>';
+    if (wet) s += '<rect x="180" y="408" width="40" height="14" rx="3" fill="var(--s1)" opacity=".55"/><rect x="186" y="368" width="28" height="30" rx="10" fill="var(--s1)" opacity=".3"/>';
+    s += '<text x="100" y="22" text-anchor="middle" style="font-weight:700">SECO</text><text x="200" y="22" text-anchor="middle" style="font-weight:700">HÚMEDO</text>';
+    s += '<text x="100" y="418" text-anchor="middle">°C</text>';
+    svg.innerHTML = s;
+  }
+
+  /* simulador */
+  var wet = false, shown = null, anim = null;
+  function state() {
+    var T = +$('sT').value, H = +$('sH').value, P = +$('sP').value, A = +$('sA').value;
+    return { T: T, H: H, P: P, A: A, Tw: wetBulb(T, H, A, P) };
+  }
+  function paintPsy(v) {
+    var S = state(), tw = v === null ? S.T : v;
+    drawPsy($('psy'), S.T, tw, wet);
+    $('rT').textContent = S.T.toFixed(1) + '°'; $('rTw').textContent = tw.toFixed(1) + '°'; $('rD').textContent = (S.T - tw).toFixed(1) + '°';
+  }
+  function update() {
+    if (anim) { clearInterval(anim); anim = null; }
+    var S = state(), r = psy(S.T, S.Tw, S.A, S.P);
+    $('vT').textContent = S.T.toFixed(1) + ' °C'; $('vH').textContent = S.H + ' %'; $('vP').textContent = S.P + ' hPa';
+    shown = wet ? S.Tw : null; paintPsy(shown);
+    if (!wet) {
+      ['s1v', 's2v', 's3v', 's4v', 's5v'].forEach(function (id) { $(id).textContent = 'Moja la mecha'; });
+      $('aEffect').textContent = 'Con la mecha seca, los dos termómetros marcan lo mismo. Mójala para empezar.';
+      return;
+    }
+    $('s1v').textContent = r.es.toFixed(2) + ' hPa'; $('s2v').textContent = r.esw.toFixed(2) + ' hPa';
+    $('s3v').textContent = r.e.toFixed(2) + ' hPa'; $('s4v').textContent = r.hr.toFixed(1) + ' %'; $('s5v').textContent = r.dpv.toFixed(2) + ' hPa';
+    var other = S.A === 0.000662 ? 0.0012 : 0.000662, o = psy(S.T, S.Tw, other, S.P);
+    $('aEffect').textContent = 'Ojo con la constante: si usaras A = ' + other.toFixed(6) + ' con estas mismas lecturas, obtendrías HR = ' + o.hr.toFixed(1) + ' % en vez de ' + r.hr.toFixed(1) + ' %. Usa la que corresponde a tu psicrómetro.';
+  }
+  ['sT', 'sH', 'sP', 'sA'].forEach(function (id) { $(id).addEventListener('input', update); });
+  $('wetBtn').addEventListener('click', function () {
+    if (wet) { wet = false; this.textContent = '💧 Mojar la mecha'; update(); return; }
+    wet = true; this.textContent = 'Secar la mecha';
+    update();
+    var S = state(), k = 0;
+    anim = setInterval(function () {
+      k++; paintPsy(S.Tw + (S.T - S.Tw) * Math.exp(-k / 9));
+      if (k >= 45) { clearInterval(anim); anim = null; paintPsy(S.Tw); }
+    }, 70);
+  });
+  update();
+
+  /* grafica semanal inventada */
+  var DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  var AMP = [1, 1.1, 0.45, 0.3, 0.8, 1.15, 1];
+  var EXTRA = [0, 0, 8, 10, 2, 0, 0];
+  // interpola entre las 14:00 de un dia y las 14:00 del siguiente para que la curva sea continua
+  function blend(arr, h) { var p = Math.max(0, Math.min(6, (h - 14) / 24)), i = Math.min(5, Math.floor(p)); return arr[i] + (arr[i + 1] - arr[i]) * (p - i); }
+  function wave(h) { return Math.cos((h - 14) / 24 * 2 * Math.PI); }
+  function wkT(h) { return 13.5 + 5.5 * blend(AMP, h) * wave(h); }
+  function wkH(h) { return Math.min(100, 76 - 20 * blend(AMP, h) * wave(h) + blend(EXTRA, h)); }
+  function cx(h) { return 40 + h / 168 * 640; }
+  function yt(v) { return 250 - v / 30 * 220; }
+  function yh(v) { return 250 - v / 100 * 220; }
+  function drawChart(n) {
+    var s = '<rect x="40" y="30" width="640" height="220" fill="var(--surface)" stroke="var(--axis)"/>';
+    for (var i = 0; i <= 5; i++) { var yy = 250 - i * 44; s += '<line x1="40" x2="680" y1="' + yy + '" y2="' + yy + '" stroke="var(--grid)"/><text x="34" y="' + (yy + 4) + '" text-anchor="end">' + (i * 6) + '</text><text x="686" y="' + (yy + 4) + '">' + (i * 20) + '</text>'; }
+    for (var d = 0; d < 7; d++) { s += '<line x1="' + cx(d * 24) + '" x2="' + cx(d * 24) + '" y1="30" y2="250" stroke="var(--grid)"/><text x="' + cx(d * 24 + 12) + '" y="268" text-anchor="middle">' + DIAS[d] + '</text>'; }
+    s += '<text x="40" y="20" style="fill:var(--s2);font-weight:700">Temperatura (°C)</text><text x="680" y="20" text-anchor="end" style="fill:var(--s1);font-weight:700">Humedad relativa (%)</text>';
+    var pt = '', ph = '';
+    for (var h = 0; h <= n; h++) { pt += (h ? 'L' : 'M') + cx(h).toFixed(1) + ' ' + yt(wkT(h)).toFixed(1); ph += (h ? 'L' : 'M') + cx(h).toFixed(1) + ' ' + yh(wkH(h)).toFixed(1); }
+    s += '<path d="' + pt + '" fill="none" stroke="var(--s2)" stroke-width="2.2"/><path d="' + ph + '" fill="none" stroke="var(--s1)" stroke-width="2.2"/>';
+    s += '<circle cx="' + cx(n) + '" cy="' + yt(wkT(n)) + '" r="4" fill="var(--s2)"/><circle cx="' + cx(n) + '" cy="' + yh(wkH(n)) + '" r="4" fill="var(--s1)"/>';
+    s += '<text x="360" y="290" text-anchor="middle">Semana de ejemplo, inventada</text>';
+    $('chart').innerHTML = s;
+    var day = Math.min(6, Math.floor(n / 24)), hour = n === 168 ? 24 : n % 24;
+    $('wkV').textContent = DIAS[day] + ' ' + hour + ':00 · ' + wkT(n).toFixed(1) + ' °C · ' + wkH(n).toFixed(0) + ' %';
+    var end = 120 + wkH(n) * 1.3, hp = 'M20 38';
+    for (var k = 1; k <= 40; k++) hp += 'L' + (20 + (end - 20) * k / 40).toFixed(1) + ' ' + (38 + (k % 2 ? 2.5 : -2.5));
+    $('hair').innerHTML = '<rect x="10" y="20" width="10" height="36" fill="var(--ink2)"/><path d="' + hp + '" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="' + end + '" y1="38" x2="' + (end + 40) + '" y2="38" stroke="var(--axis)" stroke-width="3"/><circle cx="' + (end + 46) + '" cy="38" r="6" fill="var(--s1)"/><text x="20" y="74">cabello: ' + (wkH(n) > 80 ? 'más largo' : wkH(n) < 65 ? 'más corto' : 'intermedio') + '</text><text x="' + (end + 46) + '" y="18" text-anchor="middle">plumilla</text>';
+  }
+  var tm = null;
+  function stopW() { if (tm) { clearInterval(tm); tm = null; } $('playW').textContent = '▶ Reproducir la semana'; }
+  $('playW').addEventListener('click', function () {
+    if (tm) { stopW(); return; }
+    if (+$('wk').value >= 168) $('wk').value = 0;
+    this.textContent = '⏸ Pausar';
+    tm = setInterval(function () { var n = Math.min(168, +$('wk').value + 2); $('wk').value = n; drawChart(n); if (n >= 168) stopW(); }, 80);
+  });
+  $('wk').addEventListener('input', function () { stopW(); drawChart(+this.value); });
+  drawChart(168);
+
+  /* unico ejercicio: dias nublados */
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var days = [].slice.call(document.querySelectorAll('input[name=dia]:checked')).map(function (c) { return c.value; }).join(',');
+    var con = document.querySelector('input[name=con]:checked');
+    if (!days || !con) { $('feedback').textContent = 'Marca los días y elige una conclusión.'; $('explain').hidden = true; return; }
+    var dOk = days === '2,3', cOk = con.value === 'b';
+    $('feedback').textContent = (dOk ? 'Días: bien. ' : 'Días: revisa en cuáles la curva de temperatura sube y baja menos. ') + (cOk ? 'Conclusión: bien.' : 'Conclusión: piensa qué mide realmente esta gráfica.');
+    $('explain').hidden = !(dOk && cOk);
+    if (dOk && cOk) {
+      var a = 24 + 14, b = 72 + 14;
+      var ea = wkH(a) / 100 * es(wkT(a)), eb = wkH(b) / 100 * es(wkT(b));
+      $('explain').innerHTML = 'Miércoles y jueves tienen menor amplitud térmica y la humedad relativa cambia menos. La nubosidad es una explicación posible, porque influye en cuánto varía la temperatura en el día, pero la gráfica no mide nubes. Para confirmarlo necesitas el registro de brillo solar o de radiación.<br><br><strong>¿Había más agua en el aire?</strong> A las 14:00 del martes: ' + wkT(a).toFixed(1) + ' °C y ' + wkH(a).toFixed(0) + ' %, es decir e = ' + ea.toFixed(1) + ' hPa. A las 14:00 del jueves: ' + wkT(b).toFixed(1) + ' °C y ' + wkH(b).toFixed(0) + ' %, e = ' + eb.toFixed(1) + ' hPa. La humedad relativa cambia mucho más que la presión de vapor: buena parte de la diferencia se debe a la temperatura. Son valores de la semana inventada.';
+    }
+  });
+  $('quiz').addEventListener('reset', function () { $('feedback').textContent = ''; $('explain').hidden = true; });
+})();
+</script>
+</body>
+</html>

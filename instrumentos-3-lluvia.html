@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 3 de instrumentos: pluviómetro, pluviómetro de balancín y pluviógrafo; altura de instalación y lectura.">
+<title>Pluviómetro y pluviógrafo · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+#manual, #tip { max-width: 380px; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 3</p>
+  <h1>Pluviómetro y pluviógrafo</h1>
+  <p class="lead">El pluviómetro dice cuánto llovió. El pluviógrafo dice además cuándo y con qué fuerza.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li class="live"><a href="#que-mide">3. Pluviómetro y pluviógrafo</a></li>
+    <li>4. Anemómetro y veleta</li>
+    <li>5. Radiación y brillo solar</li>
+    <li>6. Barómetro y barógrafo</li>
+    <li>7. Tanque evaporímetro</li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="que-mide">
+  <h2>¿Qué mide?</h2>
+  <div class="card">
+    <p>La lluvia se mide como la altura de la capa de agua que quedaría sobre una superficie horizontal. Por eso se expresa en milímetros.</p>
+    <p><strong>La equivalencia que conviene saber:</strong> 1 mm de lluvia es 1 litro de agua en cada metro cuadrado.</p>
+    <p><strong>En el campo:</strong> un aguacero de 25 mm deja 25 litros por metro cuadrado, es decir, 250 000 litros o 250 m³ en una hectárea.</p>
+    <p class="src">Fuentes: OMM (WMO-No. 168, vol. I, cap. 3, p. I.3-1); Lalić et al. (2018), p. 317. El ejemplo de la hectárea es un cálculo propio.</p>
+  </div>
+</section>
+
+<section id="analogo">
+  <h2>El pluviómetro</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="manual" viewBox="0 0 320 340" role="img" aria-label="Pluviómetro manual con embudo y recipiente, junto a una probeta graduada"></svg>
+      <div class="ctl"><label for="rain">Lluvia caída: <span id="rainV"></span></label><input type="range" id="rain" min="0" max="30" step="0.2" value="12"></div>
+      <div class="controls"><button type="button" class="primary" id="rainBtn">🌧 Hacer llover</button><button type="button" id="pourBtn">Pasar a la probeta</button></div>
+      <p class="src">Dibujo propio, no está a escala.</p>
+    </div>
+    <div class="card">
+      <p><strong>Cómo funciona:</strong> una boca recoge la lluvia y un embudo la lleva a un recipiente. Después, el agua se mide en una probeta graduada.</p>
+      <p><strong>Por qué la probeta es angosta:</strong> al pasar el agua a un área más pequeña, la columna sube más y se lee mejor. Si el área es la décima parte de la boca, 1 mm de lluvia ocupa 10 mm de altura. La graduación debe corresponder al pluviómetro que usas.</p>
+      <p><strong>Cómo se lee:</strong></p>
+      <ul class="clean">
+        <li>Mantén la probeta vertical.</li>
+        <li>Pon el ojo a la altura del agua para evitar el error de paralaje.</li>
+        <li>Lee la parte de abajo del menisco.</li>
+        <li>En lecturas diarias, aproxima a 0.2 mm, y mejor a 0.1 mm.</li>
+      </ul>
+      <p class="src">Fuente: OMM, WMO-No. 168, vol. I, p. I.3-3 y I.3-4. La relación de áreas de 1 a 10 es un ejemplo de la misma guía.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <h2>¿A qué altura y dónde se instala?</h2>
+  <div class="duo">
+    <div class="card">
+      <svg id="site" viewBox="0 0 360 240" role="img" aria-label="Esquema de un pluviómetro y un árbol cercano con la distancia mínima"></svg>
+      <div class="ctl"><label for="hob">Altura de un árbol o construcción cercana: <span id="hobV"></span></label><input type="range" id="hob" min="1" max="10" step="0.5" value="4"></div>
+      <p class="verdict" id="siteV" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <p><strong>La boca va horizontal.</strong> Es la primera condición.</p>
+      <p><strong>Altura:</strong> tan baja como se pueda, porque el viento aumenta con la altura, pero suficiente para que no le salpique agua del suelo.</p>
+      <ul class="clean">
+        <li><strong>30 cm:</strong> se usa en muchos países donde hay poca nieve y no hay riesgo de encharcamiento, ni con lluvias fuertes.</li>
+        <li><strong>1 m:</strong> es la altura que la guía recomienda cuando no se cumplen esas condiciones.</li>
+      </ul>
+      <p><strong>Cada país usa tamaños y alturas distintos,</strong> así que las mediciones no son estrictamente comparables. Anota la altura de tu pluviómetro.</p>
+      <p><strong>Alrededor:</strong> pasto corto o grava. Un piso duro, como el concreto, salpica demasiado. Evita las pendientes.</p>
+      <p><strong>Árboles y construcciones:</strong> si no se puede proteger bien el sitio del viento, ningún objeto aislado debe estar a menos de cuatro veces su altura.</p>
+      <p class="src">Fuente: OMM, WMO-No. 168, vol. I, p. I.3-1 a I.3-3.</p>
+    </div>
+  </div>
+</section>
+
+<section id="actual">
+  <h2>El pluviómetro actual: de balancín</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <svg id="tip" viewBox="0 0 320 270" role="img" aria-label="Pluviómetro de balancín animado con contador de pulsos"></svg>
+      <div class="ctl"><label for="res">Resolución del equipo</label>
+        <select id="res"><option value="0.1">0.1 mm por vuelco</option><option value="0.2" selected>0.2 mm por vuelco</option><option value="0.5">0.5 mm por vuelco</option></select></div>
+      <div class="controls"><button type="button" class="primary" id="tipBtn">▶ Simular lluvia</button><button type="button" id="tipReset">Reiniciar</button></div>
+      <div class="readout"><div><span>Vuelcos</span><strong id="nT">0</strong></div><div><span>Por vuelco</span><strong id="rT"></strong></div><div><span>Lluvia</span><strong id="mmT"></strong></div></div>
+      <p class="src">Dibujo propio. La velocidad de la animación no representa una intensidad real.</p>
+    </div>
+    <div class="card">
+      <p><strong>Cómo funciona:</strong> una cantidad fija de agua llena una cuchara hasta que se vuelca. Al volcarse, un imán pasa junto a un interruptor y genera un pulso que cuenta el registrador de datos.</p>
+      <p><strong>Un ejemplo:</strong> 45 vuelcos en un equipo de 0.2 mm son 45 × 0.2 = 9 mm de lluvia.</p>
+      <p><strong>Cuál elegir:</strong></p>
+      <ul class="clean">
+        <li><strong>Lluvia moderada:</strong> resolución de 0.1 a 0.2 mm.</li>
+        <li><strong>Lluvia intensa,</strong> como en regiones monzónicas: doble cuchara de 0.2 o 0.5 mm.</li>
+        <li><strong>Boca:</strong> no considerar equipos de menos de 200 cm². Los sensores pequeños que vienen con equipos de riego sirven para avisar que está lloviendo, no para medir con exactitud.</li>
+      </ul>
+      <p><strong>Dónde falla:</strong> si llueve más fuerte de lo que el equipo soporta, pierde agua mientras se vuelca. Debe quedar completamente horizontal.</p>
+      <p><strong>También existen</strong> pluviómetros que miden por peso.</p>
+      <p class="src">Fuente: Lalić et al. (2018), p. 269 y 270.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Cómo se ven por dentro y un problema inesperado: las aves</h3>
+    <p>Los excrementos pueden tapar el embudo, y las aves rapaces se posan en el pluviómetro a comer. Lalić recomienda instalar un espantador desde el principio.</p>
+    <figure><img src="img/lalic-fig-13-11.png" alt="Varios mecanismos de balancín de pluviómetros"><figcaption>Mecanismos de balancín. Figura 13.11, p. 269. Foto: Pacher.</figcaption></figure>
+    <div class="duo">
+      <figure><img src="img/lalic-fig-13-12.png" alt="Protector contra aves instalado en un pluviómetro" style="max-width:260px"><figcaption>Protector contra aves. Figura 13.12, p. 270. Foto: Pacher.</figcaption></figure>
+      <figure><img src="img/lalic-fig-13-13.png" alt="Un ave posada sobre un pluviómetro" style="max-width:260px"><figcaption>Ave posada en un pluviómetro. Figura 13.13, p. 270. Foto: Pacher.</figcaption></figure>
+    </div>
+    <p class="src">Figuras de Lalić et al. (2018), <em>Agricultural Meteorology and Climatology</em>, Firenze University Press. El libro declara licencias Creative Commons (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">BY-NC-ND 4.0</a> y BY 4.0). Imágenes sin modificaciones, recortadas de la página, con fines educativos no comerciales.</p>
+  </div>
+</section>
+
+<section id="pluviografo">
+  <h2>El pluviógrafo y el ejercicio</h2>
+  <div class="card">
+    <p><strong>El pluviógrafo registra la lluvia a lo largo del tiempo.</strong> Con ese registro se calcula la <strong>intensidad</strong>: los milímetros caídos divididos por las horas que duraron (I = P / h). Cuanto más empinada es la curva, más intensa es la lluvia.</p>
+    <p><strong>Un ejemplo:</strong> 6 mm en 15 minutos (0.25 horas) son 6 / 0.25 = 24 mm/h.</p>
+    <p><strong>Para qué sirve:</strong> la intensidad se usa para estimar la erosión que causa la lluvia y para diseñar las obras que evacúan el agua.</p>
+    <p class="src">Fuente: Goyal y Ramírez, p. 101.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Ejercicio: dos días con la misma lluvia</h3>
+    <p>La gráfica muestra la lluvia acumulada en dos aguaceros <strong>inventados para practicar</strong>.</p>
+    <svg id="storm" viewBox="0 0 720 320" role="img" aria-label="Lluvia acumulada: el aguacero A sube de forma pareja hasta 30 milímetros en 6 horas; el B también llega a 30, pero sube 22 milímetros entre el minuto 100 y el 120"></svg>
+    <form id="quiz" autocomplete="off">
+      <div class="q"><label for="qI">1. Intensidad en el tramo más empinado del aguacero B (mm/h)</label><input id="qI" inputmode="decimal"></div>
+      <fieldset><legend>2. ¿Qué puedes concluir?</legend>
+        <label class="opt"><input type="radio" name="con" value="a"> Como los dos suman lo mismo, tienen el mismo efecto sobre el suelo.</label>
+        <label class="opt"><input type="radio" name="con" value="b"> El total es igual, pero B fue mucho más intenso. Con una sola lectura diaria del pluviómetro no se distinguirían.</label>
+        <label class="opt"><input type="radio" name="con" value="c"> En B llovió más agua que en A.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>En B cayeron 22 mm en 20 minutos (un tercio de hora): 22 / (1/3) = 66 mm/h. En A, 30 mm en 6 horas dan 5 mm/h. Si te preocupa la erosión o el drenaje de un lote en ladera, el total del día no basta: necesitas el registro en el tiempo.</p>
+    </form>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <p><strong>Un pluviómetro suele medir menos de lo que cayó.</strong> Por el viento, el agua que queda mojando las paredes, la evaporación, la nieve arrastrada y las salpicaduras, la diferencia puede ir del 3 al 30 % o más.</p>
+    <p class="src">Fuente: OMM, WMO-No. 168, vol. I, p. I.3-5.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Organización Meteorológica Mundial, <em>Guide to Hydrological Practices</em>, vol. I (WMO-No. 168), cap. 3, <a href="https://unstats.un.org/unsd/envaccounting/waterGuidelines/Material/WMO_Guide_168_Vol_I_en_hydrological_practices.pdf" rel="noopener">copia en línea</a>. Lalić, Eitzinger, Dalla Marta, Orlandini, Firanj Sremac y Pacher (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. ISBN 978-88-6453-795-5. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc.</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+
+  /* pluviometro manual */
+  var shownRain = 12, poured = false, tm = null, drops = false;
+  function drawManual() {
+    var v = shownRain, s = '';
+    if (drops) for (var i = 0; i < 16; i++) { var x = 36 + (i * 37) % 110, y = 8 + (i * 23 + Math.round(v * 40)) % 54; s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 3) + '" y2="' + (y + 10) + '" stroke="var(--s1)" stroke-width="2"/>'; }
+    s += '<path d="M35 80 H145 L98 135 V160 H82 V135 Z" fill="var(--wood)" stroke="var(--wood2)" stroke-width="3"/>';
+    s += '<rect x="45" y="160" width="90" height="130" rx="4" fill="var(--surface)" stroke="var(--ink2)" stroke-width="2"/>';
+    var hr = poured ? 0 : v;
+    s += '<rect x="47" y="' + (288 - hr) + '" width="86" height="' + hr + '" fill="var(--s1)" opacity=".6"/>';
+    s += '<text x="90" y="308" text-anchor="middle">recipiente</text><text x="90" y="72" text-anchor="middle">boca horizontal</text>';
+    s += '<rect x="225" y="40" width="30" height="250" rx="4" fill="var(--surface)" stroke="var(--ink2)" stroke-width="2"/>';
+    var hp = poured ? v * 8 : 0;
+    s += '<rect x="227" y="' + (288 - hp) + '" width="26" height="' + hp + '" fill="var(--s1)" opacity=".6"/>';
+    for (var m = 0; m <= 30; m++) { var yy = 288 - m * 8, big = m % 5 === 0; s += '<line x1="255" x2="' + (big ? 268 : 262) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--axis)"/>'; if (big) s += '<text x="272" y="' + (yy + 4) + '">' + m + '</text>'; }
+    s += '<text x="240" y="308" text-anchor="middle">probeta (mm)</text>';
+    if (poured) s += '<text x="215" y="' + (292 - hp) + '" text-anchor="end" style="fill:var(--ink);font-weight:700">' + v.toFixed(1) + ' mm →</text>';
+    $('manual').innerHTML = s;
+    $('rainV').textContent = (+$('rain').value).toFixed(1) + ' mm';
+  }
+  function stopRain() { if (tm) { clearInterval(tm); tm = null; } drops = false; }
+  $('rain').addEventListener('input', function () { stopRain(); poured = false; shownRain = +this.value; $('pourBtn').textContent = 'Pasar a la probeta'; drawManual(); });
+  $('rainBtn').addEventListener('click', function () {
+    stopRain(); poured = false; shownRain = 0; drops = true; $('pourBtn').textContent = 'Pasar a la probeta';
+    var goal = +$('rain').value, k = 0;
+    tm = setInterval(function () { k++; shownRain = goal * Math.min(1, k / 30); if (k >= 30) stopRain(); drawManual(); }, 90);
+  });
+  $('pourBtn').addEventListener('click', function () { stopRain(); shownRain = +$('rain').value; poured = !poured; this.textContent = poured ? 'Devolver al recipiente' : 'Pasar a la probeta'; drawManual(); });
+  drawManual();
+
+  /* sitio */
+  function drawSite() {
+    var hg = 0.7, hob = +$('hob').value, min = 4 * hob;
+    var sx = 260 / 40, gx = 46, ox = gx + min * sx, sy = 16;
+    var s = '<rect x="0" y="200" width="360" height="40" fill="var(--ground)"/>';
+    s += '<rect x="' + (gx - 3) + '" y="' + (200 - hg * 40) + '" width="6" height="' + (hg * 40) + '" fill="var(--wood2)"/><path d="M' + (gx - 12) + ' ' + (200 - hg * 40) + ' h24 l-7 12 h-10 Z" fill="var(--wood)" stroke="var(--ink2)"/>';
+    s += '<text x="' + gx + '" y="' + (200 - hg * 40 - 8) + '" text-anchor="middle">' + 'pluviómetro</text>';
+    var th = hob * sy;
+    s += '<rect x="' + (ox - 3) + '" y="' + (200 - th * 0.45) + '" width="6" height="' + (th * 0.45) + '" fill="var(--ink2)"/><ellipse cx="' + ox + '" cy="' + (200 - th * 0.68) + '" rx="' + Math.max(8, th * 0.2) + '" ry="' + (th * 0.32) + '" fill="var(--s3)"/>';
+    s += '<line x1="' + gx + '" x2="' + ox + '" y1="216" y2="216" stroke="var(--ink)" stroke-width="2"/><text x="' + ((gx + ox) / 2) + '" y="233" text-anchor="middle" style="fill:var(--ink);font-weight:700">mínimo ' + min + ' m</text>';
+    $('site').innerHTML = s;
+    $('hobV').textContent = hob + ' m';
+    $('siteV').textContent = 'Un objeto aislado de ' + hob + ' m debe estar a ' + min + ' m o más del pluviómetro.';
+  }
+  $('hob').addEventListener('input', drawSite); drawSite();
+
+  /* balancin */
+  var tips = 0, fill = 0, side = 1, tt = null;
+  function drawTip() {
+    var ang = side * 14;
+    var s = '<path d="M70 20 H250 L172 80 V96 H148 V80 Z" fill="var(--wood)" stroke="var(--wood2)" stroke-width="3"/>';
+    if (tt) s += '<line x1="160" x2="160" y1="98" y2="140" stroke="var(--s1)" stroke-width="3" class="flow"/>';
+    s += '<g transform="rotate(' + ang + ' 160 180)">';
+    s += '<path d="M70 150 L160 180 L70 180 Z M250 150 L160 180 L250 180 Z" fill="var(--surface)" stroke="var(--ink2)" stroke-width="2"/>';
+    // la cuchara elevada (la que recibe el agua) es la opuesta al lado que quedo abajo
+    var h = fill * 24;
+    if (side === 1) s += '<path d="M' + (160 - 3.75 * h) + ' ' + (180 - h) + ' L160 180 H' + (160 - 3.75 * h) + ' Z" fill="var(--s1)" opacity=".65"/>';
+    else s += '<path d="M' + (160 + 3.75 * h) + ' ' + (180 - h) + ' L160 180 H' + (160 + 3.75 * h) + ' Z" fill="var(--s1)" opacity=".65"/>';
+    s += '<rect x="154" y="182" width="12" height="16" fill="var(--s2)"/></g>';
+    s += '<path d="M160 182 L140 232 H180 Z" fill="var(--wood2)"/>';
+    s += '<text x="196" y="226">imán e interruptor</text><text x="160" y="258" text-anchor="middle">cada vuelco = un pulso</text>';
+    $('tip').innerHTML = s;
+    var r = +$('res').value;
+    $('nT').textContent = tips; $('rT').textContent = r + ' mm'; $('mmT').textContent = (tips * r).toFixed(1) + ' mm';
+  }
+  function stopTip() { if (tt) { clearInterval(tt); tt = null; } $('tipBtn').textContent = '▶ Simular lluvia'; }
+  $('tipBtn').addEventListener('click', function () {
+    if (tt) { stopTip(); drawTip(); return; }
+    this.textContent = '⏸ Pausar';
+    tt = setInterval(function () { fill += 0.1; if (fill >= 1 - 1e-9) { fill = 0; side = -side; tips++; } drawTip(); }, 100);
+    drawTip();
+  });
+  $('tipReset').addEventListener('click', function () { stopTip(); tips = 0; fill = 0; side = 1; drawTip(); });
+  $('res').addEventListener('change', function () { stopTip(); tips = 0; fill = 0; drawTip(); });
+  drawTip();
+
+  /* ejercicio */
+  function A(m) { return 30 * m / 360; }
+  function B(m) { if (m <= 100) return 4 * m / 100; if (m <= 120) return 4 + 22 * (m - 100) / 20; return 26 + 4 * (m - 120) / 240; }
+  (function () {
+    function x(m) { return 50 + m / 360 * 630; }
+    function y(v) { return 270 - v / 35 * 240; }
+    var s = '';
+    for (var v = 0; v <= 35; v += 5) s += '<line x1="50" x2="680" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--grid)"/><text x="42" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    for (var m = 0; m <= 360; m += 20) s += '<line x1="' + x(m) + '" x2="' + x(m) + '" y1="' + y(35) + '" y2="270" stroke="var(--grid)"/>' + (m % 60 === 0 || m === 100 ? '<text x="' + x(m) + '" y="288" text-anchor="middle">' + m + '</text>' : '');
+    var pa = '', pb = '';
+    for (var k = 0; k <= 360; k += 10) { pa += (k ? 'L' : 'M') + x(k) + ' ' + y(A(k)); pb += (k ? 'L' : 'M') + x(k) + ' ' + y(B(k)); }
+    s += '<path d="' + pa + '" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="' + pb + '" fill="none" stroke="var(--s2)" stroke-width="3"/>';
+    [100, 120].forEach(function (t) { s += '<circle cx="' + x(t) + '" cy="' + y(B(t)) + '" r="4" fill="var(--s2)"/><text x="' + (x(t) + (t === 100 ? 8 : -8)) + '" y="' + (y(B(t)) + (t === 100 ? 4 : -6)) + '" text-anchor="' + (t === 100 ? 'start' : 'end') + '">' + B(t) + ' mm</text>'; });
+    s += '<text x="50" y="18">Lluvia acumulada (mm)</text><text x="365" y="310" text-anchor="middle">Minutos desde que empezó a llover</text>';
+    s += '<text x="520" y="150" style="fill:var(--s1);font-weight:700">Aguacero A</text><text x="300" y="' + (y(B(230)) - 10) + '" style="fill:var(--s2);font-weight:700">Aguacero B</text>';
+    $('storm').innerHTML = s;
+  })();
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = $('qI').value.trim().replace(',', '.'), con = document.querySelector('input[name=con]:checked');
+    if (!raw || !con) { $('feedback').textContent = 'Escribe la intensidad y elige una conclusión.'; $('explain').hidden = true; return; }
+    var iOk = Math.abs(Number(raw) - 66) <= 3, cOk = con.value === 'b';
+    $('qI').className = iOk ? 'ok' : 'no'; $('qI').setAttribute('aria-invalid', iOk ? 'false' : 'true');
+    $('feedback').textContent = (iOk ? 'Intensidad: bien. ' : 'Intensidad: divide los milímetros del tramo más empinado por su duración en horas. ') + (cOk ? 'Conclusión: bien.' : 'Conclusión: compara el total y la forma de las dos curvas.');
+    $('explain').hidden = !(iOk && cOk);
+  });
+  $('quiz').addEventListener('reset', function () { $('feedback').textContent = ''; $('explain').hidden = true; $('qI').className = ''; $('qI').removeAttribute('aria-invalid'); });
+})();
+</script>
+</body>
+</html>
