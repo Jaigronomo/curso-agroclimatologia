@@ -7,7 +7,7 @@ Material de apoyo para un curso de Agroclimatología de pregrado en Agronomía. 
 - `index.html`: portada del curso, con el plan de 16 semanas y el proyecto integrador.
 - `tema-1-radiacion-solar.html`: Tema 1, radiación solar y nubosidad. Incluye un laboratorio para comparar ciudades de Colombia, una escena del Sol y la Tierra, un ejemplo resuelto, cinco ejercicios y tres retos con verificación automática.
 - `glosario.html`: glosario de términos, siglas y organizaciones, con fuentes.
-- `instrumentos.html` e `instrumentos-2-humedad.html` a `instrumentos-7-evaporacion.html`: fichas 1 a 7 de los instrumentos de la estación meteorológica.
+- `instrumentos.html` e `instrumentos-2-humedad.html` a `instrumentos-8-suelo.html`: fichas 1 a 8 de los instrumentos de la estación meteorológica.
 - `img/`: figuras de las fichas, con su crédito en cada página.
 
 ## Cómo usarlo

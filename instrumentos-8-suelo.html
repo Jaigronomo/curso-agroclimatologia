@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 8 de instrumentos: temperatura del suelo; la onda de calor que baja por el perfil, los geotermómetros de tallo acodado y de tubo, las sondas de platino y cómo usar el dato para sembrar.">
+<title>Temperatura del suelo · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+:root { --page: #f5f1e8; --surface: #fbf9f3; --sky: #e6edf1; --sun: #e9a23b; --hz-a: #8a6a4a; --hz-b: #b48a5c; --hz-c: #cdb48a; --hz-r: #a79d8c; --hz-ink: #2e241b; --grass: #5d8a3a; --grass-bg: #dfe8cf; --path: #d8cfbf; --straw: #c9a646; --heat: #c8502c; --cold: #3a6eb2; --glass: #e9eef1; --wax: #efe2b8; --d1: #c8502c; --d2: #d98a3a; --d3: #8f7a3a; --d4: #4f7f8a; --d5: #3a5f9e; --screen: #1e2a22; --screen-grid: #31453a; --screen-ink: #cfe8d6; --plate-line: rgba(46, 36, 27, 0.07); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --page: #12100d; --surface: #1d1a16; --sky: #161c21; --sun: #e6a03a; --hz-a: #4e3b29; --hz-b: #6a5135; --hz-c: #7d6a4c; --hz-r: #4a443b; --hz-ink: #efe6d8; --grass: #6f9e48; --grass-bg: #26301d; --path: #3b362e; --straw: #b8963c; --heat: #e0663f; --cold: #5b8fd4; --glass: #c9d0d4; --wax: #d9c98f; --d1: #e0663f; --d2: #e39d4b; --d3: #c2ab5a; --d4: #6fa7b2; --d5: #7298de; --screen: #0c120e; --screen-grid: #24352b; --screen-ink: #cfe8d6; --plate-line: rgba(239, 230, 216, 0.06); } }
+:root[data-theme="dark"] { --page: #12100d; --surface: #1d1a16; --sky: #161c21; --sun: #e6a03a; --hz-a: #4e3b29; --hz-b: #6a5135; --hz-c: #7d6a4c; --hz-r: #4a443b; --hz-ink: #efe6d8; --grass: #6f9e48; --grass-bg: #26301d; --path: #3b362e; --straw: #b8963c; --heat: #e0663f; --cold: #5b8fd4; --glass: #c9d0d4; --wax: #d9c98f; --d1: #e0663f; --d2: #e39d4b; --d3: #c2ab5a; --d4: #6fa7b2; --d5: #7298de; --screen: #0c120e; --screen-grid: #24352b; --screen-ink: #cfe8d6; --plate-line: rgba(239, 230, 216, 0.06); }
+h1 { font-size: clamp(2.6rem, 7.6vw, 4.6rem); line-height: 1; letter-spacing: -0.02em; }
+.kicker { background: var(--hz-a); color: #fff; }
+h2 { margin-top: 6px; }
+section { margin-top: 54px; }
+.lam { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-left: 4px solid var(--hz-a); padding-left: 8px; }
+.plate { margin: 14px 0 0; background-color: var(--surface); background-image: linear-gradient(var(--plate-line) 1px, transparent 1px), linear-gradient(90deg, var(--plate-line) 1px, transparent 1px); background-size: 20px 20px; border: 1px solid var(--hz-ink); outline: 1px solid var(--axis); outline-offset: 4px; border-radius: 4px; padding: 14px 16px; }
+.plate .lam { margin-bottom: 10px; }
+.hero-plate { margin-top: 28px; padding: 12px; }
+.hero-plate svg { border-radius: 2px; }
+.hero-plate figcaption { color: var(--muted); font-size: .86rem; margin-top: 8px; }
+.plate-grid { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 860px) { .plate-grid { grid-template-columns: 1.1fr 1fr; } }
+.card { border-radius: 6px; border-color: var(--axis); }
+.tag { background: var(--hz-a); color: #fff; }
+svg text.plabel { font-family: ui-monospace, Consolas, monospace; font-size: 13px; fill: var(--hz-ink); letter-spacing: .03em; }
+svg text.plabel.small { font-size: 11px; }
+svg text.plabel.hz { font-weight: 700; font-size: 15px; }
+svg text.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--ink); }
+svg text.mono.big { font-size: 17px; font-weight: 700; }
+svg text.scr { font-family: ui-monospace, Consolas, monospace; font-size: 10px; fill: var(--screen-ink); }
+#geo, #sitio, #pt { max-width: 520px; }
+#reg { max-width: 760px; }
+.plate-grid > svg { max-width: 560px; }
+.readout strong { font-family: ui-monospace, Consolas, monospace; font-size: 1.15rem; }
+.readout.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) { .readout.four { grid-template-columns: repeat(2, 1fr); } .q { grid-template-columns: 1fr 90px; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+button:disabled, select:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+th { color: var(--ink2); font-size: .82rem; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+details.sol { margin-top: 14px; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; background: var(--page); }
+details.sol summary { cursor: pointer; font-weight: 600; }
+details.sol ol { margin: 10px 0 0; padding-left: 20px; }
+details.sol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 8</p>
+  <h1>Temperatura del suelo</h1>
+  <p class="lead">El calor del día entra al suelo como una onda: a cada centímetro llega más tarde y más débil. Los geotermómetros la miden a varias profundidades, y ese dato dice cuándo sembrar, cómo crecen las raíces y qué hace la cobertura.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li><a href="instrumentos-4-viento.html">4. Anemómetro y veleta</a></li>
+    <li><a href="instrumentos-5-radiacion.html">5. Radiación y brillo solar</a></li>
+    <li><a href="instrumentos-6-presion.html">6. Barómetro y barógrafo</a></li>
+    <li><a href="instrumentos-7-evaporacion.html">7. Tanque evaporímetro</a></li>
+    <li class="live"><a href="#que-mide">8. Temperatura del suelo</a></li>
+  </ol>
+  <figure class="plate hero-plate">
+    <p class="lam">Lámina 0 · Perfil del suelo y profundidades de medida</p>
+    <svg id="heroSvg" viewBox="0 0 960 300" role="img" aria-label="Perfil de suelo en corte con sus horizontes y las cinco profundidades estándar de medida: 5, 10, 20, 50 y 100 centímetros"></svg>
+    <figcaption>Las cinco profundidades estándar de medida. Dibujo propio; la escala de profundidad se comprime hacia abajo para que se vean los primeros centímetros.</figcaption>
+  </figure>
+</header>
+
+<main>
+<section id="que-mide">
+  <p class="lam">Lámina 1</p>
+  <h2>¿Qué mide?</h2>
+  <div class="duo">
+    <div class="card">
+      <p><strong>La temperatura del suelo</strong> a una profundidad fija, en grados Celsius (°C). Las profundidades estándar son <strong>5, 10, 20, 50 y 100 cm</strong>; a veces se añade 2 cm.</p>
+      <p><strong>Por qué varias profundidades:</strong> el suelo se calienta por arriba. La radiación no lo atraviesa: la energía que absorbe la superficie se vuelve calor y baja por conducción. Por eso la superficie cambia mucho en el día y la capa profunda casi nada.</p>
+      <table>
+        <thead><tr><th>En la superficie…</th><th>el suelo se calienta…</th></tr></thead>
+        <tbody>
+          <tr><td>oscura o rugosa (menos <a href="glosario.html#albedo">albedo</a>)</td><td>más</td></tr>
+          <tr><td>seca (guarda poco calor)</td><td>más rápido, y se enfría más rápido</td></tr>
+          <tr><td>húmeda</td><td>más despacio, pero pasa mejor el calor hacia abajo</td></tr>
+          <tr><td>cubierta por cultivo o mulch</td><td>menos, y varía menos en el día</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Fuentes: Guía OMM-N.° 8, vol. I, cap. 2 (borrador 2018), § 2.1.4.2.2, p. 6; Lalić et al. (2018), p. 43 y 56; Unger (1978).</p>
+    </div>
+    <div class="card">
+      <p><strong>Cuándo ocurre cada cosa:</strong> la superficie llega a su máximo cerca de una hora después del máximo de radiación, y a su mínimo justo antes del amanecer. Con la profundidad, el máximo y el mínimo llegan cada vez más tarde y la variación diaria se achica, hasta una capa de temperatura casi constante.</p>
+      <p><strong>En el campo:</strong> en un lote desnudo de la sabana, un día despejado, el suelo puede ir de 7 °C al amanecer a 22 °C a media tarde a 5 cm, mientras a 50 cm se queda cerca de 12.5 °C todo el día. Un solo dato “del suelo” no existe: hay que decir a qué profundidad y a qué hora.</p>
+      <p><strong>La onda del año:</strong> los cambios de estación también entran al suelo, y llegan mucho más hondo que los del día porque se acumulan durante meses. En Colombia, donde la temperatura cambia poco en el año, pesa más la onda diaria.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 44. El ejemplo de la sabana sale del modelo de la lámina 2, con valores inventados para practicar. La última frase es una deducción propia a partir de la p. 44.</p>
+    </div>
+  </div>
+</section>
+
+<section id="onda">
+  <p class="lam">Lámina 2</p>
+  <h2>La onda de calor bajo tierra</h2>
+  <p class="sec-lead">Mueve la hora o dale play. Mira cómo el calor de la tarde baja por el perfil, se achica y llega tarde. Luego cambia la cobertura del suelo.</p>
+  <div class="plate">
+    <div class="plate-grid">
+      <svg id="perfil" viewBox="0 0 520 430" role="img" aria-label="Perfil de suelo con termómetros a 5, 10, 20, 50 y 100 centímetros y, al lado, la gráfica de temperatura contra profundidad a la hora elegida, con la envolvente de mínimos y máximos del día"></svg>
+      <div>
+        <svg id="serie" viewBox="0 0 520 250" role="img" aria-label="Temperatura a lo largo del día en cada profundidad, con una línea vertical en la hora elegida"></svg>
+        <div class="ctl"><label for="hora">Hora del día: <span id="horaV">14:00</span></label>
+          <input type="range" id="hora" min="0" max="24" step="0.25" value="14"></div>
+        <div class="controls"><button type="button" class="primary" id="playBtn">▶ Pasar el día</button>
+          <div class="grow"><label for="cob" class="sr">Cobertura</label>
+            <select id="cob">
+              <option value="0" selected>Suelo desnudo</option>
+              <option value="1">Mulch delgado</option>
+              <option value="2">Mulch grueso</option>
+            </select></div></div>
+        <div class="readout"><div><span>Rango del día a 5 cm</span><strong id="rRango">—</strong></div><div><span>Máximo a 20 cm</span><strong id="rLag">—</strong></div><div><span>Rango a 50 cm</span><strong id="rHondo">—</strong></div></div>
+        <p class="verdict" id="ondaV" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="src">Modelo: la temperatura de un suelo uniforme cuando la superficie oscila (Ochsner, 2019, sec. 13.4, ec. 13-4 a 13-6), con difusividad térmica de 0.50 × 10⁻⁶ m²/s, que da una profundidad de amortiguamiento de 11.7 cm. Para que el mínimo de la superficie quede cerca del amanecer, la onda de la superficie se armó con dos ondas (de 24 h y de 12 h) y cada una se propagó con la misma ecuación: cálculo propio. La media y el rango de cada cobertura son inventados para mostrar la tendencia que describen Unger (1978) y Santos et al. (2022). Dibujo propio; la escala de profundidad está comprimida y el día pasa en segundos.</p>
+  </div>
+  <div class="duo" style="margin-top:16px">
+    <div class="card">
+      <p><strong>Tres reglas que muestra la lámina:</strong></p>
+      <ul class="clean">
+        <li><strong>Se achica:</strong> la oscilación cae a 37 % cada 11.7 cm en este suelo. A 5 cm queda cerca de dos tercios de la de la superficie; a 50 cm casi nada.</li>
+        <li><strong>Llega tarde:</strong> en este suelo el pico tarda unas 3 horas en bajar 10 cm. Por eso a media noche el suelo a 20 cm puede estar más caliente que la superficie.</li>
+        <li><strong>La media no cambia con la profundidad</strong> en este modelo: lo que cambia es cuánto se aleja de ella en el día.</li>
+      </ul>
+      <p class="src">Fuentes: Ochsner (2019), sec. 13.4; Lalić et al. (2018), p. 44 y 46. Los valores de 3 horas y de dos tercios son cálculo propio con la ec. 13-6 y la ec. 13-4.</p>
+    </div>
+    <div class="card">
+      <p><strong>Qué cambia la cobertura:</strong> el mulch de paja o los residuos frenan la radiación que llega a la superficie. El suelo debajo se calienta menos de día, varía menos y, en promedio, queda más frío. En experimentos con paja sobre el suelo bajaron la media, el máximo y el mínimo a 10 cm; al quitar la paja de caña, la capa de 0 a 5 cm se calentó 2 a 3 °C y su rango diario creció 5 a 9 °C.</p>
+      <p><strong>Qué cambia la humedad:</strong> un suelo húmedo guarda más calor y lo conduce mejor hacia abajo. Se calienta más despacio en la superficie, pero la onda llega más hondo. Este modelo no tiene control de humedad porque usa un solo valor de difusividad.</p>
+      <p class="src">Fuentes: Unger (1978); Santos et al. (2022); Lalić et al. (2018), p. 43.</p>
+    </div>
+  </div>
+</section>
+
+<section id="analogo">
+  <p class="lam">Lámina 3</p>
+  <h2>Los geotermómetros</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="geo" viewBox="0 0 520 330" role="img" aria-label="Geotermómetros de tallo acodado a 5, 10 y 20 centímetros bajo suelo desnudo, y termómetros de tubo a 50 y 100 centímetros bajo grama, colgados de una cadena"></svg>
+      <div class="ctl"><label for="tubo">Termómetro de tubo</label>
+        <select id="tubo"><option value="50" selected>50 cm</option><option value="100">100 cm</option></select></div>
+      <label class="opt"><input type="checkbox" id="cera" checked> Bulbo envuelto en cera</label>
+      <div class="controls"><button type="button" class="primary" id="sacarBtn">Sacar y leer</button><button type="button" id="volverBtn" disabled>Devolverlo al tubo</button></div>
+      <div class="readout"><div><span>Suelo en esa profundidad</span><strong id="rSuelo">—</strong></div><div><span>Aire a las 9:00</span><strong>15.0 °C</strong></div><div><span>Lectura</span><strong id="rLect">—</strong></div></div>
+      <p class="verdict" id="geoV" aria-live="polite">Lectura de las 9:00. Elige el tubo y sácalo.</p>
+      <p class="src">Dibujo propio, no está a escala. La temperatura del aire y la rapidez con que cambia la lectura son inventadas para mostrar el efecto de la cera; el reloj de la animación va más rápido que el real.</p>
+    </div>
+    <div class="card">
+      <p><strong>De tallo acodado (5, 10 y 20 cm):</strong> termómetros de vidrio con el tallo doblado en ángulo recto. El bulbo queda enterrado a la profundidad exacta, bajo una parcela de suelo desnudo, y la escala queda afuera, acostada sobre la superficie. Se leen sin sacarlos.</p>
+      <p><strong>De tubo (30, 50 y 100 cm):</strong> un tubo de plástico o de acero se entierra hasta la profundidad de medida, bajo grama. Adentro cuelga de una cadena un termómetro con el bulbo envuelto en cera de parafina. Para leerlo se saca, se lee rápido y se vuelve a bajar.</p>
+      <p><strong>Para qué la cera:</strong> hace que el bulbo responda despacio. Así, en los segundos que el termómetro está afuera, la lectura casi no se mueve hacia la temperatura del aire. A esas profundidades no se pierde nada, porque el suelo cambia muy poco en el día.</p>
+      <p><strong>Cómo se lee:</strong></p>
+      <ul class="clean">
+        <li>Una vez al día, siempre a la misma hora.</li>
+        <li>Primero los de tallo acodado; luego, uno por uno, los de tubo, sin dejarlos afuera.</li>
+        <li>Se anota la profundidad junto a cada dato.</li>
+      </ul>
+      <p class="src">Fuentes: University of Reading, Atmospheric Observatory, “Earth temperatures” (2018); Principles of Agroclimatology, diap. 51; Guía OMM-N.° 8, cap. 2 (borrador 2018), § 2.1.4.2.2, p. 6.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <p class="lam">Lámina 4</p>
+  <h2>¿Dónde se instala?</h2>
+  <div class="duo">
+    <div class="card">
+      <svg id="sitio" viewBox="0 0 520 300" role="img" aria-label="Plano de una estación vista desde arriba, con cinco sitios posibles para los geotermómetros"></svg>
+      <div class="ctl"><label for="lugar">Pon los geotermómetros en…</label>
+        <select id="lugar">
+          <option value="1" selected>1. Una parcela llana de suelo desnudo, como el del lote</option>
+          <option value="2">2. Al pie del árbol</option>
+          <option value="3">3. Sobre el camino de la estación</option>
+          <option value="4">4. En el borde del talud</option>
+          <option value="5">5. Junto al montón de compost</option>
+        </select></div>
+      <p class="verdict" id="sitioV" aria-live="polite"></p>
+      <p class="src">Dibujo propio, no está a escala.</p>
+    </div>
+    <div class="card">
+      <p><strong>La parcela:</strong> llana, de suelo desnudo, de unos 2 × 2 m, y con el mismo suelo del área que se quiere conocer.</p>
+      <p><strong>Qué se anota de la parcela:</strong> el tipo de suelo, la cobertura, y la pendiente con su orientación. Si se puede, también la densidad aparente, la humedad a capacidad de campo y la estructura.</p>
+      <p><strong>Qué va bajo qué:</strong> en la estación de la Universidad de Reading, los de 5, 10 y 20 cm están bajo suelo desnudo y los de 30, 50 y 100 cm bajo grama, a pocos metros. Los sensores automáticos van aparte, a las mismas profundidades.</p>
+      <p><strong>Por qué importa:</strong> la temperatura del suelo depende de lo que pasa en su superficie: sombra, color, compactación, humedad. Si la parcela no se parece al lote, el dato no sirve para decidir en el lote.</p>
+      <p class="src">Fuentes: Guía OMM-N.° 8, vol. I, cap. 2 (borrador 2018), § 2.1.4.2.2, p. 6; University of Reading, “Earth temperatures”; Lalić et al. (2018), p. 43.</p>
+    </div>
+  </div>
+</section>
+
+<section id="actual">
+  <p class="lam">Lámina 5</p>
+  <h2>La versión actual: sondas de platino y datalogger</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <svg id="pt" viewBox="0 0 520 300" role="img" aria-label="Sondas de temperatura enterradas a varias profundidades, conectadas a un datalogger que dibuja las curvas de tres días"></svg>
+      <div class="controls"><button type="button" class="primary" id="logBtn">▶ Descargar 3 días</button></div>
+      <div class="readout"><div><span>Datos por sonda en 3 días</span><strong id="rN">0</strong></div><div><span>Rango a 5 cm</span><strong id="rL5">—</strong></div><div><span>Rango a 100 cm</span><strong id="rL100">—</strong></div></div>
+      <p class="src">Dibujo propio. Curvas del modelo de la lámina 2 para suelo desnudo, con un dato cada 10 minutos (intervalo de ejemplo). Los tres días son inventados para practicar.</p>
+    </div>
+    <div class="card">
+      <p><strong>Qué cambia:</strong> en lugar de termómetros de vidrio se entierran sondas eléctricas, casi siempre de platino (Pt100: su resistencia cambia con la temperatura). Un datalogger las lee a cada rato y guarda la curva completa del día.</p>
+      <p><strong>Por qué se cambiaron:</strong> la guía de la OMM recomienda los sensores eléctricos y pide reemplazar los termómetros de mercurio lo antes posible. Para estaciones agrometeorológicas, las sondas de platino se prefieren a las más baratas porque responden en línea recta y casi no se descalibran; su exactitud debe ser de 0.5 °C o mejor, idealmente 0.1 °C.</p>
+      <p><strong>Ejemplo con números:</strong> en el lote desnudo del modelo, un termómetro leído a las 7:00 marca 6.9 °C a 5 cm. Ese mismo día la sonda registró de 6.8 a 22.3 °C. A 100 cm, a cualquier hora, marca 12.5 °C. La lectura diaria sirve en lo hondo; cerca de la superficie hace falta la curva.</p>
+      <p><strong>Cuál elegir:</strong> para decidir siembras y seguir raíces, la sonda con datalogger. Los geotermómetros siguen siendo útiles para comparar con series antiguas y para enseñar cómo se mide.</p>
+      <p class="src">Fuentes: Guía OMM-N.° 8, cap. 2 (borrador 2018), § 2.1.4.1 y 2.1.4.5 (p. 5-6) y § 2.2.1.1 (p. 9); Lalić et al. (2018), p. 263-264 (sensores de temperatura de las estaciones). El ejemplo es cálculo propio con el modelo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="para-que">
+  <p class="lam">Lámina 6</p>
+  <h2>¿Para qué le sirve al agrónomo?</h2>
+  <div class="duo">
+    <div class="card">
+      <p><strong>Para decidir cuándo sembrar.</strong> Cada especie tiene una temperatura del suelo mínima para germinar y una óptima, con la que germina el mayor número de semillas en el menor tiempo. Lo que cuenta es la temperatura a la profundidad de la semilla.</p>
+      <table>
+        <thead><tr><th>Cultivo</th><th>Mínima</th><th>Óptima</th><th>Máxima</th></tr></thead>
+        <tbody>
+          <tr><td>Cebada</td><td>3–4</td><td>20</td><td>28–30</td></tr>
+          <tr><td>Centeno</td><td>1–2</td><td>25</td><td>30</td></tr>
+          <tr><td>Trigo</td><td>3–4</td><td>25</td><td>30–32</td></tr>
+          <tr><td>Girasol</td><td>3</td><td>28</td><td>35</td></tr>
+          <tr><td>Maíz</td><td>8–10</td><td>32–35</td><td>40–44</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.9rem;color:var(--ink2);margin-top:8px">Temperatura del suelo para la germinación, en °C.</p>
+      <p class="src">Fuente: Lalić et al. (2018), p. 47-48 (tabla 3.2).</p>
+    </div>
+    <div class="card">
+      <ul class="clean">
+        <li><strong>Raíces y nutrientes:</strong> un suelo frío frena el crecimiento de las raíces y la absorción de agua y nutrientes, y la planta puede quedar con poco vigor.</li>
+        <li><strong>Cobertura:</strong> el mulch baja los extremos y la media. En clima cálido protege la plántula del calor; en clima frío puede retrasar la siembra o el crecimiento temprano. En sorgo, la paja casi no cambió la germinación pero retrasó un poco la emergencia.</li>
+        <li><strong>Plagas del suelo:</strong> los insectos que pasan huevo, larva y pupa bajo tierra, como el gusano de la raíz del maíz (<em>Diabrotica virgifera</em>), se desarrollan según la temperatura del suelo, y con ella se modelan sus fases.</li>
+        <li><strong>Heladas y rocío:</strong> la temperatura de la superficie del suelo controla la del aire que está justo encima, donde se forman el rocío y la <a href="glosario.html#helada">helada</a>.</li>
+      </ul>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 43, 47-48 y 138; Unger (1978).</p>
+    </div>
+  </div>
+</section>
+
+<section id="ejercicio">
+  <p class="lam">Lámina 7</p>
+  <h2>Ejercicio: ¿en cuál lote siembro el maíz?</h2>
+  <div class="card">
+    <p>Una finca de la sabana tiene dos lotes vecinos con el mismo suelo. Uno quedó desnudo después de la preparación y el otro está cubierto con una capa gruesa de paja. Una sonda en cada lote registró dos días despejados a 5 y 20 cm. El maíz se va a sembrar a 5 cm. Mueve la hora para leer las curvas.</p>
+    <svg id="reg" viewBox="0 0 520 300" role="img" aria-label="Curvas de temperatura del suelo a 5 y 20 centímetros durante dos días en los lotes A y B, con una línea en 10 grados"></svg>
+    <div class="ctl"><label for="hReg">Hora: <span id="hRegV">día 1, 14:00</span></label>
+      <input type="range" id="hReg" min="0" max="47.5" step="0.5" value="14"></div>
+    <div class="readout four"><div><span>A · 5 cm</span><strong id="rA5">—</strong></div><div><span>A · 20 cm</span><strong id="rA20">—</strong></div><div><span>B · 5 cm</span><strong id="rB5">—</strong></div><div><span>B · 20 cm</span><strong id="rB20">—</strong></div></div>
+    <div class="verdict" style="margin-top:14px">
+      <ul class="clean" style="margin:0">
+        <li>Maíz: temperatura mínima del suelo para germinar, 8 a 10 °C; óptima, 32 a 35 °C.</li>
+        <li>La semilla queda a 5 cm de profundidad.</li>
+      </ul>
+    </div>
+    <form id="quiz" autocomplete="off" style="margin-top:14px">
+      <fieldset><legend>1. ¿Cuál lote tiene la paja?</legend>
+        <label class="opt"><input type="radio" name="q1" value="A"> Lote A</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> Lote B</label>
+      </fieldset>
+      <div class="q"><label for="q2">2. En el lote B, ¿cuántas horas después del máximo a 5 cm llega el máximo a 20 cm?</label><input id="q2" inputmode="decimal"></div>
+      <fieldset><legend>3. ¿Qué decides?</legend>
+        <label class="opt"><input type="radio" name="q3" value="a"> Sembrar primero en el lote A: a las 7:00 su suelo está más caliente que el del B.</label>
+        <label class="opt"><input type="radio" name="q3" value="b"> Sembrar primero en el lote B: a 5 cm pasa casi la mitad del día por encima de 10 °C; el A casi no pasa de 10 °C.</label>
+        <label class="opt"><input type="radio" name="q3" value="c"> No sembrar en ninguno: los dos bajan de 10 °C en la madrugada.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>El lote A tiene la paja: a 5 cm solo varía de 8.1 a 12.0 °C, mientras el B va de 6.8 a 22.3 °C. En el B el máximo pasa por 5 cm a las 14:30 y por 20 cm a las 18:30: llega 4 horas tarde. A las 7:00 el A parece más caliente (8.1 contra 6.9 °C), pero es la hora más fría del lote desnudo. En el día, el B pasa unas 11.5 horas por encima de 10 °C a 5 cm y el A unas 8, casi sin pasar de 12 °C. La semilla del B tendrá antes temperatura suficiente para germinar.</p>
+    </form>
+    <div id="dyn" hidden>
+      <p class="verdict"><strong>Lo que no se puede concluir:</strong> estos datos no dicen cuántos días tardará en emerger el maíz, porque los dos lotes están lejos del óptimo de 32 a 35 °C. Tampoco dicen nada de la humedad, y la paja suele conservarla. Son solo dos días despejados: con días nublados el lote desnudo se calienta menos. Y no dicen que la paja sea mala: en clima cálido, bajar el máximo protege la plántula.</p>
+    </div>
+    <details class="sol">
+      <summary>Ver cómo se resuelve</summary>
+      <ol>
+        <li><strong>La paja:</strong> busca el lote cuya curva de 5 cm se mueve menos. El A va de 8.1 a 12.0 °C; el B, de 6.8 a 22.3 °C. La paja es del <strong>lote A</strong>.</li>
+        <li><strong>El retraso:</strong> mueve la hora hasta el pico de cada curva del B. A 5 cm el máximo (22.3 °C) es a las 14:30; a 20 cm (14.8 °C) es a las 18:30. Retraso: <strong>4 horas</strong>.</li>
+        <li><strong>La trampa de las 7:00:</strong> a esa hora el A marca 8.1 °C y el B 6.9 °C. Pero el B está en su mínimo, y pasa de 10 °C desde las 9:30 hasta las 20:30.</li>
+        <li><strong>La decisión:</strong> en el B la semilla pasa unas 11.5 horas al día por encima de 10 °C, con una media de 12.5 °C; en el A unas 8 horas, con una media de 9.5 °C. Se siembra primero el <strong>lote B</strong>: la segunda opción.</li>
+      </ol>
+    </details>
+    <p class="src">Finca, lotes y datos inventados para practicar, generados con el modelo de la lámina 2. Temperaturas de germinación del maíz: Lalić et al. (2018), p. 48 (tabla 3.2).</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <p class="lam">Lámina 8</p>
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Profundidad exacta:</strong> cerca de la superficie, un centímetro cuenta. En el lote desnudo del modelo, el rango diario a 4 cm es de 17.0 °C y a 6 cm de 14.2 °C (cálculo propio).</li>
+      <li><strong>Hora fija:</strong> a 5 y 10 cm la lectura depende mucho de la hora. Si cambia la hora de lectura, los datos de días distintos ya no se pueden comparar.</li>
+      <li><strong>Parcela representativa:</strong> llana y con el mismo suelo del lote. Sombra, compactación o materia orgánica distinta cambian el dato.</li>
+      <li><strong>Lectura rápida:</strong> el termómetro de tubo se lee apenas sale y se devuelve de inmediato; la cera solo da unos segundos de margen.</li>
+      <li><strong>Anotar la parcela:</strong> tipo de suelo, cobertura, pendiente y orientación. Sin eso, el dato no se puede comparar con otra estación.</li>
+      <li><strong>Mercurio:</strong> los termómetros de mercurio se están reemplazando; si se rompe uno, el mercurio contamina el suelo de la parcela.</li>
+    </ul>
+    <p class="src">Fuentes: Guía OMM-N.° 8, cap. 2 (borrador 2018), § 2.1.4.2.2 y 2.1.4.5, p. 6; University of Reading, “Earth temperatures”; Lalić et al. (2018), p. 43-44. Los rangos a 4 y 6 cm son cálculo propio con el modelo.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Lalić, B., Eitzinger, J., Dalla Marta, A., Orlandini, S., Firanj Sremac, A. y Pacher, B. (2018). <em>Agricultural Meteorology and Climatology</em>. Firenze University Press, cap. 3 y 13. Organización Meteorológica Mundial. <em>Guía de instrumentos y métodos de observación</em> (OMM-N.° 8), vol. I, cap. 2, “Measurement of temperature”, borrador de la edición 2018. Ochsner, T. (2019). <em>Rain or Shine: An Introduction to Soil Physical Properties and Processes</em>, sec. 13.4. Oklahoma State University Libraries, licencia CC BY 4.0 (<a href="https://open.library.okstate.edu/rainorshine/chapter/13-4-sub-surface-soil-temperatures/" rel="noopener">en línea</a>). Unger, P.W. (1978). Straw mulch effects on soil temperatures and sorghum germination and growth. <em>Agronomy Journal</em> 70(5): 858-864. Santos, A.K.B. et al. (2022). Changes in soil temperature and moisture due to sugarcane straw removal in central-southern Brazil. <em>Scientia Agricola</em> 79(6): e20200309. University of Reading, Department of Meteorology, Atmospheric Observatory. “Earth temperatures” (<a href="https://research.reading.ac.uk/meteorology/atmospheric-observatory/earth-temperatures/" rel="noopener">en línea</a>). Olaoye, Olaniyan y Ahamafule. <em>Principles of Agroclimatology</em> (lecciones del curso).</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function hhmm(h) { h = ((h % 24) + 24) % 24; var H = Math.floor(h + 1e-6), M = Math.round((h - H) * 60); if (M === 60) { H++; M = 0; } return H + ':' + (M < 10 ? '0' : '') + M; }
+
+  /* ---------- modelo: onda de 24 h + onda de 12 h que bajan por el suelo ---------- */
+  var D = 11.73, D2 = D / Math.SQRT2, W = 2 * Math.PI / 24, R2 = 0.5, T1 = 7.5, T2 = 10.5;
+  function temp(z, t, Tm, R0) {
+    var A = R0 / 2.25;
+    return Tm + A * Math.exp(-z / D) * Math.sin(W * (t - T1) - z / D) + R2 * A * Math.exp(-z / D2) * Math.sin(2 * W * (t - T2) - z / D2);
+  }
+  function dayStats(z, Tm, R0, step) {
+    step = step || 0.5;
+    var mn = 1e9, mx = -1e9, tmn = 0, tmx = 0, t, v;
+    for (t = 0; t < 24; t += step) { v = Math.round(temp(z, t, Tm, R0) * 10) / 10; if (v < mn) { mn = v; tmn = t; } if (v > mx) { mx = v; tmx = t; } }
+    return { mn: mn, mx: mx, tmn: tmn, tmx: tmx };
+  }
+  var COVERS = [
+    { Tm: 12.5, R0: 24, txt: 'suelo desnudo' },
+    { Tm: 11.0, R0: 14, txt: 'mulch delgado' },
+    { Tm: 9.5, R0: 6, txt: 'mulch grueso' }
+  ];
+  var DEPTHS = [5, 10, 20, 50, 100];
+
+  /* colores de temperatura: frío (azul) → neutro → caliente (rojo) */
+  function lerp(a, b, k) { return Math.round(a + (b - a) * k); }
+  function heat(T) {
+    var k = Math.max(0, Math.min(1, (T - 6) / 18)), c0 = [58, 110, 178], c1 = [236, 224, 196], c2 = [204, 74, 38], a, b, kk;
+    if (k < 0.5) { a = c0; b = c1; kk = k / 0.5; } else { a = c1; b = c2; kk = (k - 0.5) / 0.5; }
+    return 'rgb(' + lerp(a[0], b[0], kk) + ',' + lerp(a[1], b[1], kk) + ',' + lerp(a[2], b[2], kk) + ')';
+  }
+
+  /* horizontes del perfil */
+  var HZ = [{ z0: 0, z1: 25, c: 'var(--hz-a)', n: 'Ap' }, { z0: 25, z1: 70, c: 'var(--hz-b)', n: 'B' }, { z0: 70, z1: 100, c: 'var(--hz-c)', n: 'C' }];
+
+  /* ---------- lámina 0 ---------- */
+  (function () {
+    var top = 120, K = 17, s = '';
+    function y(z) { return top + K * Math.sqrt(z); }
+    s += '<rect x="0" y="0" width="960" height="' + top + '" fill="var(--sky)"/>';
+    s += '<circle cx="820" cy="52" r="22" fill="var(--sun)"/>';
+    HZ.forEach(function (h) { s += '<rect x="0" y="' + y(h.z0).toFixed(1) + '" width="960" height="' + (y(h.z1) - y(h.z0)).toFixed(1) + '" fill="' + h.c + '"/>'; });
+    s += '<rect x="0" y="' + y(100) + '" width="960" height="' + (300 - y(100)) + '" fill="var(--hz-r)"/>';
+    var i, x;
+    for (i = 0; i < 70; i++) { x = (i * 137) % 960; s += '<circle cx="' + x + '" cy="' + (y(30) + (i * 53) % 120).toFixed(1) + '" r="' + (1.5 + (i % 3)) + '" fill="var(--hz-ink)" opacity=".18"/>'; }
+    // parcela desnuda a la izquierda, grama a la derecha
+    for (x = 520; x < 960; x += 7) s += '<path d="M' + x + ',' + top + ' l -2,-9 M' + (x + 3) + ',' + top + ' l 2,-11" stroke="var(--grass)" stroke-width="1.6"/>';
+    s += '<line x1="0" x2="960" y1="' + top + '" y2="' + top + '" stroke="var(--hz-ink)" stroke-width="2"/>';
+    DEPTHS.forEach(function (z) {
+      var yy = y(z);
+      s += '<line x1="78" x2="920" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="var(--hz-ink)" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>';
+      s += '<circle cx="' + (z <= 20 ? 300 : 700) + '" cy="' + yy.toFixed(1) + '" r="6" fill="var(--heat)" stroke="var(--hz-ink)" stroke-width="1.5"/>';
+      s += '<text x="12" y="' + (yy + 5).toFixed(1) + '" class="plabel">' + z + ' cm</text>';
+    });
+    s += '<text x="300" y="' + (top - 14) + '" text-anchor="middle" class="plabel">Suelo desnudo · 5, 10 y 20 cm</text>';
+    s += '<text x="700" y="' + (top - 22) + '" text-anchor="middle" class="plabel">Bajo grama · 50 y 100 cm</text>';
+    HZ.forEach(function (h) { s += '<text x="944" y="' + ((y(h.z0) + y(h.z1)) / 2 + 5).toFixed(1) + '" text-anchor="end" class="plabel hz">' + h.n + '</text>'; });
+    $('heroSvg').innerHTML = s;
+  })();
+
+  /* ---------- lámina 2: perfil y serie ---------- */
+  var hora = 14, playing = false, raf = null, lastTs = null;
+  var PT = 80, PK = 32;               // perfil: superficie y escala
+  function yz(z) { return PT + PK * Math.sqrt(z); }
+  var PX0 = 300, PX1 = 505, TMIN = 4, TMAX = 30;
+  function xT(T) { return PX0 + (T - TMIN) / (TMAX - TMIN) * (PX1 - PX0); }
+  var DCOL = ['var(--d1)', 'var(--d2)', 'var(--d3)', 'var(--d4)', 'var(--d5)'];
+  function cover() { return COVERS[Number($('cob').value)]; }
+
+  function drawPerfil() {
+    var c = cover(), s = '', i, z, T;
+    // cielo con Sol o Luna
+    var day = hora > 6 && hora < 18;
+    s += '<rect x="10" y="10" width="250" height="' + (PT - 10) + '" fill="var(--sky)" rx="6"/>';
+    if (day) {
+      var a = (hora - 6) / 12 * Math.PI, sx = 135 - 105 * Math.cos(a), sy = PT - 12 - 52 * Math.sin(a);
+      s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="10" fill="var(--sun)"/>';
+    } else {
+      s += '<circle cx="200" cy="30" r="8" fill="var(--axis)"/><circle cx="204" cy="27" r="7" fill="var(--sky)"/>';
+    }
+    // suelo con horizontes y franjas de temperatura
+    HZ.forEach(function (h) { s += '<rect x="10" y="' + yz(h.z0).toFixed(1) + '" width="250" height="' + (yz(h.z1) - yz(h.z0)).toFixed(1) + '" fill="' + h.c + '"/>'; });
+    for (i = 0; i < 60; i++) {
+      var za = Math.pow(i / 60, 2) * 100, zb = Math.pow((i + 1) / 60, 2) * 100;
+      T = temp((za + zb) / 2, hora, c.Tm, c.R0);
+      s += '<rect x="10" y="' + yz(za).toFixed(1) + '" width="250" height="' + (yz(zb) - yz(za) + 0.6).toFixed(1) + '" fill="' + heat(T) + '" opacity=".62"/>';
+    }
+    HZ.forEach(function (h) { s += '<text x="254" y="' + (yz(h.z0) + 14).toFixed(1) + '" text-anchor="end" class="plabel hz">' + h.n + '</text>'; });
+    // cobertura
+    var cv = Number($('cob').value);
+    if (cv > 0) {
+      var n = cv === 1 ? 26 : 60, th = cv === 1 ? 4 : 9;
+      for (i = 0; i < n; i++) { var x = 12 + (i * 97) % 246, yy = PT - 1 - (i * 13) % th; s += '<line x1="' + x + '" x2="' + (x + 14) + '" y1="' + yy + '" y2="' + (yy - 3 + (i % 3) * 2) + '" stroke="var(--straw)" stroke-width="2.2" stroke-linecap="round"/>'; }
+    }
+    s += '<line x1="10" x2="260" y1="' + PT + '" y2="' + PT + '" stroke="var(--hz-ink)" stroke-width="2"/>';
+    // termómetros
+    DEPTHS.forEach(function (z, k) {
+      var yy = yz(z), v = temp(z, hora, c.Tm, c.R0);
+      s += '<line x1="40" x2="70" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="var(--hz-ink)" stroke-width="3" stroke-linecap="round"/>';
+      s += '<circle cx="70" cy="' + yy.toFixed(1) + '" r="6" fill="' + heat(v) + '" stroke="var(--hz-ink)" stroke-width="1.5"/>';
+      s += '<rect x="80" y="' + (yy - 12).toFixed(1) + '" width="140" height="24" rx="5" fill="var(--surface)" stroke="' + DCOL[k] + '" stroke-width="2"/>';
+      s += '<text x="150" y="' + (yy + 5).toFixed(1) + '" text-anchor="middle" class="mono">' + z + ' cm · ' + f1(v) + ' °C</text>';
+    });
+    // gráfica temperatura contra profundidad
+    s += '<rect x="' + PX0 + '" y="' + PT + '" width="' + (PX1 - PX0) + '" height="' + (yz(100) - PT) + '" fill="var(--surface)" stroke="var(--axis)"/>';
+    for (T = 5; T <= 30; T += 5) {
+      s += '<line x1="' + xT(T).toFixed(1) + '" x2="' + xT(T).toFixed(1) + '" y1="' + PT + '" y2="' + yz(100) + '" stroke="var(--grid)"/>';
+      s += '<text x="' + xT(T).toFixed(1) + '" y="' + (PT - 8) + '" text-anchor="middle">' + T + '</text>';
+    }
+    s += '<text x="' + ((PX0 + PX1) / 2) + '" y="' + (PT - 26) + '" text-anchor="middle">Temperatura (°C)</text>';
+    DEPTHS.forEach(function (z) { s += '<line x1="' + PX0 + '" x2="' + PX1 + '" y1="' + yz(z).toFixed(1) + '" y2="' + yz(z).toFixed(1) + '" stroke="var(--grid)" stroke-dasharray="2 4"/><text x="' + (PX0 - 6) + '" y="' + (yz(z) + 4).toFixed(1) + '" text-anchor="end">' + z + '</text>'; });
+    // envolvente del día
+    var left = [], right = [];
+    for (i = 0; i <= 50; i++) {
+      z = Math.pow(i / 50, 2) * 100;
+      var st = dayStats(z, c.Tm, c.R0, 0.25);
+      left.push(xT(st.mn).toFixed(1) + ',' + yz(z).toFixed(1));
+      right.unshift(xT(st.mx).toFixed(1) + ',' + yz(z).toFixed(1));
+    }
+    s += '<polygon points="' + left.concat(right).join(' ') + '" fill="var(--heat)" opacity=".16"/>';
+    s += '<polyline points="' + left.join(' ') + '" fill="none" stroke="var(--cold)" stroke-width="1.3" stroke-dasharray="4 3"/>';
+    s += '<polyline points="' + right.join(' ') + '" fill="none" stroke="var(--heat)" stroke-width="1.3" stroke-dasharray="4 3"/>';
+    // perfil actual
+    var pts = [];
+    for (i = 0; i <= 60; i++) { z = Math.pow(i / 60, 2) * 100; pts.push(xT(temp(z, hora, c.Tm, c.R0)).toFixed(1) + ',' + yz(z).toFixed(1)); }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--ink)" stroke-width="2.4"/>';
+    DEPTHS.forEach(function (z, k) { s += '<circle cx="' + xT(temp(z, hora, c.Tm, c.R0)).toFixed(1) + '" cy="' + yz(z).toFixed(1) + '" r="5" fill="' + DCOL[k] + '" stroke="var(--surface)" stroke-width="1.5"/>'; });
+    s += '<text x="' + (PX1) + '" y="' + (yz(100) + 18) + '" text-anchor="end">cm · franja: mín. y máx. del día</text>';
+    $('perfil').innerHTML = s;
+  }
+
+  var SX0 = 44, SX1 = 505, SY0 = 20, SY1 = 210, S_TMIN = 4, S_TMAX = 30;
+  function sx(t) { return SX0 + t / 24 * (SX1 - SX0); }
+  function sy(T) { return SY1 - (T - S_TMIN) / (S_TMAX - S_TMIN) * (SY1 - SY0); }
+  function drawSerie() {
+    var c = cover(), s = '', t, T, k;
+    s += '<rect x="' + sx(0) + '" y="' + SY0 + '" width="' + (sx(6) - sx(0)) + '" height="' + (SY1 - SY0) + '" fill="var(--grid)" opacity=".55"/>';
+    s += '<rect x="' + sx(18) + '" y="' + SY0 + '" width="' + (sx(24) - sx(18)) + '" height="' + (SY1 - SY0) + '" fill="var(--grid)" opacity=".55"/>';
+    for (T = 5; T <= 30; T += 5) s += '<line x1="' + SX0 + '" x2="' + SX1 + '" y1="' + sy(T).toFixed(1) + '" y2="' + sy(T).toFixed(1) + '" stroke="var(--grid)"/><text x="' + (SX0 - 6) + '" y="' + (sy(T) + 4).toFixed(1) + '" text-anchor="end">' + T + '</text>';
+    for (t = 0; t <= 24; t += 6) s += '<text x="' + sx(t).toFixed(1) + '" y="' + (SY1 + 16) + '" text-anchor="middle">' + t + ':00</text>';
+    s += '<text x="' + (SX0 - 6) + '" y="' + (SY0 - 6) + '" text-anchor="end">°C</text>';
+    DEPTHS.forEach(function (z, k) {
+      var p = [];
+      for (t = 0; t <= 24.001; t += 0.25) p.push(sx(t).toFixed(1) + ',' + sy(temp(z, t, c.Tm, c.R0)).toFixed(1));
+      s += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + DCOL[k] + '" stroke-width="' + (k < 2 ? 2.4 : 2) + '"/>';
+      var st = dayStats(z, c.Tm, c.R0, 0.25);
+      if (z <= 20) s += '<circle cx="' + sx(st.tmx).toFixed(1) + '" cy="' + sy(st.mx).toFixed(1) + '" r="3.5" fill="' + DCOL[k] + '"/>';
+    });
+    s += '<line x1="' + sx(hora).toFixed(1) + '" x2="' + sx(hora).toFixed(1) + '" y1="' + SY0 + '" y2="' + SY1 + '" stroke="var(--ink)" stroke-width="1.5"/>';
+    // leyenda
+    DEPTHS.forEach(function (z, k) { var lx = SX0 + 8 + k * 86; s += '<line x1="' + lx + '" x2="' + (lx + 18) + '" y1="' + (SY1 + 34) + '" y2="' + (SY1 + 34) + '" stroke="' + DCOL[k] + '" stroke-width="3"/><text x="' + (lx + 23) + '" y="' + (SY1 + 38) + '">' + z + ' cm</text>'; });
+    $('serie').innerHTML = s;
+  }
+  function textOnda() {
+    var c = cover(), v0 = temp(0, hora, c.Tm, c.R0), v20 = temp(20, hora, c.Tm, c.R0);
+    var s5 = dayStats(5, c.Tm, c.R0, 0.25), s20 = dayStats(20, c.Tm, c.R0, 0.25), s50 = dayStats(50, c.Tm, c.R0, 0.25);
+    $('rRango').textContent = f1(s5.mx - s5.mn) + ' °C';
+    $('rLag').textContent = hhmm(s20.tmx);
+    $('rHondo').textContent = f1(s50.mx - s50.mn) + ' °C';
+    var dv = temp(0, hora + 0.25, c.Tm, c.R0) - v0, d20 = temp(20, hora + 0.25, c.Tm, c.R0) - v20, msg;
+    if (dv < 0 && d20 > 0) msg = 'La superficie ya se está enfriando, pero a 20 cm la temperatura todavía sube: el calor de la tarde sigue bajando por el perfil.';
+    else if (dv > 0 && d20 < 0) msg = 'La superficie ya se calienta con el Sol, pero a 20 cm todavía sigue bajando: allá apenas llega el frío de la noche.';
+    else if (v20 > v0) msg = 'Ahora el suelo a 20 cm está más caliente que la superficie: guarda el calor del día anterior.';
+    else msg = 'La superficie está más caliente que el suelo de abajo: el calor fluye hacia abajo.';
+    $('ondaV').textContent = hhmm(hora) + ' · ' + c.txt + '. ' + msg;
+  }
+  function renderOnda() { $('horaV').textContent = hhmm(hora); drawPerfil(); drawSerie(); textOnda(); }
+  function stepPlay(ts) {
+    if (!playing) return;
+    if (lastTs === null) lastTs = ts;
+    var dt = (ts - lastTs) / 1000; lastTs = ts;
+    hora += dt * 1.6;
+    if (hora >= 24) hora -= 24;
+    $('hora').value = String(Math.round(hora * 4) / 4);
+    renderOnda();
+    raf = requestAnimationFrame(stepPlay);
+  }
+  function stopPlay() { playing = false; lastTs = null; if (raf) cancelAnimationFrame(raf); $('playBtn').textContent = '▶ Pasar el día'; }
+  $('playBtn').addEventListener('click', function () {
+    if (playing) { stopPlay(); return; }
+    if (reduce) { hora = (Math.floor(hora / 3) + 1) * 3 % 24; $('hora').value = String(hora); renderOnda(); return; }
+    playing = true; $('playBtn').textContent = '❚❚ Pausar'; raf = requestAnimationFrame(stepPlay);
+  });
+  $('hora').addEventListener('input', function () { stopPlay(); hora = Number(this.value); renderOnda(); });
+  $('cob').addEventListener('change', renderOnda);
+  renderOnda();
+
+  /* ---------- lámina 3: geotermómetros ---------- */
+  var G_TOP = 130, G_K = 17;
+  function gy(z) { return G_TOP + G_K * Math.sqrt(z); }
+  var AIR = 15.0, out = 0, secs = 0, gRaf = null, gLast = null, reading = null;
+  function soilAt(z) { return temp(z, 9, COVERS[0].Tm, COVERS[0].R0); }
+  function drawGeo() {
+    var s = '', z50 = Number($('tubo').value), i;
+    s += '<rect x="0" y="0" width="520" height="' + G_TOP + '" fill="var(--sky)"/>';
+    s += '<rect x="0" y="' + G_TOP + '" width="520" height="' + (330 - G_TOP) + '" fill="var(--hz-a)"/>';
+    s += '<rect x="0" y="' + gy(25).toFixed(1) + '" width="520" height="' + (gy(70) - gy(25)).toFixed(1) + '" fill="var(--hz-b)"/>';
+    s += '<rect x="0" y="' + gy(70).toFixed(1) + '" width="520" height="' + (330 - gy(70)).toFixed(1) + '" fill="var(--hz-c)"/>';
+    for (i = 280; i < 520; i += 6) s += '<path d="M' + i + ',' + G_TOP + ' l -2,-8 M' + (i + 3) + ',' + G_TOP + ' l 2,-10" stroke="var(--grass)" stroke-width="1.5"/>';
+    s += '<line x1="0" x2="520" y1="' + G_TOP + '" y2="' + G_TOP + '" stroke="var(--hz-ink)" stroke-width="2"/>';
+    s += '<text x="120" y="22" text-anchor="middle" class="plabel">Suelo desnudo</text><text x="400" y="22" text-anchor="middle" class="plabel">Grama</text>';
+    // tallo acodado: tallo horizontal sobre el suelo y codo que baja al bulbo
+    [5, 10, 20].forEach(function (z, k) {
+      var x = 70 + k * 70, yb = gy(z), yTop = G_TOP - 5 - k * 5;
+      s += '<path d="M' + (x - 50) + ',' + yTop + ' L' + x + ',' + yTop + ' L' + x + ',' + yb.toFixed(1) + '" fill="none" stroke="var(--glass)" stroke-width="7" stroke-linejoin="round"/>';
+      s += '<path d="M' + (x - 48) + ',' + yTop + ' L' + x + ',' + yTop + ' L' + x + ',' + yb.toFixed(1) + '" fill="none" stroke="var(--alc)" stroke-width="2"/>';
+      s += '<circle cx="' + x + '" cy="' + yb.toFixed(1) + '" r="5" fill="var(--alc)"/>';
+      s += '<text x="' + (x + 8) + '" y="' + (yb + 4).toFixed(1) + '" class="mono">' + z + ' cm</text>';
+    });
+    // tubos
+    [50, 100].forEach(function (z, k) {
+      var x = 340 + k * 90, yb = gy(z);
+      s += '<rect x="' + (x - 9) + '" y="' + (G_TOP - 14) + '" width="18" height="' + (yb + 14 - G_TOP + 14).toFixed(1) + '" fill="var(--page)" stroke="var(--hg)" stroke-width="2"/>';
+      s += '<rect x="' + (x - 12) + '" y="' + (G_TOP - 20) + '" width="24" height="7" rx="2" fill="var(--hg)"/>';
+      var up = (z === z50) ? out : 0, yTherm = yb - up * (yb - 40);
+      s += '<line x1="' + x + '" x2="' + x + '" y1="' + (G_TOP - 20) + '" y2="' + (yTherm - 30).toFixed(1) + '" stroke="var(--hg)" stroke-width="1.5" stroke-dasharray="3 2"/>';
+      s += '<rect x="' + (x - 4) + '" y="' + (yTherm - 30).toFixed(1) + '" width="8" height="28" rx="3" fill="var(--glass)" stroke="var(--hz-ink)" stroke-width="1"/>';
+      s += '<circle cx="' + x + '" cy="' + yTherm.toFixed(1) + '" r="' + ($('cera').checked ? 7 : 4.5) + '" fill="' + ($('cera').checked ? 'var(--wax)' : 'var(--alc)') + '" stroke="var(--hz-ink)" stroke-width="1"/>';
+      s += '<text x="' + (x + 14) + '" y="' + (yb + 4).toFixed(1) + '" class="mono">' + z + ' cm</text>';
+    });
+    if (reading !== null && out > 0.98) {
+      var lx = 214, ly = 40;
+      s += '<rect x="' + lx + '" y="' + ly + '" width="104" height="54" rx="8" fill="var(--surface)" stroke="var(--ink2)"/>';
+      s += '<text x="' + (lx + 52) + '" y="' + (ly + 20) + '" text-anchor="middle">' + Math.round(secs) + ' s afuera</text>';
+      s += '<text x="' + (lx + 52) + '" y="' + (ly + 42) + '" text-anchor="middle" class="mono big">' + f1(reading) + ' °C</text>';
+    }
+    $('geo').innerHTML = s;
+  }
+  function lect() {
+    var Ts = soilAt(Number($('tubo').value)), tau = $('cera').checked ? 400 : 25;
+    return AIR + (Ts - AIR) * Math.exp(-secs / tau);
+  }
+  function geoText() {
+    var z = Number($('tubo').value), Ts = soilAt(z);
+    $('rSuelo').textContent = f1(Ts) + ' °C';
+    $('rLect').textContent = reading === null ? '—' : f1(reading) + ' °C';
+    if (reading === null) { $('geoV').textContent = 'Lectura de las 9:00. El suelo a ' + z + ' cm está a ' + f1(Ts) + ' °C y el aire a 15.0 °C. Elige el tubo y sácalo.'; return; }
+    var err = reading - Ts;
+    $('geoV').textContent = (secs < 1 ? 'Recién salido: ' : 'Después de ' + Math.round(secs) + ' s afuera: ') + 'la lectura es ' + f1(reading) + ' °C, ' + f1(Math.abs(err)) + ' °C ' + (err >= 0 ? 'por encima' : 'por debajo') + ' del suelo. ' +
+      ($('cera').checked ? 'La cera frena el cambio: hay tiempo de leer con calma.' : 'Sin cera el bulbo toma rápido la temperatura del aire: la lectura ya no es la del suelo.');
+  }
+  function geoAnim(ts) {
+    if (gLast === null) gLast = ts;
+    var dt = (ts - gLast) / 1000; gLast = ts;
+    if (out < 1) { out = Math.min(1, out + dt * 1.2); secs = 0; }
+    else { secs = Math.min(60, secs + dt * 10); }
+    reading = lect();
+    drawGeo(); geoText();
+    if (secs < 60) gRaf = requestAnimationFrame(geoAnim); else gRaf = null;
+  }
+  $('sacarBtn').addEventListener('click', function () {
+    if (gRaf) cancelAnimationFrame(gRaf);
+    $('sacarBtn').disabled = true; $('volverBtn').disabled = false; $('tubo').disabled = true; $('cera').disabled = true;
+    out = 0; secs = 0; reading = null; gLast = null;
+    if (reduce) { out = 1; secs = 60; reading = lect(); drawGeo(); geoText(); return; }
+    gRaf = requestAnimationFrame(geoAnim);
+  });
+  $('volverBtn').addEventListener('click', function () {
+    if (gRaf) cancelAnimationFrame(gRaf); gRaf = null;
+    out = 0; secs = 0; reading = null;
+    $('sacarBtn').disabled = false; $('volverBtn').disabled = true; $('tubo').disabled = false; $('cera').disabled = false;
+    drawGeo(); geoText();
+  });
+  $('tubo').addEventListener('change', function () { drawGeo(); geoText(); });
+  $('cera').addEventListener('change', function () { drawGeo(); geoText(); });
+  drawGeo(); geoText();
+
+  /* ---------- lámina 4: sitio ---------- */
+  var SITES = {
+    1: { x: 110, y: 200, ok: true, t: 'Bien. Es llana, de suelo desnudo y con el mismo suelo del lote: lo que pase en su superficie es lo que pasa en el lote.' },
+    2: { x: 420, y: 92, ok: false, t: 'No. La sombra del árbol cambia la radiación que llega a la superficie durante el día, y la lectura sale más fría y más estable que en el lote. Además, las raíces secan el suelo.' },
+    3: { x: 262, y: 160, ok: false, t: 'No. El camino está compactado y pisado: su densidad y su humedad no son las del lote, y conduce el calor distinto.' },
+    4: { x: 450, y: 238, ok: false, t: 'No. La parcela debe ser llana. En una pendiente la superficie recibe el Sol con otro ángulo; si no hay otra opción, se anotan la pendiente y su orientación.' },
+    5: { x: 70, y: 70, ok: false, t: 'No. El compost tiene otra materia orgánica, otro color y otra humedad, y además produce calor propio: no representa el lote.' }
+  };
+  function drawSitio() {
+    var v = Number($('lugar').value), s = '', k;
+    s += '<rect x="10" y="10" width="500" height="280" rx="10" fill="var(--grass-bg)" stroke="var(--axis)"/>';
+    s += '<rect x="230" y="10" width="64" height="280" fill="var(--path)"/>';
+    s += '<text x="262" y="30" text-anchor="middle" class="plabel small">camino</text>';
+    s += '<circle cx="420" cy="92" r="58" fill="var(--hz-ink)" opacity=".16"/><circle cx="400" cy="72" r="34" fill="var(--grass)" opacity=".85"/><text x="400" y="76" text-anchor="middle" class="plabel small">árbol</text>';
+    s += '<path d="M330,215 L505,215 L505,285 L330,285 Z" fill="var(--hz-b)" opacity=".55"/><path d="M340,225 l20,0 m10,15 l20,0 m15,15 l20,0" stroke="var(--hz-ink)" opacity=".5"/><text x="418" y="280" text-anchor="middle" class="plabel small">talud</text>';
+    s += '<ellipse cx="70" cy="70" rx="40" ry="26" fill="var(--hz-a)"/><text x="70" y="110" text-anchor="middle" class="plabel small">compost</text>';
+    s += '<rect x="80" y="170" width="60" height="60" fill="var(--hz-a)" stroke="var(--hz-ink)" stroke-dasharray="4 3"/><text x="110" y="246" text-anchor="middle" class="plabel small">parcela 2 × 2 m</text>';
+    s += '<rect x="160" y="40" width="40" height="34" fill="var(--wood)" stroke="var(--ink2)"/><text x="180" y="88" text-anchor="middle" class="plabel small">garita</text>';
+    for (k in SITES) {
+      var p = SITES[k], on = Number(k) === v;
+      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 15 : 11) + '" fill="' + (on ? (p.ok ? 'var(--s3)' : 'var(--s2)') : 'var(--surface)') + '" stroke="var(--ink)" stroke-width="1.5" data-k="' + k + '" style="cursor:pointer"/>';
+      s += '<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" style="pointer-events:none;fill:' + (on ? '#fff' : 'var(--ink)') + ';font-weight:700">' + k + '</text>';
+    }
+    $('sitio').innerHTML = s;
+    $('sitioV').textContent = SITES[v].t;
+    $('sitioV').className = 'verdict' + (SITES[v].ok ? '' : ' bad');
+  }
+  $('lugar').addEventListener('change', drawSitio);
+  $('sitio').addEventListener('click', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k) { $('lugar').value = k; drawSitio(); } });
+  drawSitio();
+
+  /* ---------- lámina 5: datalogger ---------- */
+  var LX0 = 270, LX1 = 500, LY0 = 60, LY1 = 220, lp = 0, lRaf = null, lLast = null;
+  function lx(t) { return LX0 + t / 72 * (LX1 - LX0); }
+  function ly(T) { return LY1 - (T - 4) / 22 * (LY1 - LY0); }
+  var LOGD = [5, 20, 100], LOGC = ['var(--d1)', 'var(--d3)', 'var(--d5)'];
+  function py(z) { return G_TOP + 14.5 * Math.sqrt(z); }
+  function drawPt() {
+    var s = '', c = COVERS[0], i, t;
+    s += '<rect x="0" y="0" width="250" height="300" fill="var(--hz-a)"/>';
+    s += '<rect x="0" y="' + py(25).toFixed(1) + '" width="250" height="' + (py(70) - py(25)).toFixed(1) + '" fill="var(--hz-b)"/>';
+    s += '<rect x="0" y="' + py(70).toFixed(1) + '" width="250" height="' + (300 - py(70)).toFixed(1) + '" fill="var(--hz-c)"/>';
+    s += '<rect x="0" y="0" width="250" height="' + G_TOP + '" fill="var(--sky)"/>';
+    s += '<line x1="0" x2="250" y1="' + G_TOP + '" y2="' + G_TOP + '" stroke="var(--hz-ink)" stroke-width="2"/>';
+    DEPTHS.forEach(function (z, k) {
+      var yy = py(z);
+      s += '<line x1="60" x2="120" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="var(--hg)" stroke-width="5" stroke-linecap="round"/>';
+      s += '<path d="M60,' + yy.toFixed(1) + ' C40,' + yy.toFixed(1) + ' 30,' + (G_TOP + 10) + ' 30,' + G_TOP + '" fill="none" stroke="var(--ink2)" stroke-width="1.2"/>';
+      s += '<text x="128" y="' + (yy + 4).toFixed(1) + '" class="mono">' + z + ' cm</text>';
+    });
+    s += '<path d="M30,' + G_TOP + ' L30,70 L170,70" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>';
+    s += '<rect x="170" y="45" width="86" height="50" rx="6" fill="var(--wood2)" stroke="var(--ink2)"/><text x="213" y="74" text-anchor="middle" class="plabel small">datalogger</text>';
+    s += '<line x1="256" x2="' + LX0 + '" y1="70" y2="70" stroke="var(--ink2)" stroke-dasharray="3 3"/>';
+    // pantalla
+    s += '<rect x="' + (LX0 - 6) + '" y="' + (LY0 - 26) + '" width="' + (LX1 - LX0 + 16) + '" height="' + (LY1 - LY0 + 66) + '" rx="8" fill="var(--screen)" stroke="var(--ink2)"/>';
+    for (i = 0; i <= 3; i++) s += '<line x1="' + lx(i * 24) + '" x2="' + lx(i * 24) + '" y1="' + LY0 + '" y2="' + LY1 + '" stroke="var(--screen-grid)"/>';
+    [10, 20].forEach(function (T) { s += '<line x1="' + LX0 + '" x2="' + LX1 + '" y1="' + ly(T) + '" y2="' + ly(T) + '" stroke="var(--screen-grid)"/><text x="' + (LX0 + 2) + '" y="' + (ly(T) - 3) + '" class="scr">' + T + ' °C</text>'; });
+    s += '<text x="' + LX0 + '" y="' + (LY0 - 10) + '" class="scr">3 días, un dato cada 10 min</text>';
+    for (i = 0; i < 3; i++) s += '<text x="' + lx(i * 24 + 12) + '" y="' + (LY1 + 16) + '" text-anchor="middle" class="scr">día ' + (i + 1) + '</text>';
+    var tEnd = lp * 72;
+    LOGD.forEach(function (z, k) {
+      var p = [];
+      for (t = 0; t <= tEnd + 1e-6; t += 1 / 6) p.push(lx(t).toFixed(1) + ',' + ly(temp(z, t, c.Tm, c.R0)).toFixed(1));
+      if (p.length > 1) s += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + LOGC[k] + '" stroke-width="2"/>';
+      s += '<line x1="' + (LX0 + 6 + k * 70) + '" x2="' + (LX0 + 20 + k * 70) + '" y1="' + (LY1 + 30) + '" y2="' + (LY1 + 30) + '" stroke="' + LOGC[k] + '" stroke-width="3"/><text x="' + (LX0 + 24 + k * 70) + '" y="' + (LY1 + 34) + '" class="scr">' + z + ' cm</text>';
+    });
+    $('pt').innerHTML = s;
+    var n = Math.floor(tEnd * 6 + 1e-6) + (lp > 0 ? 1 : 0);
+    $('rN').textContent = String(Math.min(432, n));
+    var a = dayStats(5, c.Tm, c.R0, 1 / 6), b = dayStats(100, c.Tm, c.R0, 1 / 6);
+    $('rL5').textContent = lp >= 1 ? f1(a.mx - a.mn) + ' °C' : '—';
+    $('rL100').textContent = lp >= 1 ? f1(b.mx - b.mn) + ' °C' : '—';
+  }
+  function logAnim(ts) {
+    if (lLast === null) lLast = ts;
+    lp = Math.min(1, lp + (ts - lLast) / 1000 / 4); lLast = ts;
+    drawPt();
+    if (lp < 1) lRaf = requestAnimationFrame(logAnim); else { lRaf = null; $('logBtn').textContent = '↺ Descargar otra vez'; }
+  }
+  $('logBtn').addEventListener('click', function () {
+    if (lRaf) cancelAnimationFrame(lRaf);
+    lp = 0; lLast = null;
+    if (reduce) { lp = 1; drawPt(); return; }
+    lRaf = requestAnimationFrame(logAnim);
+  });
+  drawPt();
+
+  /* ---------- lámina 7: ejercicio ---------- */
+  var LOT = { A: COVERS[2], B: COVERS[0] };
+  var RX0 = 44, RX1 = 505, RY0 = 30, RY1 = 250, hReg = 14;
+  function rx(t) { return RX0 + t / 48 * (RX1 - RX0); }
+  function ry(T) { return RY1 - (T - 4) / 22 * (RY1 - RY0); }
+  function val(lot, z, t) { return Math.round(temp(z, t, LOT[lot].Tm, LOT[lot].R0) * 10) / 10; }
+  function drawReg() {
+    var s = '', T, t, i;
+    for (i = 0; i < 2; i++) {
+      s += '<rect x="' + rx(i * 24) + '" y="' + RY0 + '" width="' + (rx(6) - rx(0)) + '" height="' + (RY1 - RY0) + '" fill="var(--grid)" opacity=".5"/>';
+      s += '<rect x="' + rx(i * 24 + 18) + '" y="' + RY0 + '" width="' + (rx(6) - rx(0)) + '" height="' + (RY1 - RY0) + '" fill="var(--grid)" opacity=".5"/>';
+    }
+    for (T = 5; T <= 25; T += 5) s += '<line x1="' + RX0 + '" x2="' + RX1 + '" y1="' + ry(T).toFixed(1) + '" y2="' + ry(T).toFixed(1) + '" stroke="var(--grid)"/><text x="' + (RX0 - 6) + '" y="' + (ry(T) + 4).toFixed(1) + '" text-anchor="end">' + T + '</text>';
+    s += '<line x1="' + RX0 + '" x2="' + RX1 + '" y1="' + ry(10) + '" y2="' + ry(10) + '" stroke="var(--s2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="' + (RX1 - 2) + '" y="' + (ry(10) - 5) + '" text-anchor="end" style="fill:var(--s2)">10 °C</text>';
+    for (t = 0; t <= 48; t += 6) s += '<text x="' + rx(t).toFixed(1) + '" y="' + (RY1 + 16) + '" text-anchor="middle">' + (t % 24) + ':00</text>';
+    s += '<text x="' + rx(12) + '" y="' + (RY0 - 10) + '" text-anchor="middle">día 1</text><text x="' + rx(36) + '" y="' + (RY0 - 10) + '" text-anchor="middle">día 2</text><text x="8" y="16">°C</text>';
+    var SER = [['A', 5, 'var(--d5)', ''], ['A', 20, 'var(--d5)', '6 4'], ['B', 5, 'var(--d1)', ''], ['B', 20, 'var(--d1)', '6 4']];
+    SER.forEach(function (q) {
+      var p = [];
+      for (t = 0; t <= 48.001; t += 0.5) p.push(rx(t).toFixed(1) + ',' + ry(val(q[0], q[1], t)).toFixed(1));
+      s += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + q[2] + '" stroke-width="2.2"' + (q[3] ? ' stroke-dasharray="' + q[3] + '"' : '') + '/>';
+    });
+    s += '<line x1="' + rx(hReg).toFixed(1) + '" x2="' + rx(hReg).toFixed(1) + '" y1="' + RY0 + '" y2="' + RY1 + '" stroke="var(--ink)" stroke-width="1.5"/>';
+    var L = [['Lote A · 5 cm', 'var(--d5)', ''], ['Lote A · 20 cm', 'var(--d5)', '6 4'], ['Lote B · 5 cm', 'var(--d1)', ''], ['Lote B · 20 cm', 'var(--d1)', '6 4']];
+    L.forEach(function (q, k) { var x = RX0 + 4 + k * 116; s += '<line x1="' + x + '" x2="' + (x + 22) + '" y1="' + (RY1 + 36) + '" y2="' + (RY1 + 36) + '" stroke="' + q[1] + '" stroke-width="3"' + (q[2] ? ' stroke-dasharray="' + q[2] + '"' : '') + '/><text x="' + (x + 27) + '" y="' + (RY1 + 40) + '">' + q[0] + '</text>'; });
+    $('reg').innerHTML = s;
+    $('hRegV').textContent = 'día ' + (hReg < 24 ? 1 : 2) + ', ' + hhmm(hReg);
+    $('rA5').textContent = f1(val('A', 5, hReg)) + ' °C';
+    $('rA20').textContent = f1(val('A', 20, hReg)) + ' °C';
+    $('rB5').textContent = f1(val('B', 5, hReg)) + ' °C';
+    $('rB20').textContent = f1(val('B', 20, hReg)) + ' °C';
+  }
+  $('hReg').addEventListener('input', function () { hReg = Number(this.value); drawReg(); });
+  drawReg();
+
+  function num(id) { var v = String($(id).value).replace(',', '.').trim(); return v === '' ? NaN : Number(v); }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+  $('quiz').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a1 = radio('q1'), a2 = num('q2'), a3 = radio('q3'), msgs = [], ok = 0;
+    if (a1 === 'A') ok++; else msgs.push(a1 ? '1: busca el lote cuya curva de 5 cm se mueve menos.' : '1: elige un lote.');
+    var g2 = !isNaN(a2) && Math.abs(a2 - 4) <= 0.5;
+    $('q2').className = isNaN(a2) ? '' : (g2 ? 'ok' : 'no');
+    if (g2) ok++; else msgs.push(isNaN(a2) ? '2: escribe un número de horas.' : '2: mueve la hora hasta el pico de cada curva del lote B y resta las horas.');
+    if (a3 === 'b') ok++; else msgs.push(a3 === 'a' ? '3: mira el lote B el resto del día, no solo a las 7:00.' : a3 === 'c' ? '3: cuenta cuántas horas pasa cada lote por encima de 10 °C, no solo el mínimo.' : '3: elige una decisión.');
+    if (ok === 3) {
+      $('feedback').textContent = '¡Bien! Las tres respuestas son correctas.';
+      $('explain').hidden = false; $('dyn').hidden = false;
+    } else {
+      $('feedback').textContent = ok + ' de 3 correctas. ' + msgs.join(' ');
+      $('explain').hidden = true; $('dyn').hidden = true;
+    }
+  });
+  $('quiz').addEventListener('reset', function () { $('feedback').textContent = ''; $('explain').hidden = true; $('dyn').hidden = true; $('q2').className = ''; });
+})();
+</script>
