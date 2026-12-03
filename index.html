@@ -4,32 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Curso interactivo de Agroclimatología para estudiantes de Agronomía: radiación, temperatura, agua, balance hídrico, zonificación y gestión del riesgo climático.">
-<title>Agroclimatología · Curso interactivo</title>
+<meta name="description" content="Curso interactivo de Agroclimatología para estudiantes de Agronomía: radiación, temperatura, agua, instrumentos de la estación meteorológica, balance hídrico, zonificación y gestión del riesgo climático.">
+<title>Curso de Agroclimatología</title>
 <style>
 :root {
   color-scheme: light;
-  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
-  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
   --border: rgba(11, 11, 11, 0.10);
+  --sky: #e8eef2; --sun: #e9a23b;
+  --f-calido: #e2c58f; --f-templado: #b3c98f; --f-frio: #86b0a6; --f-paramo: #a7ad94; --f-ink: #22261d;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
-    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
     --border: rgba(255, 255, 255, 0.10);
+    --sky: #141a1f; --sun: #e6a03a;
+    --f-calido: #8a7445; --f-templado: #5f7445; --f-frio: #3f6a62; --f-paramo: #545a47; --f-ink: #eef0e8;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
-  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
   --border: rgba(255, 255, 255, 0.10);
+  --sky: #141a1f; --sun: #e6a03a;
+  --f-calido: #8a7445; --f-templado: #5f7445; --f-frio: #3f6a62; --f-paramo: #545a47; --f-ink: #eef0e8;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 a { color: var(--link); }
@@ -37,9 +44,8 @@ p { margin: 0 0 12px; }
 sub { line-height: 0; }
 h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
 
-/* Navegación */
-.topnav { position: sticky; top: 0; z-index: 30; background: rgba(249, 249, 247, 0.85); -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--border); }
-@supports (background: color-mix(in srgb, red, blue)) { .topnav { background: color-mix(in srgb, var(--page) 82%, transparent); } }
+/* Navegación (igual que en las fichas) */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
 .topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
 .brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -52,48 +58,70 @@ h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
 @media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
 
-/* Hero */
-.hero { padding: 64px 0 28px; }
-.kicker { display: inline-block; margin: 0 0 16px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
-@supports (background: color-mix(in srgb, red, blue)) { .kicker { background: color-mix(in srgb, var(--s1) 13%, transparent); color: var(--link); } }
-h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 16px; font-weight: 700; }
-.lead { font-size: 1.2rem; color: var(--ink2); max-width: 40em; }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
-.btn-primary, .btn-ghost { display: inline-block; font-size: .98rem; font-weight: 600; padding: 11px 22px; border-radius: 999px; text-decoration: none; }
-.btn-primary { background: var(--ink); color: var(--surface); border: 1px solid var(--ink); }
-.btn-primary:hover { opacity: .88; }
-.btn-ghost { color: var(--ink); border: 1px solid var(--axis); }
-.btn-ghost:hover { background: var(--grid); }
-.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 34px 0 0; padding: 0; list-style: none; color: var(--ink2); font-size: .92rem; }
-.stats strong { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; color: var(--ink); line-height: 1.1; }
+/* Portada: título sobre el perfil de la cordillera */
+.hero { padding: 56px 0 0; }
+.hero-text { max-width: 40em; }
+.place { margin: 0 0 6px; color: var(--ink2); font-size: .98rem; }
+h1 { font-size: clamp(2.6rem, 8.4vw, 5.6rem); line-height: 1; letter-spacing: -0.025em; margin: 0 0 22px; font-weight: 700; }
+.lead { font-size: 1.18rem; color: var(--ink2); max-width: 36em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+.btn { display: inline-block; font-size: .98rem; font-weight: 600; padding: 11px 22px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+
+.andes { margin: 30px 0 0; }
+.andes svg { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--sky); }
+.andes text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; fill: var(--f-ink); }
+.andes figcaption { color: var(--muted); font-size: .86rem; margin-top: 8px; max-width: 52em; }
+.sunpath { fill: none; stroke: var(--sun); stroke-width: 2; stroke-dasharray: 3 8; opacity: .7; }
 
 /* Secciones */
-section { padding-top: 12px; }
-h2 { font-size: 1.7rem; line-height: 1.2; margin: 52px 0 8px; font-weight: 700; }
-.sec-lead { color: var(--ink2); max-width: 44em; margin-bottom: 18px; }
-.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .grid.c3 { grid-template-columns: repeat(3, 1fr); } .grid.c2 { grid-template-columns: repeat(2, 1fr); } }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; min-width: 0; }
-.card h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.3; }
-.card p { margin: 0; color: var(--ink2); font-size: .95rem; }
-.ico { font-size: 1.5rem; line-height: 1; display: block; margin-bottom: 10px; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; margin: 72px 0 8px; font-weight: 700; letter-spacing: -0.01em; }
+.sec-lead { color: var(--ink2); max-width: 42em; margin-bottom: 22px; }
+.state { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--axis); color: var(--muted); white-space: nowrap; }
+.state.on { border-color: var(--s3); background: var(--s3); color: #fff; }
 
-.topic { display: flex; flex-direction: column; gap: 8px; }
-.topic .tag { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); }
-.topic.live { border-left: 4px solid var(--s3); }
-.topic.live .tag { background: var(--s3); color: #fff; }
-.topic .go { margin-top: auto; padding-top: 6px; font-weight: 600; }
-.topic.soon { opacity: .78; }
+/* Por dónde empezar */
+.start { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .start { grid-template-columns: 1.5fr 1fr 1fr; } }
+.entry { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+.entry:hover { border-color: var(--axis); }
+.entry h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.25; }
+.entry p { margin: 0 0 14px; color: var(--ink2); font-size: .95rem; }
+.entry .go { color: var(--link); font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; }
+.entry.first { border-left: 5px solid var(--s3); }
 
-.cuts { counter-reset: cut; }
-.cut { position: relative; padding-top: 34px; }
-.cut::before { counter-increment: cut; content: "Corte " counter(cut); position: absolute; top: 14px; left: 22px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--link); }
+/* Listas numeradas: temas y fichas */
+.seq { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--grid); }
+.seq li { display: grid; grid-template-columns: 2.6em 1fr; gap: 0 12px; padding: 16px 0; border-bottom: 1px solid var(--grid); }
+.seq .n { font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; line-height: 1.1; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+.seq li.on .n { color: var(--s3); }
+.seq h3 { margin: 0 0 2px; font-size: 1.12rem; line-height: 1.3; }
+.seq h3 a { color: var(--ink); text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.seq h3 a:hover { color: var(--link); text-decoration-color: currentColor; }
+.seq p { margin: 0; color: var(--ink2); font-size: .94rem; }
+.seq .meta { margin-top: 6px; }
+.seq li.off h3 { color: var(--ink2); }
+.cols { display: grid; gap: 0 40px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .cols { grid-template-columns: 1fr 1fr; } .cols .seq + .seq { border-top: 1px solid var(--grid); } }
+@media (max-width: 819px) { .cols .seq + .seq { border-top: 0; } }
 
+/* Proyecto integrador: tres entregas */
+.deliv { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .deliv { grid-template-columns: repeat(3, 1fr); } }
+.deliv li { border-top: 3px solid var(--ink); padding: 12px 0 0; }
+.deliv .wk { color: var(--muted); font-size: .88rem; margin: 0 0 2px; }
+.deliv h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.3; }
+.deliv p { margin: 0; color: var(--ink2); font-size: .94rem; }
+
+/* Plan de 16 semanas */
 details.mod { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; }
 details.mod > summary { cursor: pointer; list-style: none; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 details.mod > summary::-webkit-details-marker { display: none; }
 details.mod > summary::before { content: "▸"; color: var(--ink2); transition: transform .15s; }
 details.mod[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { details.mod > summary::before { transition: none; } }
 details.mod .mt { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.15rem; }
 details.mod .mw { color: var(--ink2); font-size: .88rem; }
 .modbody { padding: 0 22px 18px; }
@@ -105,9 +133,9 @@ th { color: var(--ink2); font-weight: 600; white-space: nowrap; }
 td:first-child, th:first-child { width: 3.2em; font-variant-numeric: tabular-nums; }
 td.hl { background: var(--grid); }
 @supports (background: color-mix(in srgb, red, blue)) { td.hl { background: color-mix(in srgb, var(--s3) 10%, transparent); } }
-.pill { display: inline-block; margin-left: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--s3); color: #fff; vertical-align: 1px; }
+.refs { display: block; margin-top: 4px; font-size: .84rem; color: var(--muted); }
 
-footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+footer { margin: 72px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
 footer p { max-width: 52em; }
 </style>
 </head>
@@ -116,11 +144,10 @@ footer p { max-width: 52em; }
   <div class="topnav-in">
     <a class="brand" href="#">Agroclimatología</a>
     <div class="links">
-      <a href="#como">Cómo se aprende</a>
-      <a href="#material">Material</a>
+      <a href="#temas">Temas</a>
+      <a href="#estacion">Instrumentos</a>
       <a href="#proyecto">Proyecto integrador</a>
       <a href="#plan">Plan de 16 semanas</a>
-      <a href="instrumentos.html">Instrumentos</a>
       <a href="glosario.html">Glosario</a>
     </div>
     <button type="button" class="themebtn" id="themeBtn"></button>
@@ -129,99 +156,137 @@ footer p { max-width: 52em; }
 
 <div class="wrap">
 <header class="hero">
-  <p class="kicker">Curso de pregrado · Agronomía</p>
-  <h1>Agroclimatología</h1>
-  <p class="lead">Aprende a leer el clima de una finca y a convertirlo en decisiones de cultivo: cuánta luz llega, cuánta agua necesita la planta, cuándo sembrar y cómo protegerse de heladas, sequías y fenómenos como El Niño y La Niña.</p>
-  <p class="cta"><a class="btn-primary" href="tema-1-radiacion-solar.html">Abrir el Tema 1 →</a> <a class="btn-ghost" href="instrumentos.html">Instrumentos</a> <a class="btn-ghost" href="glosario.html">Glosario</a> <a class="btn-ghost" href="#plan">Ver el plan de 16 semanas</a></p>
-  <ul class="stats">
-    <li><strong>16</strong>semanas</li>
-    <li><strong>3</strong>módulos</li>
-    <li><strong>1</strong>proyecto integrador</li>
-    <li><strong>Datos reales</strong>de estaciones del IDEAM</li>
-  </ul>
+  <div class="hero-text">
+    <p class="place">Curso de pregrado en Agronomía</p>
+    <h1>Agroclimatología</h1>
+    <p class="lead">Aprende a leer el clima de una finca y a convertirlo en decisiones de cultivo: cuánta luz llega, cuánta agua necesita la planta, cuándo sembrar y cómo protegerse de heladas, sequías y fenómenos como El Niño y La Niña.</p>
+    <p class="cta"><a class="btn main" href="tema-1-radiacion-solar.html">Empezar con el Tema 1</a> <a class="btn" href="#estacion">Ver los instrumentos</a> <a class="btn" href="glosario.html">Abrir el glosario</a></p>
+  </div>
+
+  <figure class="andes">
+    <svg viewBox="0 0 1200 360" role="img" aria-labelledby="andesTit">
+      <title id="andesTit">Perfil de una cordillera con cuatro franjas de altitud (cálido, templado, frío y páramo) y la trayectoria del Sol en el cielo</title>
+      <defs>
+        <clipPath id="monte"><path d="M0 330 L120 300 L220 262 L300 240 L380 202 L450 186 L520 142 L600 120 L680 82 L740 58 L790 70 L850 110 L920 150 L1000 200 L1080 250 L1150 285 L1200 300 V360 H0 Z"/></clipPath>
+      </defs>
+      <path class="sunpath" d="M60 340 A540 300 0 0 1 1140 340"/>
+      <circle id="sol" cx="186" cy="147" r="26" fill="var(--sun)"/>
+      <g clip-path="url(#monte)">
+        <rect x="0" y="0" width="1200" height="130" fill="var(--f-paramo)"/>
+        <rect x="0" y="130" width="1200" height="70" fill="var(--f-frio)"/>
+        <rect x="0" y="200" width="1200" height="70" fill="var(--f-templado)"/>
+        <rect x="0" y="270" width="1200" height="90" fill="var(--f-calido)"/>
+      </g>
+      <g text-anchor="middle" aria-hidden="true">
+        <text x="740" y="112">páramo</text>
+        <text x="740" y="172">frío</text>
+        <text x="740" y="242">templado</text>
+        <text x="740" y="322">cálido</text>
+      </g>
+    </svg>
+    <figcaption>El mismo día, en la misma cordillera, la temperatura cambia con la altitud. Por eso un dato de clima solo sirve si se sabe dónde y cómo se midió.</figcaption>
+  </figure>
 </header>
 
 <main>
-<section id="como">
-  <h2>Cómo se aprende aquí</h2>
-  <p class="sec-lead">Cada tema combina explicación, un laboratorio que puedes mover con tus propias manos y ejercicios que terminan en una decisión de campo.</p>
-  <div class="grid c3">
-    <div class="card"><span class="ico" aria-hidden="true">🧪</span><h3>Laboratorios interactivos</h3><p>Cambia la latitud, la fecha o la nubosidad y mira al instante qué cambia en la energía que recibe un cultivo.</p></div>
-    <div class="card"><span class="ico" aria-hidden="true">🌱</span><h3>Un proyecto que crece</h3><p>Cada grupo trabaja todo el semestre sobre un municipio real y un cultivo comercial, con datos de estaciones del IDEAM.</p></div>
-    <div class="card"><span class="ico" aria-hidden="true">🧭</span><h3>Decisiones de campo</h3><p>Regar o no, abrir o cerrar cortinas, dónde sembrar: cada ejercicio se resuelve con números y termina en una decisión.</p></div>
-  </div>
-</section>
-
-<section id="material">
-  <h2>Material interactivo</h2>
-  <p class="sec-lead">Los temas se publican uno a uno. El primero ya está disponible; los demás están en preparación.</p>
-  <div class="grid c3">
-    <div class="card topic live">
-      <span class="tag">DISPONIBLE</span>
-      <h3>Tema 1 · Radiación solar y nubosidad</h3>
-      <p>Geometría solar, radiación extraterrestre y radiación solar global, comparación entre ciudades de Colombia, escena del Sol y la Tierra, y un taller con ejemplo resuelto, ejercicios y retos con verificación.</p>
-      <a class="go" href="tema-1-radiacion-solar.html">Abrir el Tema 1 →</a>
-    </div>
-    <div class="card topic live">
-      <span class="tag">DISPONIBLE</span>
+<section id="empezar" aria-labelledby="empezarTit">
+  <h2 id="empezarTit">Lo que ya puedes usar</h2>
+  <p class="sec-lead">El curso se publica por partes. Estas tres páginas ya están completas y se pueden abrir en cualquier orden.</p>
+  <div class="start">
+    <a class="entry first" href="tema-1-radiacion-solar.html">
+      <h3>Tema 1: radiación solar y nubosidad</h3>
+      <p>Mueve la latitud, la fecha y la nubosidad y mira cuánta energía recibe un cultivo. Compara ciudades de Colombia y termina con un taller resuelto, ejercicios y retos con verificación.</p>
+      <span class="go">Abrir el Tema 1</span>
+    </a>
+    <a class="entry" href="#estacion">
+      <h3>Siete fichas de instrumentos</h3>
+      <p>Cada instrumento de la estación meteorológica: el análogo y su versión actual, a qué altura va y cómo se lee.</p>
+      <span class="go">Ver las fichas</span>
+    </a>
+    <a class="entry" href="glosario.html">
       <h3>Glosario</h3>
-      <p>72 términos y 30 siglas y organizaciones (FAO, ICRAF, UPRA, IPCC, IDEAM y otras), con definiciones en contexto agronómico, fórmulas, valores y la fuente con página. Con buscador y filtros por grupo.</p>
-      <a class="go" href="glosario.html">Abrir el glosario →</a>
-    </div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 2 · Balance de energía global</h3><p>Albedo, efecto invernadero y temperatura de equilibrio de la Tierra.</p></div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 3 · Balance de energía en el cultivo</h3><p>Cómo se reparte la radiación neta entre calor del suelo, calor sensible y calor latente.</p></div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 4 · Gradiente térmico y pisos térmicos</h3><p>Cómo cae la temperatura con la altitud y qué significa para los cultivos andinos.</p></div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 5 · Humedad y déficit de presión de vapor</h3><p>Punto de rocío, saturación y la zona óptima de déficit de presión de vapor para las plantas.</p></div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 6 · Tiempo térmico (grados-día)</h3><p>Cuántos días faltan para la cosecha según la temperatura acumulada.</p></div>
-    <div class="card topic soon"><span class="tag">EN PREPARACIÓN</span><h3>Tema 7 · Evapotranspiración</h3><p>Cuánta agua pierde el cultivo: el aporte de la radiación y el del viento y el aire seco.</p></div>
-    <div class="card topic live">
-      <span class="tag">DISPONIBLE</span>
-      <h3>Instrumentos de medición</h3>
-      <p>El instrumento análogo y su versión actual, dónde se instala y cómo se lee. Disponibles: garita y termómetros, psicrómetro e higrógrafo, y pluviómetro y pluviógrafo.</p>
-      <a class="go" href="instrumentos.html">Ver las fichas →</a>
-    </div>
+      <p>72 términos y 30 siglas y organizaciones, con buscador, fórmulas y la fuente con página.</p>
+      <span class="go">Abrir el glosario</span>
+    </a>
   </div>
 </section>
 
-<section id="proyecto">
-  <h2>Proyecto integrador</h2>
-  <p class="sec-lead">En lugar de talleres sueltos, el curso tiene un hilo conductor. Desde la primera semana cada grupo recibe un municipio (con su estación meteorológica) y un cultivo comercial, por ejemplo papa, fresa, maíz, flores bajo invernadero o uchuva. Cada cálculo de clase alimenta el entregable final: un <strong>Informe de aptitud agroclimática y gestión del riesgo</strong>.</p>
-  <div class="grid c3 cuts">
-    <div class="card cut"><h3>Caracterización climática base</h3><p>Series históricas limpias, climograma y análisis de radiación y temperatura del municipio asignado.</p></div>
-    <div class="card cut"><h3>Calendario fenológico y balance hídrico</h3><p>Fechas críticas de riego y alertas fitosanitarias para el cultivo asignado.</p></div>
-    <div class="card cut"><h3>Dictamen de zonificación y plan de manejo</h3><p>Aptitud agroclimática de la zona y plan frente a El Niño, La Niña y heladas.</p></div>
+<section id="temas" aria-labelledby="temasTit">
+  <h2 id="temasTit">Temas</h2>
+  <p class="sec-lead">Cada tema combina explicación, un laboratorio que se mueve con tus propias manos y ejercicios que terminan en una decisión de campo.</p>
+  <div class="cols">
+    <ol class="seq">
+      <li class="on"><span class="n">1</span><div><h3><a href="tema-1-radiacion-solar.html">Radiación solar y nubosidad</a></h3><p>Geometría solar, radiación extraterrestre y radiación solar global.</p><p class="meta"><span class="state on">Disponible</span></p></div></li>
+      <li class="off"><span class="n">2</span><div><h3>Balance de energía global</h3><p>Albedo, efecto invernadero y temperatura de equilibrio de la Tierra.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+      <li class="off"><span class="n">3</span><div><h3>Balance de energía en el cultivo</h3><p>Cómo se reparte la radiación neta entre calor del suelo, calor sensible y calor latente.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+      <li class="off"><span class="n">4</span><div><h3>Gradiente térmico y pisos térmicos</h3><p>Cómo cae la temperatura con la altitud y qué significa para los cultivos andinos.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+    </ol>
+    <ol class="seq" start="5">
+      <li class="off"><span class="n">5</span><div><h3>Humedad y déficit de presión de vapor</h3><p>Punto de rocío, saturación y la zona óptima de déficit de presión de vapor para las plantas.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+      <li class="off"><span class="n">6</span><div><h3>Tiempo térmico (grados-día)</h3><p>Cuántos días faltan para la cosecha según la temperatura acumulada.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+      <li class="off"><span class="n">7</span><div><h3>Evapotranspiración</h3><p>Cuánta agua pierde el cultivo: el aporte de la radiación y el del viento y el aire seco.</p><p class="meta"><span class="state">En preparación</span></p></div></li>
+    </ol>
   </div>
 </section>
 
-<section id="plan">
-  <h2>Plan de 16 semanas</h2>
+<section id="estacion" aria-labelledby="estacionTit">
+  <h2 id="estacionTit">La estación meteorológica, instrumento por instrumento</h2>
+  <p class="sec-lead">Un dato mal medido lleva a una mala decisión de riego, de siembra o de protección contra heladas. Cada ficha muestra el instrumento análogo, su versión actual, dónde se instala, cómo se lee y un ejercicio.</p>
+  <div class="cols">
+    <ol class="seq">
+      <li class="on"><span class="n">1</span><div><h3><a href="instrumentos.html">Garita y termómetros</a></h3><p>Temperatura del aire. La garita, el termómetro de Six y cómo se lee.</p></div></li>
+      <li class="on"><span class="n">2</span><div><h3><a href="instrumentos-2-humedad.html">Psicrómetro e higrógrafo</a></h3><p>Humedad del aire. Dos termómetros que miden la humedad, el termohigrógrafo y el sensor capacitivo.</p></div></li>
+      <li class="on"><span class="n">3</span><div><h3><a href="instrumentos-3-lluvia.html">Pluviómetro y pluviógrafo</a></h3><p>Lluvia. El pluviómetro, el de balancín y el pluviógrafo, con su altura de instalación.</p></div></li>
+      <li class="on"><span class="n">4</span><div><h3><a href="instrumentos-4-viento.html">Anemómetro y veleta</a></h3><p>Viento. Dirección y velocidad, y hasta dónde protege una cortina rompevientos.</p></div></li>
+    </ol>
+    <ol class="seq" start="5">
+      <li class="on"><span class="n">5</span><div><h3><a href="instrumentos-5-radiacion.html">Heliógrafo y piranómetro</a></h3><p>Radiación y brillo solar. Cómo pasar de horas de sol a radiación.</p></div></li>
+      <li class="on"><span class="n">6</span><div><h3><a href="instrumentos-6-presion.html">Barómetro y barógrafo</a></h3><p>Presión atmosférica. Cómo baja con la altitud y por qué importa al leer el psicrómetro.</p></div></li>
+      <li class="on"><span class="n">7</span><div><h3><a href="instrumentos-7-evaporacion.html">Tanque evaporímetro clase A</a></h3><p>Evaporación. El tornillo micrométrico, el coeficiente del tanque y cuánto regar un cultivo.</p></div></li>
+      <li class="off"><span class="n">8</span><div><h3>Temperatura del suelo</h3><p class="meta"><span class="state">En preparación</span></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="proyecto" aria-labelledby="proyectoTit">
+  <h2 id="proyectoTit">Proyecto integrador</h2>
+  <p class="sec-lead">Desde la primera semana cada grupo recibe un municipio, con su estación meteorológica del IDEAM, y un cultivo comercial, por ejemplo papa, fresa, maíz, flores bajo invernadero o uchuva. Cada cálculo de clase alimenta el informe final de aptitud agroclimática y gestión del riesgo, que se entrega en tres partes.</p>
+  <ol class="deliv">
+    <li><p class="wk">Entrega 1, semana 5</p><h3>Caracterización climática base</h3><p>Series históricas limpias, climograma y análisis de radiación y temperatura del municipio asignado.</p></li>
+    <li><p class="wk">Entrega 2, semana 11</p><h3>Balance hídrico y calendario fenológico</h3><p>Fechas críticas de riego y alertas fitosanitarias para el cultivo asignado.</p></li>
+    <li><p class="wk">Entrega final, semana 16</p><h3>Dictamen de zonificación y plan de manejo</h3><p>Aptitud agroclimática de la zona y plan frente a El Niño, La Niña y heladas.</p></li>
+  </ol>
+</section>
+
+<section id="plan" aria-labelledby="planTit">
+  <h2 id="planTit">Plan de 16 semanas</h2>
   <p class="sec-lead">Tres módulos que van de la física de la atmósfera a las decisiones de zonificación y gestión del riesgo. Es un plan en construcción: los temas y las actividades pueden ajustarse.</p>
 
   <details class="mod" open>
-    <summary><span class="mt">Módulo 1 · Física de la atmósfera e instrumentación</span><span class="mw">Semanas 1 a 5</span></summary>
+    <summary><span class="mt">Módulo 1: física de la atmósfera e instrumentación</span><span class="mw">Semanas 1 a 5</span></summary>
     <div class="modbody">
       <p><strong>Por qué importa.</strong> Un agrónomo no puede gestionar lo que no sabe medir ni interpretar. Aquí se entiende qué significan físicamente los números de una estación y se detectan errores antes de tomar decisiones. La radiación, la temperatura, la humedad y el viento son los motores físicos que determinan cuánta agua pierde el cultivo y qué tan rápido crece.</p>
       <div class="tscroll"><table>
         <thead><tr><th>Sem</th><th>Tema de clase</th><th>Ejercicio de clase (toma de decisiones)</th><th>Avance del proyecto</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Introducción, tiempo frente a clima y estructura atmosférica.</td><td>Analizar dos noticias agrícolas recientes y diferenciar cuáles problemas son de tiempo (táctico) y cuáles de clima (estratégico).</td><td>Asignación de grupos, municipio (estación IDEAM) y cultivo. Descarga de datos crudos.</td></tr>
-          <tr><td>2</td><td class="hl">Radiación solar, balance de energía y fotosíntesis (PAR). <a href="tema-1-radiacion-solar.html">Laboratorio: Tema 1</a><span class="pill">DISPONIBLE</span></td><td>Calcular cuánta radiación se pierde bajo una malla sombra o un plástico de invernadero viejo y decidir si requiere recambio.</td><td>Limpieza de datos faltantes y cálculo de promedios mensuales de radiación y brillo solar.</td></tr>
-          <tr><td>3</td><td>Temperatura del aire y del suelo. Inversión térmica.</td><td>Interpretar un perfil nocturno de temperatura para decidir en qué lote, de ladera o de valle, es seguro sembrar un cultivo sensible.</td><td>Gráficos de temperaturas máximas, medias y mínimas. Identificación de meses con riesgo térmico.</td></tr>
-          <tr><td>4</td><td>Humedad atmosférica (punto de rocío, déficit de presión de vapor) y viento.</td><td>Usar una tabla de déficit de presión de vapor para decidir si abrir o cerrar las cortinas de un invernadero y evitar cierre de estomas u hongos.</td><td>Humedad relativa media y análisis de rosas de vientos (necesidad de cortinas rompevientos).</td></tr>
-          <tr><td>5</td><td>Precipitación e instrumental meteorológico (visita y práctica).</td><td>Auditar el emplazamiento de una estación (o fotos de estaciones mal ubicadas) e identificar sesgos de medición.</td><td><strong>Entrega 1:</strong> caracterización climática base y climograma del municipio asignado.</td></tr>
+          <tr><td>2</td><td class="hl">Radiación solar, balance de energía y fotosíntesis (PAR).<span class="refs">Material: <a href="tema-1-radiacion-solar.html">Tema 1</a> y <a href="instrumentos-5-radiacion.html">ficha 5, radiación y brillo solar</a></span></td><td>Calcular cuánta radiación se pierde bajo una malla sombra o un plástico de invernadero viejo y decidir si requiere recambio.</td><td>Limpieza de datos faltantes y cálculo de promedios mensuales de radiación y brillo solar.</td></tr>
+          <tr><td>3</td><td class="hl">Temperatura del aire y del suelo. Inversión térmica.<span class="refs">Material: <a href="instrumentos.html">ficha 1, garita y termómetros</a></span></td><td>Interpretar un perfil nocturno de temperatura para decidir en qué lote, de ladera o de valle, es seguro sembrar un cultivo sensible.</td><td>Gráficos de temperaturas máximas, medias y mínimas. Identificación de meses con riesgo térmico.</td></tr>
+          <tr><td>4</td><td class="hl">Humedad atmosférica (punto de rocío, déficit de presión de vapor) y viento.<span class="refs">Material: <a href="instrumentos-2-humedad.html">ficha 2, humedad</a>, <a href="instrumentos-6-presion.html">ficha 6, presión</a> y <a href="instrumentos-4-viento.html">ficha 4, viento</a></span></td><td>Usar una tabla de déficit de presión de vapor para decidir si abrir o cerrar las cortinas de un invernadero y evitar cierre de estomas u hongos.</td><td>Humedad relativa media y análisis de rosas de vientos (necesidad de cortinas rompevientos).</td></tr>
+          <tr><td>5</td><td class="hl">Precipitación e instrumental meteorológico (visita y práctica).<span class="refs">Material: <a href="instrumentos-3-lluvia.html">ficha 3, lluvia</a> y <a href="#estacion">todas las fichas</a></span></td><td>Auditar el emplazamiento de una estación (o fotos de estaciones mal ubicadas) e identificar sesgos de medición.</td><td><strong>Entrega 1:</strong> caracterización climática base y climograma del municipio asignado.</td></tr>
         </tbody>
       </table></div>
     </div>
   </details>
 
   <details class="mod">
-    <summary><span class="mt">Módulo 2 · Relación clima, agua, planta y plaga</span><span class="mw">Semanas 6 a 11</span></summary>
+    <summary><span class="mt">Módulo 2: relación clima, agua, planta y plaga</span><span class="mw">Semanas 6 a 11</span></summary>
     <div class="modbody">
       <p><strong>Por qué importa.</strong> Traduce los datos meteorológicos a lenguaje biológico y agronómico, y responde dos preguntas: ¿cuánta agua necesita el cultivo? y ¿cuándo va a florecer o a ser atacado por una plaga? Al saber cuánta agua y calor exige el cultivo en cada etapa, en el módulo siguiente se cruza esa demanda con la oferta del territorio.</p>
       <div class="tscroll"><table>
         <thead><tr><th>Sem</th><th>Tema de clase</th><th>Ejercicio de clase (toma de decisiones)</th><th>Avance del proyecto</th></tr></thead>
         <tbody>
-          <tr><td>6</td><td>Evapotranspiración de referencia (ET<sub>0</sub>) y del cultivo (ET<sub>c</sub>).</td><td>Calcular la ET<sub>0</sub> en Excel por Hargreaves o Penman-Monteith para una semana calurosa y otra nublada, y ajustar la lámina de riego.</td><td>Cálculo de la ET<sub>0</sub> mensual histórica para la estación asignada.</td></tr>
+          <tr><td>6</td><td class="hl">Evapotranspiración de referencia (ET<sub>0</sub>) y del cultivo (ET<sub>c</sub>).<span class="refs">Material: <a href="instrumentos-7-evaporacion.html">ficha 7, tanque evaporímetro</a></span></td><td>Calcular la ET<sub>0</sub> en Excel por Hargreaves o Penman-Monteith para una semana calurosa y otra nublada, y ajustar la lámina de riego.</td><td>Cálculo de la ET<sub>0</sub> mensual histórica para la estación asignada.</td></tr>
           <tr><td>7</td><td>Coeficientes de cultivo (K<sub>c</sub>) y etapas fenológicas.</td><td>Construir la curva de demanda hídrica de un cultivo desde la siembra hasta la cosecha e identificar el mes de máxima demanda.</td><td>Definición de etapas fenológicas y K<sub>c</sub> del cultivo asignado. Cálculo de la ET<sub>c</sub>.</td></tr>
           <tr><td>8</td><td>Balance hídrico agrícola (oferta de lluvia frente a demanda ET<sub>c</sub>).</td><td>Dado un suelo franco y otro arenoso, determinar en qué década (10 días) el cultivo entra en estrés hídrico y requiere riego suplementario.</td><td>Balance hídrico climático mensual (identificación de excesos y déficits).</td></tr>
           <tr><td>9</td><td>Tiempo térmico y grados-día de desarrollo.</td><td>Calcular la fecha probable de cosecha para dos fechas de siembra distintas usando series reales de temperatura.</td><td>Cálculo de los grados-día acumulados del cultivo en la zona para estimar la duración del ciclo.</td></tr>
@@ -233,7 +298,7 @@ footer p { max-width: 52em; }
   </details>
 
   <details class="mod">
-    <summary><span class="mt">Módulo 3 · Zonificación agroclimática y gestión del riesgo</span><span class="mw">Semanas 12 a 16</span></summary>
+    <summary><span class="mt">Módulo 3: zonificación agroclimática y gestión del riesgo</span><span class="mw">Semanas 12 a 16</span></summary>
     <div class="modbody">
       <p><strong>Por qué importa.</strong> Eleva la visión del lote a la escala regional. Prepara para evaluar proyectos productivos, ordenar el territorio y proteger los cultivos frente a anomalías climáticas. Es la síntesis que piden entidades como UPRA, AGROSAVIA, aseguradoras agrícolas y empresas de consultoría.</p>
       <div class="tscroll"><table>
@@ -252,7 +317,8 @@ footer p { max-width: 52em; }
 </main>
 
 <footer>
-  <p>Material de apoyo para un curso de Agroclimatología, en construcción. Los contenidos, los temas y las actividades pueden cambiar. Las ecuaciones del Tema 1 siguen la guía FAO-56 (Allen et al., 1998).</p>
+  <p>Material de apoyo para un curso de Agroclimatología, en construcción. Los contenidos, los temas y las actividades pueden cambiar. Las ecuaciones del Tema 1 siguen la guía FAO-56 (Allen et al., 1998); las fuentes de cada ficha están al pie de cada página.</p>
+  <p>Autor: <a href="https://jaigronomo.github.io/">perfil profesional</a>.</p>
 </footer>
 </div>
 
@@ -269,7 +335,25 @@ footer p { max-width: 52em; }
     try { localStorage.setItem('tema-curso', n); } catch (e) {}
     paint();
   });
-  var links = document.querySelectorAll('.links a'), map = {};
+
+  // El Sol sale una vez al cargar la página, siguiendo su trayectoria
+  var sol = document.getElementById('sol');
+  function place(t) { var a = t * Math.PI / 180; sol.setAttribute('cx', (600 - 540 * Math.cos(a)).toFixed(1)); sol.setAttribute('cy', (340 - 300 * Math.sin(a)).toFixed(1)); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && window.requestAnimationFrame) {
+    var t0 = null, dur = 2600, a0 = 2, a1 = 40;
+    place(a0);
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      place(a0 + (a1 - a0) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Resalta en la barra la sección visible
+  var links = document.querySelectorAll('.links a[href^="#"]'), map = {};
   links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (entries) {

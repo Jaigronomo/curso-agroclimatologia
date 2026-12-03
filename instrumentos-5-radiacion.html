@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 5 de instrumentos: heliógrafo y piranómetro; cómo se leen, dónde se instalan y cómo pasar de horas de sol a radiación.">
+<title>Radiación y brillo solar · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+:root { --burn: #1d1a17; }
+#helio, #piran { max-width: 440px; }
+#bands { max-width: 560px; }
+th { color: var(--ink2); font-size: .82rem; }
+.verdict ul { margin: 0; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.eq { margin: 0 0 12px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--grid); padding: 2px 6px; border-radius: 6px; }
+.wf { stroke-dasharray: 6 5; animation: wfl .3s linear infinite; }
+@keyframes wfl { to { stroke-dashoffset: -11; } }
+details.sol { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); }
+details.sol summary { cursor: pointer; font-weight: 600; }
+details.sol ol { margin: 10px 0 0; padding-left: 20px; }
+details.sol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 5</p>
+  <h1>Radiación y brillo solar</h1>
+  <p class="lead">El heliógrafo cuenta las horas de sol. El piranómetro mide la energía que llega del sol. En Colombia hay muchas más estaciones con heliógrafo que con piranómetro, así que conviene saber pasar de un dato al otro.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li><a href="instrumentos-4-viento.html">4. Anemómetro y veleta</a></li>
+    <li class="live"><a href="#que-mide">5. Radiación y brillo solar</a></li>
+    <li><a href="instrumentos-6-presion.html">6. Barómetro y barógrafo</a></li>
+    <li><a href="instrumentos-7-evaporacion.html">7. Tanque evaporímetro</a></li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="que-mide">
+  <h2>¿Qué mide?</h2>
+  <div class="card">
+    <p><strong>Radiación global:</strong> toda la radiación solar que llega a una superficie horizontal: la <strong>directa</strong>, que viene del disco del sol, más la <strong>difusa</strong>, que llega desde todo el cielo después de dispersarse en la atmósfera. Con el cielo completamente cubierto, toda la radiación global es difusa.</p>
+    <p><strong>Unidades:</strong> en un instante se mide en W/m²; en un día se suma en MJ/m². 1 W/m² sostenido todo el día equivale a 0.0864 MJ/m².</p>
+    <p><strong>Brillo solar (heliofanía):</strong> las horas del día en que el sol directo brilla con fuerza suficiente. La norma internacional fija el límite en 120 W/m² de radiación directa.</p>
+    <p><strong>En el campo:</strong> en Colombia, La Guajira recibe de 2800 a 3000 horas de sol al año; el Pacífico y el suroccidente (Mocoa) de 800 a 1000; la zona cafetera, entre 1000 y 2000 m, de 1600 a 1800.</p>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 30 y 300; Goyal y Ramírez, p. 43 y 44.</p>
+  </div>
+</section>
+
+<section id="analogo">
+  <h2>El heliógrafo: un sol que se quema en papel</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="helio" viewBox="0 0 340 330" role="img" aria-label="Heliógrafo: una esfera de vidrio concentra los rayos del sol sobre una banda de cartón y la quema mientras el sol brilla"></svg>
+      <div class="ctl"><label for="dia">Tipo de día</label>
+        <select id="dia"><option value="despejado">Despejado</option><option value="tarde">Nubes en la tarde</option><option value="interm">Nubes intermitentes</option><option value="cubierto">Cubierto</option></select></div>
+      <div class="controls"><button type="button" class="primary" id="playBtn">▶ Pasar el día</button><button type="button" id="resetBtn">Reiniciar</button></div>
+      <div class="readout"><div><span>Hora</span><strong id="rH">6:00</strong></div><div><span>Horas de sol (n)</span><strong id="rN">0.0</strong></div><div><span>n/N (N = 12.0 h)</span><strong id="rR">0.00</strong></div></div>
+      <p class="src">Dibujo propio, no está a escala. Los periodos con nubes son inventados y la hora en que el sol empieza y deja de quemar es ilustrativa.</p>
+    </div>
+    <div class="card">
+      <p><strong>Cómo funciona:</strong> una esfera de vidrio concentra los rayos del sol en un punto de una banda de cartón, como una lupa. Mientras el sol brilla, el punto quema la banda y deja una línea que sigue el recorrido del sol en el día.</p>
+      <p><strong>Cómo se lee:</strong> se suman los tramos quemados de la banda: ese total son las horas de brillo solar del día (n).</p>
+      <p><strong>Qué no registra:</strong> la radiación difusa no alcanza a quemar la banda. Un día cubierto deja la banda sin marcas aunque sí llegue radiación.</p>
+      <p><strong>Dónde falla:</strong> el heliógrafo empieza a registrar cuando la radiación llega a valores de entre 100 y 200 W/m²; por eso dos heliógrafos pueden diferir hasta un 20 % en los totales del mes. La norma internacional adoptó 120 W/m² para unificar los registros.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 256; Goyal y Ramírez, p. 43 y 52.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <h2>¿Dónde y cómo se instala?</h2>
+  <div class="card">
+    <p><strong>Nivelado:</strong> el piranómetro debe quedar perfectamente horizontal. Si se inclina hacia el sol o en sentido contrario, mide de más o de menos.</p>
+    <p><strong>Sin sombras:</strong> ningún obstáculo debe tapar el sol en todo su recorrido del día.</p>
+    <p><strong>Orientación:</strong> idealmente mira al sur en el hemisferio norte, donde está casi toda Colombia, y al norte en el hemisferio sur.</p>
+    <p><strong>Lente resistente:</strong> conviene que tenga una lente endurecida, resistente al roce.</p>
+    <p class="src">Fuente: Lalić et al. (2018), p. 266.</p>
+  </div>
+</section>
+
+<section id="actual">
+  <h2>El piranómetro</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <svg id="piran" viewBox="0 0 360 302" role="img" aria-label="Gráfica de la radiación global del día elegido, de 6 a 18 horas"></svg>
+      <p><strong>Ojo con las nubes:</strong> cuando una nube tapa el sol, el piranómetro sigue marcando radiación, que ahora es difusa. Aunque pase de 120 W/m², la banda no se quema, porque el límite del heliógrafo se refiere a la radiación directa.</p>
+      <p class="src">Gráfica ilustrativa, no son datos medidos. Muestra el mismo día que eliges arriba y sigue su animación.</p>
+    </div>
+    <div class="card">
+      <p><strong>Cómo funciona:</strong> un sensor absorbe la energía del sol y la convierte en una señal eléctrica, que se expresa en W/m².</p>
+      <p><strong>Dos tipos:</strong></p>
+      <ul class="clean">
+        <li><strong>De termopila:</strong> mide todo el rango de la radiación solar (300 a 3000 nm, norma ISO 9060). Es muy exacto pero costoso.</li>
+        <li><strong>De silicio:</strong> mide de 300 a 1100 nm. Es más barato y su aproximación sirve para la agricultura.</li>
+      </ul>
+      <p><strong>Error común:</strong> instalar un sensor PAR (400 a 700 nm) en lugar de un piranómetro. Mide mucha menos energía y no sirve para este fin.</p>
+      <p><strong>Calibración:</strong> un buen piranómetro no necesita recalibrarse más de una vez cada 5 a 7 años.</p>
+      <figure><img src="img/lalic-fig-13-9.png" alt="Cuatro piranómetros: dos de silicio, uno de termopila con cúpula de vidrio y uno de estrella con sectores blancos y negros"><figcaption>Piranómetros: de silicio (a, c), de termopila clase 2 (b) y de estrella (d). Figura 13.9, p. 267. Fotos: Pacher (a, b) y BOKU-Met (c, d).</figcaption></figure>
+      <p class="src" style="margin-top:10px">Figura de Lalić et al. (2018), <em>Agricultural Meteorology and Climatology</em>, Firenze University Press. El libro declara licencias Creative Commons (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">BY-NC-ND 4.0</a> y BY 4.0). Imagen sin modificaciones, recortada de la página, con fines educativos no comerciales.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 265 a 267.</p>
+    </div>
+  </div>
+</section>
+
+<section id="para-que">
+  <h2>¿Para qué sirve? De horas de sol a radiación</h2>
+  <div class="card">
+    <p><strong>La ecuación de Ångström</strong> relaciona las horas de sol con la radiación:</p>
+    <p class="eq"><code>Rs = (a + b · n/N) · Ra</code></p>
+    <ul class="clean">
+      <li><strong>Rs:</strong> radiación global del día (MJ/m²).</li>
+      <li><strong>Ra:</strong> radiación que llegaría al tope de la atmósfera ese día en ese lugar (MJ/m²). Se calcula con la latitud y la fecha, como en el laboratorio del <a href="tema-1-radiacion-solar.html">Tema 1</a>.</li>
+      <li><strong>n:</strong> horas de sol medidas con el heliógrafo. <strong>N:</strong> horas de sol posibles ese día (duración astronómica del día).</li>
+      <li><strong>a y b:</strong> coeficientes del lugar.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Lugar</th><th>a</th><th>b</th></tr></thead>
+      <tbody>
+        <tr><td>Bogotá (2546 m)</td><td>0.23</td><td>0.52</td></tr>
+        <tr><td>Cenicafé (1310 m)</td><td>0.260</td><td>0.506</td></tr>
+        <tr><td>Valor general cuando no hay datos locales</td><td>0.25</td><td>0.50</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><strong>Para qué sirve en el campo:</strong> con el dato de radiación se estima la evapotranspiración y se compara la energía disponible para los cultivos entre sitios y épocas.</p>
+    <p class="src">Fuentes: Goyal y Ramírez, p. 45 y 46 (tabla 7); Allen et al. (1998), FAO-56, cap. 3, ec. 35 (<a href="https://www.fao.org/4/x0490e/x0490e00.htm" rel="noopener">en línea</a>).</p>
+  </div>
+</section>
+
+<section id="ejercicio">
+  <h2>Ejercicio: ¿un día nublado es un día sin radiación?</h2>
+  <div class="card">
+    <p>Una estación cerca de Bogotá registró con su heliógrafo tres días distintos de mediados de marzo. Los datos son <strong>inventados para practicar</strong>.</p>
+    <div class="verdict">
+      <ul class="clean" style="margin:0">
+        <li>Banda del día A: 8 h de sol. Día B: 3 h. Día C: 0 h (la banda quedó sin quemar).</li>
+        <li>Para esa fecha y ese lugar: Ra = 37.6 MJ/m² y N = 12.0 h.</li>
+        <li>Coeficientes de Bogotá: a = 0.23 y b = 0.52.</li>
+        <li>Ecuación: Rs = (a + b · n/N) · Ra.</li>
+      </ul>
+    </div>
+    <svg id="bands" viewBox="0 0 360 300" role="img" aria-label="Tres bandas de cartón de un heliógrafo, días A, B y C"></svg>
+    <div class="ctl">
+      <label for="hn">Horas de sol (n): <span id="hnV">6 h</span> <span class="src" id="hnNote">(se activa al resolver el ejercicio)</span></label>
+      <input type="range" id="hn" min="0" max="12" step="0.5" value="6" disabled>
+    </div>
+    <p class="verdict" id="bV" aria-live="polite" hidden></p>
+    <form id="quiz" autocomplete="off">
+      <div class="q"><label for="qA">1. ¿Cuánta radiación recibió el día A? (MJ/m²)</label><input id="qA" inputmode="decimal"></div>
+      <div class="q"><label for="qC">2. ¿Y el día C, con 0 horas de sol? (MJ/m²)</label><input id="qC" inputmode="decimal"></div>
+      <fieldset><legend>3. ¿Qué concluyes del día C?</legend>
+        <label class="opt"><input type="radio" name="con" value="a"> No recibió radiación, porque la banda no se quemó.</label>
+        <label class="opt"><input type="radio" name="con" value="b"> Recibió cerca del 40 % de la radiación del día A; toda fue difusa, que no quema la banda.</label>
+        <label class="opt"><input type="radio" name="con" value="c"> Recibió lo mismo que el día A, porque Ra fue igual.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>El día A recibió (0.23 + 0.52 × 8/12) × 37.6 = 21.7 MJ/m² y el día C, 0.23 × 37.6 = 8.6 MJ/m²: cerca del 40 %. Un día sin sol directo no es un día sin radiación, porque la difusa sigue llegando. <strong>Lo que estos datos no dicen:</strong> cuánta radiación llegó en cada hora, porque la banda solo marca si el sol directo pasó el límite, ni si esa energía alcanzó para un cultivo en particular. Mueve las horas de sol para ver cómo cambia la radiación.</p>
+    </form>
+    <details class="sol">
+      <summary>Ver cómo se resuelve</summary>
+      <ol>
+        <li><strong>Día A:</strong> n/N = 8/12 = 0.667. a + b · n/N = 0.23 + 0.52 × 0.667 = 0.577. Rs = 0.577 × 37.6 = <strong>21.7 MJ/m²</strong>.</li>
+        <li><strong>Día C:</strong> n = 0, así que Rs = a · Ra = 0.23 × 37.6 = <strong>8.6 MJ/m²</strong>.</li>
+        <li><strong>Conclusión:</strong> 8.6 / 21.7 = 0.40. El día cubierto recibió cerca del 40 % de la radiación del día A, toda difusa. Respuesta: <strong>la segunda opción</strong>.</li>
+      </ol>
+      <p class="src" style="margin:10px 0 0">El día B, para quien quiera calcularlo: 13.5 MJ/m².</p>
+    </details>
+    <p class="src">Ecuación y coeficientes: Goyal y Ramírez, p. 45 y 46; con el cielo cubierto toda la radiación es difusa: Lalić et al. (2018), p. 30. Ra y N calculados con FAO-56 (ec. 21 y 34) para 4.6° N y el 15 de marzo. Los datos de las bandas son inventados.</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <p><strong>Heliógrafos distintos, totales distintos:</strong> pueden diferir hasta un 20 % en el mes. Compara series del mismo aparato.</p>
+    <p><strong>Piranómetro desnivelado o con sombra:</strong> mide de más o de menos. Revisa el nivel y que nada le dé sombra.</p>
+    <p><strong>Sensor equivocado:</strong> un sensor PAR no reemplaza al piranómetro.</p>
+    <p class="src">Fuentes: Goyal y Ramírez, p. 43; Lalić et al. (2018), p. 266.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Lalić, Eitzinger, Dalla Marta, Orlandini, Firanj Sremac y Pacher (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. ISBN 978-88-6453-795-5. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Crop evapotranspiration</em> (FAO-56), <a href="https://www.fao.org/4/x0490e/x0490e00.htm" rel="noopener">en línea</a>.</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var HALO = 'class="halo"';
+  var NF = 12, LOW = 6.6, HIGH = 17.4;
+  var TIPOS = {
+    despejado: { nombre: 'despejado', nubes: [] },
+    tarde: { nombre: 'con nubes en la tarde', nubes: [[13, 18]] },
+    interm: { nombre: 'con nubes intermitentes', nubes: [[8, 8.8], [9.6, 10.5], [11.2, 11.7], [12.6, 13.8], [14.5, 15.4], [16, 16.6]] },
+    cubierto: { nombre: 'cubierto', nubes: [[6, 18]] }
+  };
+  var tipo = 'despejado', t = 6, run = false, raf = null, lastTs = null;
+
+  function nubes() { return TIPOS[tipo].nubes; }
+  function cloudy(h) { var c = nubes(); for (var i = 0; i < c.length; i++) if (h >= c[i][0] && h < c[i][1]) return true; return false; }
+  // tramos quemados del dia: [LOW, HIGH] menos los periodos nublados
+  function burnSegs() {
+    var segs = [], cur = LOW, c = nubes(), i;
+    for (i = 0; i < c.length; i++) {
+      var a = Math.max(c[i][0], LOW), b = Math.min(c[i][1], HIGH);
+      if (b <= a) continue;
+      if (a > cur) segs.push([cur, a]);
+      cur = Math.max(cur, b);
+    }
+    if (cur < HIGH) segs.push([cur, HIGH]);
+    return segs;
+  }
+  function burned(upTo) {
+    var s = burnSegs(), n = 0;
+    s.forEach(function (g) { var b = Math.min(g[1], upTo); if (b > g[0]) n += b - g[0]; });
+    return n;
+  }
+  function fmtH(h) {
+    var hh = Math.floor(h + 1e-9), mm = Math.round((h - hh) * 60);
+    if (mm === 60) { hh += 1; mm = 0; }
+    return hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+  function G(h) { return Math.max(0, 1000 * Math.sin(Math.PI * (h - 6) / 12)); }
+  function rad(h) { return G(h) * (cloudy(h) ? 0.25 : 1); }
+
+  /* heliografo */
+  function hx(h) { return 30 + (h - 6) * 280 / 12; }
+  function drawHelio() {
+    var s = '', i, th = Math.PI * (t - 6) / 12, xs = 170 - 140 * Math.cos(th), ys = 165 - 140 * Math.sin(th);
+    var cl = cloudy(t), burning = !cl && t >= LOW && t <= HIGH, sunny = !cl;
+    // cielo: horizonte y arco
+    s += '<path d="M30,165 A140,140 0 0 1 310,165" fill="none" stroke="var(--axis)" stroke-dasharray="3 5"/>';
+    s += '<line x1="10" y1="165" x2="330" y2="165" stroke="var(--axis)"/>';
+    s += '<text x="30" y="146" text-anchor="middle">6:00</text><text x="310" y="146" text-anchor="middle">18:00</text>';
+    // marco y esfera
+    s += '<rect x="22" y="193" width="296" height="4" fill="var(--wood2)"/><rect x="20" y="193" width="5" height="68" fill="var(--wood2)"/><rect x="315" y="193" width="5" height="68" fill="var(--wood2)"/>';
+    // rayos del sol a la esfera
+    if (sunny) {
+      var dx = 170 - xs, dy = 195 - ys, L = Math.sqrt(dx * dx + dy * dy), px = -dy / L, py = dx / L, op = burning ? '.75' : '.3';
+      [-1, 1].forEach(function (k) {
+        s += '<line x1="' + (xs + px * 6 * k).toFixed(1) + '" y1="' + (ys + py * 6 * k).toFixed(1) + '" x2="' + (170 + px * 8 * k).toFixed(1) + '" y2="' + (195 + py * 8 * k).toFixed(1) + '" stroke="var(--s2)" stroke-width="2" opacity="' + op + '"/>';
+      });
+    }
+    // sol
+    s += '<circle cx="' + xs.toFixed(1) + '" cy="' + ys.toFixed(1) + '" r="11" fill="var(--s2)" stroke="var(--ink2)" stroke-width="1"/>';
+    // nube delante del sol
+    if (cl) {
+      s += '<g fill="var(--wood2)" stroke="var(--axis)" stroke-width="1.5"><ellipse cx="' + (xs - 12).toFixed(1) + '" cy="' + (ys + 5).toFixed(1) + '" rx="17" ry="10"/><ellipse cx="' + (xs + 11).toFixed(1) + '" cy="' + (ys + 4).toFixed(1) + '" rx="19" ry="11"/><ellipse cx="' + (xs - 1).toFixed(1) + '" cy="' + (ys - 3).toFixed(1) + '" rx="15" ry="10"/></g>';
+      s += '<g fill="var(--wood2)"><ellipse cx="' + (xs - 12).toFixed(1) + '" cy="' + (ys + 4).toFixed(1) + '" rx="15" ry="8"/><ellipse cx="' + (xs + 11).toFixed(1) + '" cy="' + (ys + 3).toFixed(1) + '" rx="17" ry="9"/><ellipse cx="' + (xs - 1).toFixed(1) + '" cy="' + (ys - 3).toFixed(1) + '" rx="13" ry="8"/></g>';
+    }
+    // esfera
+    s += '<circle cx="170" cy="195" r="15" fill="var(--s1)" fill-opacity=".22" stroke="var(--s1)" stroke-width="2"/><path d="M160,189 A11,11 0 0 1 168,183" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>';
+    s += '<text x="34" y="218" ' + HALO + '>esfera de vidrio</text>';
+    // banda
+    s += '<rect x="30" y="240" width="280" height="16" fill="var(--wood)" stroke="var(--axis)"/>';
+    var bx = hx(t);
+    if (burning) {
+      s += '<polygon points="164,209 176,209 ' + (bx + 2).toFixed(1) + ',240 ' + (bx - 2).toFixed(1) + ',240" fill="var(--s2)" opacity=".5"/>';
+    }
+    burnSegs().forEach(function (g) {
+      var b = Math.min(g[1], t);
+      if (b > g[0]) s += '<rect x="' + hx(g[0]).toFixed(1) + '" y="241" width="' + (hx(b) - hx(g[0])).toFixed(1) + '" height="14" fill="var(--burn)"/>';
+    });
+    if (burning) s += '<circle cx="' + bx.toFixed(1) + '" cy="248" r="3" fill="var(--s2)"/>';
+    // horas
+    for (i = 6; i <= 18; i += 3) s += '<line x1="' + hx(i) + '" x2="' + hx(i) + '" y1="256" y2="261" stroke="var(--axis)"/><text x="' + hx(i) + '" y="274" text-anchor="middle">' + i + '</text>';
+    // franja de nubes
+    s += '<rect x="30" y="282" width="280" height="7" fill="none" stroke="var(--axis)"/>';
+    nubes().forEach(function (c) { s += '<rect x="' + hx(c[0]).toFixed(1) + '" y="282" width="' + (hx(c[1]) - hx(c[0])).toFixed(1) + '" height="7" fill="var(--wood2)" stroke="var(--axis)"/>'; });
+    s += '<text x="30" y="306">Banda de cartón: horas del día.</text><text x="30" y="322">Franja gris: periodos con nubes.</text>';
+    var n = burned(t);
+    $('helio').setAttribute('aria-label', 'Heliógrafo, día ' + TIPOS[tipo].nombre + '. Hora ' + fmtH(t) + ': el sol ' + (cl ? 'está tapado por una nube' : (burning ? 'quema la banda' : 'está muy bajo para quemar')) + '. Horas de sol acumuladas: ' + n.toFixed(1) + '.');
+    $('helio').innerHTML = s;
+    $('rH').textContent = fmtH(t); $('rN').textContent = n.toFixed(1); $('rR').textContent = (n / NF).toFixed(2);
+  }
+
+  /* piranometro */
+  function px(h) { return 44 + (h - 6) * 25; }
+  function py(w) { return 190 - w * 0.17; }
+  function drawPiran() {
+    var s = '', i, pts = [], c = nubes();
+    // periodos nublados al fondo
+    c.forEach(function (g) { s += '<rect x="' + px(g[0]).toFixed(1) + '" y="20" width="' + (px(g[1]) - px(g[0])).toFixed(1) + '" height="170" fill="var(--grid)" opacity=".8"/>'; });
+    // ejes
+    s += '<line x1="44" x2="344" y1="190" y2="190" stroke="var(--axis)"/><line x1="44" x2="44" y1="20" y2="190" stroke="var(--axis)"/>';
+    [0, 500, 1000].forEach(function (w) { s += '<line x1="40" x2="44" y1="' + py(w) + '" y2="' + py(w) + '" stroke="var(--axis)"/><text x="38" y="' + (py(w) + 4) + '" text-anchor="end">' + w + '</text>'; });
+    s += '<text x="4" y="12">W/m²</text><text x="344" y="12" text-anchor="end" style="font-style:italic">valores ilustrativos</text>';
+    // limite del heliografo
+    s += '<line x1="44" x2="344" y1="' + py(120).toFixed(1) + '" y2="' + py(120).toFixed(1) + '" stroke="var(--ink2)" stroke-dasharray="4 4"/>';
+    s += '<text x="194" y="' + (py(120) + 14).toFixed(1) + '" text-anchor="middle" ' + HALO + '>límite del heliógrafo: 120 W/m² de radiación directa</text>';
+    // curva despejada de referencia
+    if (c.length) {
+      var ref = '';
+      for (var h = 6; h <= 18.001; h += 0.25) ref += (ref ? 'L' : 'M') + px(h).toFixed(1) + ',' + py(G(h)).toFixed(1);
+      s += '<path d="' + ref + '" fill="none" stroke="var(--axis)" stroke-width="1.5" stroke-dasharray="2 4"/>';
+    }
+    // curva del dia
+    var br = [6]; c.forEach(function (g) { br.push(g[0], g[1]); }); br.push(18);
+    var a, b, f, k;
+    for (i = 0; i < br.length - 1; i++) {
+      a = br[i]; b = br[i + 1]; if (b <= a) continue;
+      f = cloudy((a + b) / 2) ? 0.25 : 1;
+      for (k = a; k < b; k += 0.1) pts.push(px(k).toFixed(1) + ',' + py(G(k) * f).toFixed(1));
+      pts.push(px(b).toFixed(1) + ',' + py(G(b) * f).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"/>';
+    // franja de la banda
+    s += '<rect x="44" y="204" width="300" height="16" fill="var(--wood)" stroke="var(--axis)"/>';
+    burnSegs().forEach(function (g) { s += '<rect x="' + px(g[0]).toFixed(1) + '" y="205" width="' + (px(g[1]) - px(g[0])).toFixed(1) + '" height="14" fill="var(--burn)" opacity=".2"/>'; });
+    burnSegs().forEach(function (g) {
+      var e = Math.min(g[1], t);
+      if (e > g[0]) s += '<rect x="' + px(g[0]).toFixed(1) + '" y="205" width="' + (px(e) - px(g[0])).toFixed(1) + '" height="14" fill="var(--burn)"/>';
+    });
+    s += '<text x="40" y="216" text-anchor="end">banda</text>';
+    for (i = 6; i <= 18; i += 3) s += '<line x1="' + px(i) + '" x2="' + px(i) + '" y1="220" y2="225" stroke="var(--axis)"/><text x="' + px(i) + '" y="240" text-anchor="middle">' + i + '</text>';
+    s += '<text x="344" y="258" text-anchor="end">hora del día</text>';
+    s += '<text x="44" y="278">Franja gris: periodos con nubes.</text><text x="44" y="294">La banda se llena al avanzar el día.</text>';
+    // marcador
+    var mx = px(t), my = py(rad(t));
+    s += '<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="20" y2="220" stroke="var(--ink)" stroke-width="1.5"/>';
+    s += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4.5" fill="var(--s2)" stroke="var(--ink)" stroke-width="1.5"/>';
+    $('piran').setAttribute('aria-label', 'Gráfica ilustrativa de la radiación global, día ' + TIPOS[tipo].nombre + ', de 6 a 18 horas. A las ' + fmtH(t) + ' marca unos ' + Math.round(rad(t)) + ' W/m²; el límite del heliógrafo es 120 W/m². Con nubes la curva baja al 25 % de la del cielo despejado.');
+    $('piran').innerHTML = s;
+  }
+  function drawDia() { drawHelio(); drawPiran(); }
+
+  function setPlay(txt) { $('playBtn').textContent = txt; }
+  function stopRun() { run = false; if (raf) { cancelAnimationFrame(raf); raf = null; } lastTs = null; }
+  function frame(ts) {
+    var dt = lastTs === null ? 0 : Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
+    t = Math.min(18, t + dt * 1.5);
+    drawDia();
+    if (t >= 18) { stopRun(); setPlay('▶ Pasar el día'); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  $('playBtn').addEventListener('click', function () {
+    if (run) { stopRun(); setPlay('▶ Continuar'); return; }
+    if (t >= 18) t = 6;
+    if (reduce) { t = 18; drawDia(); return; }
+    run = true; setPlay('⏸ Pausar'); lastTs = null; raf = requestAnimationFrame(frame);
+  });
+  $('resetBtn').addEventListener('click', function () { stopRun(); t = 6; setPlay('▶ Pasar el día'); drawDia(); });
+  $('dia').addEventListener('change', function () { stopRun(); tipo = this.value; t = 6; setPlay('▶ Pasar el día'); drawDia(); });
+
+  /* ejercicio: bandas */
+  var RA = 37.6, A0 = 0.23, B0 = 0.52, solved = false, NH = 6;
+  var ROWS = [
+    { k: 'A', n: 8, b: [[7, 11.5], [12.5, 16]] },
+    { k: 'B', n: 3, b: [[9, 10.5], [13, 14.5]] },
+    { k: 'C', n: 0, b: [] }
+  ];
+  function Rs(n) { return (A0 + B0 * n / NF) * RA; }
+  function bxx(h) { return 46 + (h - 6) * 304 / 12; }
+  function drawBands() {
+    var s = '', i, rows = ROWS.slice();
+    for (i = 6; i <= 18; i += 3) s += '<line x1="' + bxx(i) + '" x2="' + bxx(i) + '" y1="20" y2="296" stroke="var(--grid)"/><text x="' + bxx(i) + '" y="12" text-anchor="' + (i === 18 ? 'end' : 'middle') + '">' + i + ' h</text>';
+    rows.push({ k: 'Tu día', n: NH, b: NH > 0 ? [[12 - NH / 2, 12 + NH / 2]] : [], mine: true });
+    rows.forEach(function (r, j) {
+      var yb = 24 + j * 70, ghost = r.mine && !solved;
+      s += '<text x="2" y="' + (yb + 11) + '" style="fill:var(--ink);font-weight:700;font-size:' + (r.mine ? 11 : 12) + 'px">' + (r.mine ? 'Tu día' : 'Día ' + r.k) + '</text>';
+      if (!ghost) s += '<text x="2" y="' + (yb + 26) + '" style="font-size:11px">' + r.n + ' h</text>';
+      s += '<rect x="46" y="' + yb + '" width="304" height="22" fill="' + (ghost ? 'none' : 'var(--wood)') + '" stroke="var(--axis)"' + (ghost ? ' stroke-dasharray="4 4"' : '') + '/>';
+      if (!ghost) r.b.forEach(function (g) { s += '<rect x="' + bxx(g[0]).toFixed(1) + '" y="' + (yb + 1) + '" width="' + (bxx(g[1]) - bxx(g[0])).toFixed(1) + '" height="20" fill="var(--burn)"/>'; });
+      if (ghost) s += '<text x="198" y="' + (yb + 15) + '" text-anchor="middle" style="font-size:11px">se activa al resolver el ejercicio</text>';
+      if (solved) {
+        var v = Rs(r.n), w = v * 7.5;
+        s += '<rect x="46" y="' + (yb + 28) + '" width="' + w.toFixed(1) + '" height="14" fill="' + (r.mine ? 'var(--s1)' : 'var(--s2)') + '"/>';
+        s += '<text x="' + (46 + w + 6).toFixed(1) + '" y="' + (yb + 40) + '" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + v.toFixed(1) + ' MJ/m²</text>';
+      }
+    });
+    if (solved) {
+      var rx = 46 + Rs(NF) * 7.5;
+      s += '<line x1="' + rx.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y1="46" y2="294" stroke="var(--ink2)" stroke-dasharray="3 4"/>';
+      s += '<text x="' + (rx + 4).toFixed(1) + '" y="294" ' + HALO + ' style="font-size:11px">n = 12 h</text>';
+    }
+    $('bands').setAttribute('aria-label', 'Bandas de cartón de un heliógrafo: día A con 8 horas de sol, día B con 3 y día C con 0, más una banda de tu día.' + (solved ? ' Radiación: día A ' + Rs(8).toFixed(1) + ', día B ' + Rs(3).toFixed(1) + ', día C ' + Rs(0).toFixed(1) + ' y tu día con ' + NH + ' horas ' + Rs(NH).toFixed(1) + ' MJ/m².' : ''));
+    $('bands').innerHTML = s;
+    if (solved) $('bV').textContent = 'Con n = ' + NH + ' h: Rs = ' + Rs(NH).toFixed(1) + ' MJ/m² (' + Math.round(100 * Rs(NH) / Rs(NF)) + ' % del día más soleado posible).';
+  }
+  function setLock(on) { $('hn').disabled = !on; $('hnNote').hidden = on; $('bV').hidden = !on; }
+  $('hn').addEventListener('input', function () { NH = Number($('hn').value); $('hnV').textContent = NH + ' h'; drawBands(); });
+  function pass(raw, lo, hi) { var n = Number(raw); return raw !== '' && isFinite(n) && n >= lo && n <= hi; }
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var ra = $('qA').value.trim().replace(',', '.'), rc = $('qC').value.trim().replace(',', '.'), con = document.querySelector('input[name=con]:checked');
+    var aOk = pass(ra, 21.2, 22.2), cOk = pass(rc, 8.3, 9.0), kOk = !!con && con.value === 'b';
+    $('qA').className = aOk ? 'ok' : 'no'; $('qA').setAttribute('aria-invalid', aOk ? 'false' : 'true');
+    $('qC').className = cOk ? 'ok' : 'no'; $('qC').setAttribute('aria-invalid', cOk ? 'false' : 'true');
+    var pA = 'Calcula n/N = 8/12, súmale a + b · n/N y multiplica por Ra.', pC = 'Con n = 0 la ecuación queda Rs = a · Ra.', pK = 'Compara tus dos resultados y recuerda qué tipo de radiación no quema la banda.';
+    var f1 = aOk ? '1: bien.' : '1: ' + (ra === '' ? 'escribe el valor. ' : '') + pA;
+    var f2 = cOk ? '2: bien.' : '2: ' + (rc === '' ? 'escribe el valor. ' : '') + pC;
+    var f3 = kOk ? '3: bien.' : '3: ' + (con ? '' : 'elige una opción. ') + pK;
+    $('feedback').textContent = f1 + ' ' + f2 + ' ' + f3;
+    var all = aOk && cOk && kOk;
+    $('explain').hidden = !all;
+    if (!all || !solved) { NH = 6; $('hn').value = 6; $('hnV').textContent = '6 h'; }
+    solved = all; setLock(all); drawBands();
+  });
+  $('quiz').addEventListener('reset', function () {
+    $('feedback').textContent = ''; $('explain').hidden = true;
+    ['qA', 'qC'].forEach(function (id) { $(id).className = ''; $(id).removeAttribute('aria-invalid'); });
+    NH = 6; solved = false; $('hn').value = 6; $('hnV').textContent = '6 h'; setLock(false); drawBands();
+  });
+
+  drawDia(); drawBands();
+})();
+</script>
+</body>
+</html>

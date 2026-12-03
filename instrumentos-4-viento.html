@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 4 de instrumentos: veleta, anemómetro de cazoletas y sensores actuales; altura de instalación y lectura.">
+<title>Anemómetro y veleta · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+#cups, #mast { max-width: 380px; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.eq { margin: 0 0 12px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--grid); padding: 2px 6px; border-radius: 6px; }
+.wf { stroke-dasharray: 6 5; animation: wfl .3s linear infinite; }
+@keyframes wfl { to { stroke-dashoffset: -11; } }
+details.sol { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); }
+details.sol summary { cursor: pointer; font-weight: 600; }
+details.sol ol { margin: 10px 0 0; padding-left: 20px; }
+details.sol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 4</p>
+  <h1>Anemómetro y veleta</h1>
+  <p class="lead">La veleta dice de dónde viene el viento. El anemómetro dice qué tan rápido sopla. Los dos se instalan a una altura fija, porque el viento cambia con la altura.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li class="live"><a href="#que-mide">4. Anemómetro y veleta</a></li>
+    <li><a href="instrumentos-5-radiacion.html">5. Radiación y brillo solar</a></li>
+    <li><a href="instrumentos-6-presion.html">6. Barómetro y barógrafo</a></li>
+    <li><a href="instrumentos-7-evaporacion.html">7. Tanque evaporímetro</a></li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="que-mide">
+  <h2>¿Qué mide?</h2>
+  <div class="card">
+    <p>El viento tiene dos medidas: <strong>velocidad</strong> (espacio recorrido por unidad de tiempo, en m/s o km/h) y <strong>dirección</strong>, que es el punto del horizonte <strong>de donde viene</strong> el viento. Un "viento del este" sopla desde el este.</p>
+    <p><strong>Conversiones:</strong> 1 m/s = 3.6 km/h. 1 nudo = 0.51 m/s.</p>
+    <p><strong>En el campo:</strong> en la zona cafetera colombiana el viento suele ser débil, de menos de 5 km/h (unos 1.4 m/s), pero hay ráfagas esporádicas cercanas a 70 km/h que dañan cultivos y construcciones.</p>
+    <p class="src">Fuentes: Goyal y Ramírez, p. 118, 119 y 120; Lalić et al. (2018), p. 318. La conversión de 5 km/h a m/s es un cálculo propio.</p>
+  </div>
+</section>
+
+<section id="analogo">
+  <h2>La veleta y el anemómetro de cazoletas</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="cups" viewBox="0 78 340 282" role="img" aria-label="Anemómetro de cazoletas y veleta animados, con una rosa de los vientos y flechas que muestran de dónde viene el viento"></svg>
+      <div class="ctl"><label for="spd">Velocidad del viento: <span id="spdV"></span></label><input type="range" id="spd" min="0" max="12" step="0.5" value="5"></div>
+      <div class="ctl"><label for="dir">Viento que viene del…</label>
+        <select id="dir"><option value="0">Norte</option><option value="45">Noreste</option><option value="90" selected>Este</option><option value="135">Sureste</option><option value="180">Sur</option><option value="225">Suroeste</option><option value="270">Oeste</option><option value="315">Noroeste</option></select></div>
+      <div class="readout"><div><span>Contador (km)</span><strong id="cT">1250.0</strong></div><div><span>Tiempo (min)</span><strong id="tT">0</strong></div><div><span>Velocidad media (km/h)</span><strong id="mT">—</strong></div></div>
+      <div class="controls"><button type="button" class="primary" id="medBtn">▶ Medir 1 hora</button><button type="button" id="medReset">Reiniciar</button></div>
+      <p class="verdict" id="medV" aria-live="polite" hidden></p>
+      <p class="src">Dibujo propio, no está a escala. La rapidez del giro y de la animación no son reales. La lectura inicial del contador es inventada.</p>
+    </div>
+    <div class="card">
+      <p><strong>Cómo funciona la veleta:</strong> gira libremente y su punta queda mirando hacia el punto de donde viene el viento. Para usarla hay que saber dónde están los puntos cardinales.</p>
+      <p><strong>Cómo funciona el anemómetro:</strong> tres o cuatro cazoletas huecas atrapan el viento y giran alrededor de un eje vertical. La velocidad se obtiene del número de vueltas.</p>
+      <p><strong>Cómo se lee el totalizador:</strong> el contador acumula el recorrido del viento. Se lee a intervalos fijos, de preferencia una vez al día, y la diferencia entre dos lecturas, dividida por el tiempo, da la velocidad media.</p>
+      <p><strong>Un ejemplo:</strong> si el contador pasa de 1250.0 a 1268.0 km en una hora, el viento recorrió 18 km: velocidad media de 18 km/h, es decir, 5 m/s.</p>
+      <p><strong>Precisión:</strong> los anemómetros de cazoletas suelen medir con un error de ±0.5 m/s.</p>
+      <p class="src">Fuentes: lecciones en inglés, diapositivas 54 y 56; OMM, WMO-No. 168, vol. I, p. I.4-6. El ejemplo es un cálculo propio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <h2>¿A qué altura se instala?</h2>
+  <div class="duo">
+    <div class="card">
+      <svg id="mast" viewBox="0 0 340 360" role="img" aria-label="Esquema de un mástil de 10 metros con un anemómetro arriba y un poste de 2 metros con otro anemómetro, junto a flechas que crecen con la altura para mostrar el perfil del viento"></svg>
+      <div class="ctl"><label for="v10">Viento medido a 10 m: <span id="v10V"></span></label><input type="range" id="v10" min="0" max="10" step="0.1" value="3.2"></div>
+      <p class="verdict" id="v2V" aria-live="polite"></p>
+      <p class="src">Dibujo propio, no está a escala.</p>
+    </div>
+    <div class="card">
+      <p><strong>Altura normal: 10 m</strong> sobre el suelo, en terreno llano y despejado. Se fija una altura porque la velocidad del viento aumenta con la altura y así se pueden comparar sitios.</p>
+      <p><strong>En agrometeorología: 2 a 3 m.</strong> Para calcular la evapotranspiración de referencia se usa el viento a 2 m. Si la estación mide a otra altura, se corrige con esta ecuación:</p>
+      <p class="eq"><code>u₂ = u_z · 4.87 / ln(67.8 z − 5.42)</code> (z en metros)</p>
+      <p><strong>Un ejemplo:</strong> 3.2 m/s medidos a 10 m equivalen a unos 2.4 m/s a 2 m.</p>
+      <p><strong>El sensor de dirección se orienta al norte:</strong> al instalarlo, su marca debe apuntar al norte, que es donde la escala pasa de 360° a 0°. Hasta los sensores ultrasónicos traen una marca que debe apuntar al norte.</p>
+      <p><strong>Lejos de la casa:</strong> muchas estaciones se ponen junto a la casa de la finca por comodidad, pero la casa obstruye el viento y altera las demás lecturas.</p>
+      <p class="src">Fuentes: Goyal y Ramírez, p. 120; Allen et al. (1998), FAO-56, cap. 3, ec. 47 y ejemplo 14 (<a href="https://www.fao.org/4/x0490e/x0490e00.htm" rel="noopener">en línea</a>); Lalić et al. (2018), p. 268 y 277.</p>
+    </div>
+  </div>
+</section>
+
+<section id="actual">
+  <h2>El anemómetro actual</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <figure><img src="img/lalic-fig-13-10.png" alt="Sensores de viento: veleta y anemómetro de cazoletas en un brazo, un sensor combinado, un sensor ultrasónico y un sensor de hélice"><figcaption>Sensores de viento: arriba, veleta y anemómetro de cazoletas; abajo, sensor combinado, ultrasónico (centro) y de hélice (derecha). Figura 13.10, p. 268. Foto: Pacher.</figcaption></figure>
+      <p class="src">Figura de Lalić et al. (2018), <em>Agricultural Meteorology and Climatology</em>, Firenze University Press. El libro declara licencias Creative Commons (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">BY-NC-ND 4.0</a> y BY 4.0). Imagen sin modificaciones, recortada de la página, con fines educativos no comerciales.</p>
+    </div>
+    <div class="card">
+      <p><strong>Tres tipos:</strong> de cazoletas, de hélice y ultrasónico. Un dispositivo eléctrico cuenta las vueltas y calcula la velocidad.</p>
+      <p><strong>El ultrasónico</strong> no tiene partes móviles, así que no tiene inercia y detecta vientos muy débiles, pero es caro y gasta bastante energía. Por eso en agricultura predominan los de cazoletas y de hélice.</p>
+      <p><strong>Cuál elegir:</strong></p>
+      <ul class="clean">
+        <li><strong>Umbral de arranque:</strong> muy por debajo de 1 m/s (en general 0.2 m/s), porque incluso un viento tan débil aumenta la evapotranspiración.</li>
+        <li><strong>Rango máximo:</strong> de 35 a 55 m/s es suficiente en agricultura (la OMM indica hasta 75 m/s).</li>
+      </ul>
+      <p><strong>La dirección importa poco para la ETo:</strong> muchas estaciones agrícolas se instalan sin veleta.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 267 y 268; lecciones en inglés, diapositiva 56.</p>
+    </div>
+  </div>
+</section>
+
+<section id="para-que">
+  <h2>¿Para qué le sirve al agrónomo?</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Evapotranspiración:</strong> el viento cambia el aire húmedo sobre el suelo y el cultivo por aire más seco, y así aumenta la evapotranspiración.</li>
+      <li><strong>Riego y fumigación:</strong> con viento fuerte hay que apagar el riego por aspersión, suspender fungicidas y plaguicidas (por eficiencia y por el riesgo de la deriva) y cerrar las ventanas de los invernaderos.</li>
+      <li><strong>Erosión:</strong> 15 km/h a 30 cm del suelo es el nivel crítico para que empiece la erosión del suelo por el viento.</li>
+      <li><strong>Cortinas rompevientos:</strong> protegen el lote hasta 5 a 8 veces su altura y el viento recupera su velocidad a unas 10 a 20 veces; funcionan mejor con una densidad de 40 a 60 %.</li>
+    </ul>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 167, 169, 266 y 267.</p>
+  </div>
+</section>
+
+<section id="ejercicio">
+  <h2>Ejercicio: ¿hasta dónde protege la cortina?</h2>
+  <div class="card">
+    <p>Una finca va a construir cinco invernaderos en fila detrás de una cortina rompevientos de árboles de <strong>8 m de alto</strong>. El viento llega desde la izquierda.</p>
+    <p class="verdict"><strong>Regla práctica:</strong> una cortina protege el terreno hasta unas <strong>5 a 8 veces su altura</strong>. Más lejos el viento vuelve a crecer y recupera su velocidad a unas <strong>10 a 20 veces su altura</strong>.</p>
+    <p class="src">La distancia real depende mucho del terreno y de la estructura de la cortina, por ejemplo de qué tan densa es. Aquí usamos la regla general.</p>
+    <svg id="wb" viewBox="0 0 720 272" role="img" aria-label="Esquema de cinco invernaderos en fila detrás de una cortina de árboles de 8 metros. El viento llega desde la izquierda."></svg>
+    <div class="ctl">
+      <label for="hCor">Altura de la cortina: <span id="hCorV">8 m</span> <span class="src" id="hCorNote">(se activa al resolver el ejercicio)</span></label>
+      <input type="range" id="hCor" min="4" max="12" step="1" value="8" disabled>
+    </div>
+    <p class="verdict" id="wbV" aria-live="polite" hidden></p>
+    <form id="quiz" autocomplete="off">
+      <div class="q"><label for="qD">1. ¿Hasta qué distancia como máximo protege esta cortina? (m)</label><input id="qD" inputmode="decimal"></div>
+      <fieldset><legend>2. ¿Qué invernaderos quedan protegidos?</legend>
+        <label class="opt"><input type="radio" name="inv" value="a"> Solo el 1.</label>
+        <label class="opt"><input type="radio" name="inv" value="b"> Del 1 al 3.</label>
+        <label class="opt"><input type="radio" name="inv" value="c"> Los cinco.</label>
+      </fieldset>
+      <fieldset><legend>3. ¿Dónde pondrías la estación meteorológica de la finca?</legend>
+        <label class="opt"><input type="radio" name="est" value="a"> A 20 m de la cortina, donde el viento es más débil y los equipos sufren menos.</label>
+        <label class="opt"><input type="radio" name="est" value="b"> A 60 m, en el borde de la zona protegida.</label>
+        <label class="opt"><input type="radio" name="est" value="c"> A más de 160 m (20 veces la altura), donde el viento ya es casi el del campo abierto.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>La cortina protege hasta 8 × 8 = 64 m. Los invernaderos 1 a 3, que terminan a 60 m o antes, quedan protegidos; el 4 y el 5 quedan donde el viento ya vuelve a crecer. La estación va lejos, a más de 160 m, porque detrás de la cortina mediría menos viento que el de la región y subestimaría la evapotranspiración. <strong>Lo que este esquema no dice:</strong> si la cortina hace que el cultivo pierda más o menos agua. La sombra, el aumento de la temperatura y el cambio en los estomas también cuentan, y el proceso es demasiado complejo para sacar conclusiones directas. Ahora mueve la altura de la cortina y mira cómo cambia la zona protegida.</p>
+    </form>
+    <details class="sol">
+      <summary>Ver cómo se resuelve</summary>
+      <ol>
+        <li><strong>Distancia protegida:</strong> la regla dice que la cortina protege hasta unas 8 veces su altura. 8 × 8 m = <strong>64 m</strong>.</li>
+        <li><strong>Invernaderos protegidos:</strong> compara dónde termina cada uno con 64 m. El 1 termina a 20 m, el 2 a 40 m y el 3 a 60 m: los tres quedan dentro. El 4 termina a 80 m y el 5 a 100 m: quedan fuera. Respuesta: <strong>del 1 al 3</strong>.</li>
+        <li><strong>Estación meteorológica:</strong> debe medir el viento de la región, no el de detrás de la cortina. El viento recupera su velocidad a unas 20 veces la altura: 20 × 8 m = 160 m. Respuesta: <strong>a más de 160 m</strong>.</li>
+      </ol>
+    </details>
+    <p class="src">Regla de la cortina: Lalić et al. (2018), p. 169. Efecto sobre la pérdida de agua: Lalić et al. (2018), p. 111. Esquema propio, no está a escala; las velocidades del viento dibujadas son ilustrativas.</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <p><strong>Rodamientos:</strong> la arena, los fertilizantes y los agroquímicos son los enemigos de los rodamientos. Las partículas frenan el giro y los químicos degradan los lubricantes. Conviene comparar el anemómetro con frecuencia contra un instrumento de referencia.</p>
+    <p><strong>Sitio:</strong> una casa cerca obstruye el viento y altera también las demás lecturas. Revisa qué hay alrededor de la estación antes de usar sus datos.</p>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 268 y 277.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Lalić, Eitzinger, Dalla Marta, Orlandini, Firanj Sremac y Pacher (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. ISBN 978-88-6453-795-5. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Crop evapotranspiration</em> (FAO-56), <a href="https://www.fao.org/4/x0490e/x0490e00.htm" rel="noopener">en línea</a>. Organización Meteorológica Mundial, <em>Guide to Hydrological Practices</em>, vol. I (WMO-No. 168), <a href="https://unstats.un.org/unsd/envaccounting/waterGuidelines/Material/WMO_Guide_168_Vol_I_en_hydrological_practices.pdf" rel="noopener">copia en línea</a>. Olaoye, Olaniyan y Ahamafule, <em>Principles of Agroclimatology</em> (lecciones).</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var NAMES = ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'];
+  var HALO = 'class="halo"';
+
+  /* anemometro y veleta */
+  var spd = 5, bearing = 90, ang = 0, raf = null, last = null;
+  // proyeccion simple de un plano horizontal: este a la derecha, norte hacia el fondo
+  function pr(cx, cy, e, n) { return [cx + e, cy - n * 0.3]; }
+  function pt(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+  function drawCups() {
+    var b = bearing * Math.PI / 180, u = [Math.sin(b), Math.cos(b)], w = [Math.cos(b), -Math.sin(b)];
+    var hx = 100, hy = 138, px = 240, py = 140, s = '';
+    s += '<rect x="0" y="330" width="340" height="30" fill="var(--ground)"/>';
+    // flechas de viento (detras de todo)
+    if (spd > 0) {
+      var ctr = [170, 140], dx = -u[0], dy = u[1] * 0.3, len = Math.sqrt(dx * dx + dy * dy), nx = dx / len, ny = dy / len;
+      var sw = (1.5 + spd / 4).toFixed(1);
+      [-26, 26].forEach(function (off) {
+        var sx = ctr[0] + u[0] * 150 - ny * off, sy = ctr[1] - u[1] * 45 + nx * off;
+        var ex = ctr[0] + u[0] * 62 - ny * off, ey = ctr[1] - u[1] * 18.6 + nx * off;
+        s += '<line class="flow" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="var(--s1)" stroke-width="' + sw + '" opacity=".5"/>';
+        s += '<polygon points="' + (ex + nx * 9).toFixed(1) + ',' + (ey + ny * 9).toFixed(1) + ' ' + (ex - ny * 5).toFixed(1) + ',' + (ey + nx * 5).toFixed(1) + ' ' + (ex + ny * 5).toFixed(1) + ',' + (ey - nx * 5).toFixed(1) + '" fill="var(--s1)" opacity=".6"/>';
+      });
+    }
+    // mastiles
+    s += '<rect x="97" y="140" width="6" height="190" fill="var(--wood2)"/><rect x="237" y="142" width="6" height="188" fill="var(--wood2)"/>';
+    // anillo de rosa de los vientos a la altura de la veleta
+    s += '<ellipse cx="' + px + '" cy="' + py + '" rx="56" ry="16.8" fill="none" stroke="var(--axis)" stroke-dasharray="3 4"/>';
+    s += '<text x="' + px + '" y="' + (py - 22) + '" text-anchor="middle" style="font-weight:700">N</text><text x="' + px + '" y="' + (py + 30) + '" text-anchor="middle" style="font-weight:700">S</text>';
+    s += '<text x="' + (px + 63) + '" y="' + (py + 4) + '" style="font-weight:700">E</text><text x="' + (px - 63) + '" y="' + (py + 4) + '" text-anchor="end" style="font-weight:700">O</text>';
+    // veleta: punta hacia de donde viene el viento
+    var P = [px, py], T = pr(px, py, u[0] * 46, u[1] * 46), Q = pr(px, py, -u[0] * 38, -u[1] * 38);
+    var h1 = pr(px, py, u[0] * 34 + w[0] * 5, u[1] * 34 + w[1] * 5), h2 = pr(px, py, u[0] * 34 - w[0] * 5, u[1] * 34 - w[1] * 5);
+    var t0 = pr(px, py, -u[0] * 14, -u[1] * 14), t1 = pr(px, py, -u[0] * 42 + w[0] * 11, -u[1] * 42 + w[1] * 11), t2 = pr(px, py, -u[0] * 42 - w[0] * 11, -u[1] * 42 - w[1] * 11);
+    s += '<line x1="' + Q[0].toFixed(1) + '" y1="' + Q[1].toFixed(1) + '" x2="' + T[0].toFixed(1) + '" y2="' + T[1].toFixed(1) + '" stroke="var(--ink2)" stroke-width="3" stroke-linecap="round"/>';
+    s += '<polygon points="' + pt(t0) + ' ' + pt(t1) + ' ' + pt(t2) + '" fill="var(--s2)" stroke="var(--ink2)" stroke-width="1.5" stroke-linejoin="round"/>';
+    s += '<polygon points="' + pt(T) + ' ' + pt(h1) + ' ' + pt(h2) + '" fill="var(--ink)" stroke="var(--ink)" stroke-linejoin="round"/>';
+    s += '<circle cx="' + px + '" cy="' + py + '" r="4" fill="var(--ink2)"/>';
+    s += '<g id="cg"></g>';
+    // rotulos
+    s += '<text x="' + hx + '" y="186" text-anchor="middle" ' + HALO + '>anemómetro</text>';
+    s += '<text x="' + px + '" y="206" text-anchor="middle" ' + HALO + '>veleta</text>';
+    s += '<text x="' + px + '" y="190" text-anchor="middle" ' + HALO + ' style="fill:var(--ink);font-weight:700">Viento del ' + NAMES[Math.round(bearing / 45) % 8] + '</text>';
+    $('cups').innerHTML = s;
+    drawCupsG();
+  }
+  function drawCupsG() {
+    var hx = 100, hy = 138, s = '';
+    var cups = [];
+    for (var k = 0; k < 3; k++) { var a = ang + k * 120, ra = a * Math.PI / 180; cups.push({ x: hx + 32 * Math.cos(ra), y: hy + 10 * Math.sin(ra), tx: -Math.sin(ra) * 3.5, ty: Math.cos(ra) * 1.2 }); }
+    cups.sort(function (p, q) { return p.y - q.y; });
+    var back = cups.filter(function (c) { return c.y < hy; }), front = cups.filter(function (c) { return c.y >= hy; });
+    function cupSvg(c) { return '<line x1="' + hx + '" y1="' + hy + '" x2="' + c.x.toFixed(1) + '" y2="' + c.y.toFixed(1) + '" stroke="var(--ink2)" stroke-width="2.5"/><ellipse cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" rx="11" ry="8" fill="var(--s1)" stroke="var(--ink2)" stroke-width="1.5"/><ellipse cx="' + (c.x + c.tx).toFixed(1) + '" cy="' + (c.y + c.ty).toFixed(1) + '" rx="6.5" ry="4.8" fill="var(--surface)" opacity=".85"/>'; }
+    back.forEach(function (c) { s += cupSvg(c); });
+    s += '<circle cx="' + hx + '" cy="' + hy + '" r="5" fill="var(--ink2)"/>';
+    front.forEach(function (c) { s += cupSvg(c); });
+    var g = $('cg'); if (g) g.innerHTML = s;
+  }
+  function frame(t) {
+    var dt = last === null ? 0 : Math.min(0.1, (t - last) / 1000); last = t;
+    ang = (ang + spd * dt * (reduce ? 6 : 25)) % 360;
+    drawCupsG();
+    raf = requestAnimationFrame(frame);
+  }
+  function syncSpin() {
+    var on = spd > 0 && !document.hidden;
+    if (on && !raf) { last = null; raf = requestAnimationFrame(frame); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+  function setSpd() { spd = +$('spd').value; $('spdV').textContent = spd.toFixed(1) + ' m/s (' + (spd * 3.6).toFixed(0) + ' km/h)'; drawCups(); syncSpin(); }
+  $('spd').addEventListener('input', setSpd);
+  $('dir').addEventListener('change', function () { bearing = +this.value; drawCups(); });
+  document.addEventListener('visibilitychange', syncSpin);
+
+  /* totalizador */
+  var START = 1250, counter = START, f = 0, start0 = START, mt = null;
+  function showCounter() {
+    $('cT').textContent = counter.toFixed(1);
+    $('tT').textContent = Math.round(f * 60);
+    $('mT').textContent = f > 0 ? ((counter - start0) / f).toFixed(1) : '—';
+  }
+  function stopMed() { if (mt) { clearInterval(mt); mt = null; } $('medBtn').textContent = '▶ Medir 1 hora'; }
+  function tick() {
+    f = Math.min(1, f + 1 / 40);
+    counter += spd * 3.6 / 40;
+    showCounter();
+    if (f >= 1 - 1e-9) {
+      f = 1; stopMed(); showCounter();
+      var d = counter - start0;
+      $('medV').hidden = false;
+      $('medV').textContent = 'Lectura inicial: ' + start0.toFixed(1) + ' km. Lectura final: ' + counter.toFixed(1) + ' km. Diferencia: ' + d.toFixed(1) + ' km en 1 hora. Velocidad media = recorrido / tiempo = ' + d.toFixed(1) + ' km / 1 h = ' + d.toFixed(1) + ' km/h = ' + (d / 3.6).toFixed(1) + ' m/s.';
+    }
+  }
+  $('medBtn').addEventListener('click', function () {
+    if (mt) { stopMed(); this.textContent = '▶ Continuar'; return; }
+    if (f === 0 || f >= 1) { f = 0; start0 = counter; $('medV').hidden = true; }
+    this.textContent = '⏸ Pausar';
+    mt = setInterval(tick, 100);
+  });
+  $('medReset').addEventListener('click', function () { stopMed(); counter = START; f = 0; start0 = START; $('medV').hidden = true; showCounter(); });
+
+  /* perfil de viento y mastil */
+  function factor(z) { return 4.87 / Math.log(67.8 * z - 5.42); }
+  function drawMast() {
+    var v = +$('v10').value, u2 = v * factor(10), s = '', sc = 27, g = 330, mx = 190, px = 290;
+    function y(z) { return g - z * sc; }
+    function rel(z) { return Math.log(67.8 * z - 5.42) / Math.log(67.8 * 10 - 5.42); }
+    function glyph(x, yy) {
+      return '<line x1="' + x + '" y1="' + (yy + 4) + '" x2="' + x + '" y2="' + (yy + 12) + '" stroke="var(--ink2)" stroke-width="2"/><line x1="' + (x - 15) + '" y1="' + yy + '" x2="' + (x + 15) + '" y2="' + yy + '" stroke="var(--ink2)" stroke-width="2.5"/><ellipse cx="' + (x - 15) + '" cy="' + yy + '" rx="6" ry="5" fill="var(--s1)" stroke="var(--ink2)"/><ellipse cx="' + (x + 15) + '" cy="' + yy + '" rx="6" ry="5" fill="var(--s1)" stroke="var(--ink2)"/><ellipse cx="' + x + '" cy="' + (yy + 3) + '" rx="6" ry="5" fill="var(--s1)" stroke="var(--ink2)"/>';
+    }
+    s += '<rect x="0" y="' + g + '" width="340" height="30" fill="var(--ground)"/>';
+    s += '<line x1="12" x2="' + mx + '" y1="' + y(10) + '" y2="' + y(10) + '" stroke="var(--axis)" stroke-dasharray="3 4"/><line x1="12" x2="' + px + '" y1="' + y(2) + '" y2="' + y(2) + '" stroke="var(--axis)" stroke-dasharray="3 4"/>';
+    s += '<rect x="' + (mx - 3) + '" y="' + y(10) + '" width="6" height="' + (10 * sc) + '" fill="var(--wood2)"/><rect x="' + (px - 3) + '" y="' + y(2) + '" width="6" height="' + (2 * sc) + '" fill="var(--wood2)"/>';
+    s += glyph(mx, y(10) - 6) + glyph(px, y(2) - 6);
+    [0.5, 1, 2, 4, 6, 8, 10].forEach(function (z) {
+      var len = Math.max(0, 110 * (v / 10) * rel(z)), x0 = 12, yy = y(z), hi = (z === 10 || z === 2);
+      s += '<line x1="' + x0 + '" y1="' + yy + '" x2="' + (x0 + len) + '" y2="' + yy + '" stroke="var(--s1)" stroke-width="' + (hi ? 3 : 2) + '"/>';
+      if (len > 6) s += '<polygon points="' + (x0 + len + 7) + ',' + yy + ' ' + (x0 + len) + ',' + (yy - 4) + ' ' + (x0 + len) + ',' + (yy + 4) + '" fill="var(--s1)"/>';
+      if (z === 10) s += '<text x="' + (x0 + len + 14) + '" y="' + (yy - 5) + '" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + v.toFixed(1) + ' m/s</text>';
+      if (z === 2) s += '<text x="' + (x0 + len + 14) + '" y="' + (yy - 5) + '" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + u2.toFixed(1) + ' m/s</text>';
+    });
+    s += '<text x="' + (mx + 14) + '" y="' + (y(10) - 24) + '" ' + HALO + '>10 m</text><text x="' + (px - 12) + '" y="' + (y(2) - 24) + '" text-anchor="end" ' + HALO + '>2 m</text>';
+    s += '<text x="12" y="16">El viento crece con la altura</text>';
+    $('mast').innerHTML = s;
+    $('v10V').textContent = v.toFixed(1) + ' m/s';
+    $('v2V').textContent = 'A 2 m: ' + u2.toFixed(1) + ' m/s (factor ' + factor(10).toFixed(3) + ' para una medición a 10 m).';
+  }
+  $('v10').addEventListener('input', drawMast);
+
+  /* ejercicio: cortina rompevientos */
+  var CH = 8, solved = false;
+  var X0 = 90, KX = 3.6, GY = 190, MAXM = 170;
+  var PROF = [[0, .5], [2.5, .3], [5, .35], [7.5, .5], [10, .65], [15, .85], [20, .97]];
+  function wx(m) { return X0 + m * KX; }
+  function rel(h) {
+    if (h >= 20) return 1;
+    for (var i = 1; i < PROF.length; i++) if (h <= PROF[i][0]) { var a = PROF[i - 1], b = PROF[i]; return a[1] + (b[1] - a[1]) * (h - a[0]) / (b[0] - a[0]); }
+    return 1;
+  }
+  function arrow(x1, x2, y, v, cls) {
+    var dur = (11 / (45 * v)).toFixed(2), op = (0.35 + 0.65 * v).toFixed(2);
+    return '<g opacity="' + op + '"><line class="flow wf" x1="' + x1.toFixed(1) + '" x2="' + (x2 - 5).toFixed(1) + '" y1="' + y + '" y2="' + y + '" stroke="var(--s1)" stroke-width="2.4" style="animation-duration:' + dur + 's"/>' +
+      '<polygon points="' + (x2 + 3).toFixed(1) + ',' + y + ' ' + (x2 - 6).toFixed(1) + ',' + (y - 4.5) + ' ' + (x2 - 6).toFixed(1) + ',' + (y + 4.5) + '" fill="var(--s1)"/></g>';
+  }
+  function listaInv(H) {
+    var ok = [], i;
+    for (i = 1; i <= 5; i++) if ((i * 20 - 0) <= 8 * H) ok.push(i);
+    return ok;
+  }
+  function esc(a) { return a.length === 0 ? 'ninguno' : a.length === 1 ? String(a[0]) : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+  function drawWb() {
+    var H = CH, hp = H * 10, ty = GY - hp, s = '', i, m, k, ok = listaInv(H);
+    // zonas
+    if (solved) {
+      var zt = 6, zh = GY - zt, c5 = Math.min(5 * H, MAXM), c8 = Math.min(8 * H, MAXM), c10 = Math.min(10 * H, MAXM), c20 = Math.min(20 * H, MAXM);
+      s += '<rect x="' + wx(0) + '" y="' + zt + '" width="' + (wx(c5) - wx(0)) + '" height="' + zh + '" fill="var(--s3)" opacity=".26"/>';
+      s += '<rect x="' + wx(c5) + '" y="' + zt + '" width="' + (wx(c8) - wx(c5)) + '" height="' + zh + '" fill="var(--s3)" opacity=".11"/>';
+      if (c10 < MAXM) s += '<rect x="' + wx(c10) + '" y="' + zt + '" width="' + (wx(c20) - wx(c10)) + '" height="' + zh + '" fill="var(--s2)" opacity=".18"/>';
+    }
+    // suelo
+    s += '<rect x="0" y="' + GY + '" width="720" height="26" fill="var(--ground)"/>';
+    // eje
+    s += '<line x1="' + wx(0) + '" x2="' + wx(MAXM) + '" y1="' + (GY + 26) + '" y2="' + (GY + 26) + '" stroke="var(--axis)"/>';
+    s += '<text x="' + (wx(0) - 8) + '" y="' + (GY + 42) + '" text-anchor="end">m</text><text x="' + (wx(0) - 8) + '" y="' + (GY + 62) + '" text-anchor="end">× altura</text>';
+    for (m = 0; m <= 160; m += 20) s += '<line x1="' + wx(m) + '" x2="' + wx(m) + '" y1="' + (GY + 26) + '" y2="' + (GY + 31) + '" stroke="var(--axis)"/><text x="' + wx(m) + '" y="' + (GY + 42) + '" text-anchor="middle">' + m + '</text>';
+    for (k = 0; k <= 20; k += 5) if (k * H <= MAXM) s += '<line x1="' + wx(k * H) + '" x2="' + wx(k * H) + '" y1="' + (GY + 26) + '" y2="' + (GY + 31) + '" stroke="var(--axis)"/><text x="' + wx(k * H) + '" y="' + (GY + 62) + '" text-anchor="middle" style="fill:var(--muted)">' + k + '</text>';
+    // viento en campo abierto
+    [165, 145, 125].forEach(function (y) { s += arrow(6, 72, y, 1); });
+    s += '<text x="6" y="104" ' + HALO + '>viento</text>';
+    // por encima de la cortina
+    var a = ty - 18, b = ty - 34, d = 'M6,' + a + ' C60,' + a + ' 80,' + b + ' 150,' + b + ' S300,' + (ty - 22) + ' 710,' + (ty - 14);
+    s += '<path class="flow wf" d="' + d + '" fill="none" stroke="var(--s1)" stroke-width="2" opacity=".5" style="animation-duration:.25s"/>';
+    // detras de la cortina
+    for (m = 6; m <= 162; m += 13) {
+      var v = rel(m / H), len = 6 + 38 * v;
+      [152, 132].forEach(function (y) { s += arrow(wx(m) - len / 2, wx(m) + len / 2, y, v); });
+    }
+    // cortina
+    [80, 90, 100].forEach(function (x) {
+      s += '<rect x="' + (x - 2) + '" y="' + (GY - hp * .35) + '" width="4" height="' + (hp * .35) + '" fill="var(--wood2)"/><ellipse cx="' + x + '" cy="' + (GY - hp * .65) + '" rx="10" ry="' + (hp * .35) + '" fill="var(--s3)" stroke="var(--ink2)" stroke-width="1.2"/>';
+    });
+    s += '<text x="' + wx(0) + '" y="' + (GY + 17) + '" text-anchor="middle" style="fill:var(--ink);font-weight:700" ' + HALO + '>cortina, ' + H + ' m</text>';
+    // invernaderos
+    for (i = 1; i <= 5; i++) {
+      var x1 = wx(i * 20 - 10), x2 = wx(i * 20), good = i * 20 <= 8 * H, fill = solved ? (good ? 'var(--s3)' : 'var(--s2)') : 'var(--grid)', stroke = solved ? (good ? 'var(--s3)' : 'var(--s2)') : 'var(--axis)';
+      s += '<g><title>Invernadero ' + i + ', de ' + (i * 20 - 10) + ' a ' + (i * 20) + ' m' + (solved ? (good ? ', protegido' : ', no protegido') : '') + '</title><path d="M' + x1 + ',' + GY + ' C' + x1 + ',' + (GY - 30) + ' ' + x2 + ',' + (GY - 30) + ' ' + x2 + ',' + GY + ' Z" fill="' + fill + '" fill-opacity="' + (solved ? .55 : 1) + '" stroke="' + stroke + '" stroke-width="1.8"/>';
+      s += '<text x="' + ((x1 + x2) / 2) + '" y="' + (GY - 4) + '" text-anchor="middle" style="fill:var(--ink);font-weight:700">' + i + '</text></g>';
+    }
+    // rotulos de zonas
+    if (solved) {
+      var e5 = Math.min(5 * H, MAXM), e10 = Math.min(10 * H, MAXM), e20 = Math.min(20 * H, MAXM);
+      s += '<text x="' + ((wx(0) + wx(e5)) / 2) + '" y="22" text-anchor="middle" style="fill:var(--ink);font-weight:700" ' + HALO + '>protegido</text>';
+      s += '<text x="' + wx(e5) + '" y="40" style="fill:var(--ink)" ' + HALO + '>límite: 5 a 8 veces la altura</text>';
+      if (e10 < MAXM) s += '<text x="' + ((wx(e10) + wx(e20)) / 2) + '" y="22" text-anchor="middle" style="fill:var(--ink);font-weight:700" ' + HALO + '>el viento se recupera</text>';
+    }
+    $('wb').setAttribute('aria-label', 'Esquema de cinco invernaderos en fila, de 10 a 20, 30 a 40, 50 a 60, 70 a 80 y 90 a 100 metros, detrás de una cortina de árboles de ' + H + ' metros. El viento llega desde la izquierda, pasa en parte por encima de la cortina y detrás se debilita y se recupera poco a poco.' + (solved ? ' Protección hasta unos ' + (8 * H) + ' metros; invernaderos protegidos: ' + esc(ok) + '.' : ''));
+    $('wb').innerHTML = s;
+    if (solved) $('wbV').textContent = 'Con una cortina de ' + H + ' m, la protección llega hasta unos ' + (8 * H) + ' m (8 × ' + H + '). Invernaderos protegidos: ' + esc(ok) + '.';
+  }
+  function setLock(on) {
+    $('hCor').disabled = !on; $('hCorNote').hidden = on; $('wbV').hidden = !on;
+  }
+  $('hCor').addEventListener('input', function () { CH = Number($('hCor').value); $('hCorV').textContent = CH + ' m'; drawWb(); });
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = $('qD').value.trim().replace(',', '.'), inv = document.querySelector('input[name=inv]:checked'), est = document.querySelector('input[name=est]:checked');
+    var n = Number(raw), dOk = raw !== '' && isFinite(n) && n >= 60 && n <= 68, iOk = !!inv && inv.value === 'b', eOk = !!est && est.value === 'c';
+    $('qD').className = dOk ? 'ok' : 'no'; $('qD').setAttribute('aria-invalid', dOk ? 'false' : 'true');
+    var f1 = dOk ? '1: bien.' : (raw === '' ? '1: escribe la distancia. Usa la regla práctica: multiplica la altura de la cortina por 8.' : '1: usa la regla práctica: multiplica la altura de la cortina por 8.');
+    var f2 = iOk ? '2: bien.' : (inv ? '2: compara la distancia a la que termina cada invernadero con la que calculaste.' : '2: elige una opción. Compara la distancia a la que termina cada invernadero con la que calculaste.');
+    var f3 = eOk ? '3: bien.' : (est ? '3: piensa en qué viento debe representar la estación: el de detrás de la cortina o el de la región.' : '3: elige una opción. Piensa en qué viento debe representar la estación: el de detrás de la cortina o el de la región.');
+    $('feedback').textContent = f1 + ' ' + f2 + ' ' + f3;
+    var all = dOk && iOk && eOk;
+    $('explain').hidden = !all;
+    if (!all || !solved) { CH = 8; $('hCor').value = 8; $('hCorV').textContent = '8 m'; }
+    solved = all; setLock(all); drawWb();
+  });
+  $('quiz').addEventListener('reset', function () {
+    $('feedback').textContent = ''; $('explain').hidden = true; $('qD').className = ''; $('qD').removeAttribute('aria-invalid');
+    CH = 8; solved = false; $('hCor').value = 8; $('hCorV').textContent = '8 m'; setLock(false); drawWb();
+  });
+
+  setSpd(); showCounter(); drawMast(); drawWb();
+})();
+</script>
+</body>
+</html>

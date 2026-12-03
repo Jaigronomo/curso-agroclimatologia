@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 7 de instrumentos: tanque evaporímetro clase A; cómo se lee con el tornillo de gancho, dónde se instala, el coeficiente del tanque y cómo pasar de la evaporación al riego de un cultivo.">
+<title>Evaporación · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+#pan { max-width: 440px; }
+#site, #pm, #chain, #reg, #bal { max-width: 460px; }
+th { color: var(--ink2); font-size: .82rem; }
+.verdict ul { margin: 0; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--grid); padding: 2px 6px; border-radius: 6px; }
+details.sol { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); }
+details.sol summary { cursor: pointer; font-weight: 600; }
+details.sol ol { margin: 10px 0 0; padding-left: 20px; }
+details.sol li { margin-bottom: 6px; }
+@media (max-width: 520px) { .q { grid-template-columns: 1fr 90px; } }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 7</p>
+  <h1>Evaporación</h1>
+  <p class="lead">El tanque evaporímetro mide cuánta agua se va al aire en un día desde una superficie de agua libre. Con dos coeficientes, ese dato dice cuánta agua gasta un cultivo y cuánto hay que regar.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li><a href="instrumentos-4-viento.html">4. Anemómetro y veleta</a></li>
+    <li><a href="instrumentos-5-radiacion.html">5. Radiación y brillo solar</a></li>
+    <li><a href="instrumentos-6-presion.html">6. Barómetro y barógrafo</a></li>
+    <li class="live"><a href="#que-mide">7. Tanque evaporímetro</a></li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="que-mide">
+  <h2>¿Qué mide?</h2>
+  <div class="duo">
+    <div class="card">
+      <p><strong>Evaporación:</strong> el agua que pasa de líquido a vapor desde una superficie de agua libre. El <a href="glosario.html#tanque-evaporimetro">tanque evaporímetro</a> la mide como lo que baja el nivel del agua en un periodo.</p>
+      <p><strong>Unidad:</strong> milímetros (mm), casi siempre por día. Es la misma unidad de la lluvia, así que se pueden sumar y restar.</p>
+      <table>
+        <thead><tr><th>Equivalencias</th></tr></thead>
+        <tbody>
+          <tr><td>1 mm = 1 litro por metro cuadrado</td></tr>
+          <tr><td>1 mm en una hectárea = 10 m³ = 10 000 litros</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px"><strong>En el campo:</strong> si el tanque baja 4 mm en un día seco, una lámina de agua libre del tamaño de una hectárea habría perdido 40 m³. Un cultivo no gasta lo mismo que el tanque: más abajo se ve cómo pasar de un dato al otro.</p>
+      <p class="src">Fuentes: Allen et al. (1998), FAO-56, cap. 4; Goyal y Ramírez, p. 127. Equivalencias: cálculo propio.</p>
+    </div>
+    <div class="card">
+      <p><strong>Por qué es útil:</strong> el tanque junta en un solo número el efecto de la radiación, la temperatura, la humedad y el viento.</p>
+      <table>
+        <thead><tr><th>Si…</th><th>la evaporación…</th></tr></thead>
+        <tbody>
+          <tr><td>hay más radiación solar (la fuente de energía)</td><td>sube</td></tr>
+          <tr><td>el aire está más caliente</td><td>sube</td></tr>
+          <tr><td>hay más viento (se lleva el vapor)</td><td>sube</td></tr>
+          <tr><td>el aire está más húmedo</td><td>baja</td></tr>
+          <tr><td>la presión es menor (mucha altitud)</td><td>sube un poco</td></tr>
+          <tr><td>el agua es salina</td><td>baja</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Por eso un día caliente, seco, soleado y con viento evapora mucho, y uno nublado, fresco, húmedo y en calma evapora poco.</p>
+      <p class="src">Fuentes: Goyal y Ramírez, p. 127; FAO-56, cap. 4; Principles of Agroclimatology, diap. 69.</p>
+    </div>
+  </div>
+</section>
+
+<section id="analogo">
+  <h2>El tanque clase A y su tornillo micrométrico</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="pan" viewBox="0 0 360 300" role="img" aria-label="Tanque clase A en corte, con el pozo tranquilizador, el tornillo de gancho y una vista ampliada de la escala"></svg>
+      <div class="ctl"><label for="dia">Tipo de día</label>
+        <select id="dia">
+          <option value="0">Soleado, seco y con viento</option>
+          <option value="1" selected>Soleado y en calma</option>
+          <option value="2">Nublado y húmedo</option>
+          <option value="3">Aguacero en la tarde</option>
+        </select></div>
+      <div class="controls"><button type="button" class="primary" id="dayBtn">▶ Pasar 24 horas</button><button type="button" id="fillBtn" disabled>Llevar a 5 cm del borde</button><button type="button" id="resetBtn">Reiniciar</button></div>
+      <div class="ctl"><label for="hook">Girar el tornillo: <span id="hookV">196.0 mm</span></label>
+        <input type="range" id="hook" min="160" max="225" step="0.1" value="196"></div>
+      <div class="controls"><button type="button" id="hDn">▼ 0.1</button><button type="button" id="hUp">▲ 0.1</button><button type="button" class="primary" id="readBtn">Anotar lectura</button></div>
+      <div class="readout"><div><span>Lectura anterior (Li)</span><strong id="rLi">200.0</strong></div><div><span>Lectura de hoy (Lf)</span><strong id="rLf">—</strong></div><div><span>Evaporación</span><strong id="rEv">—</strong></div></div>
+      <p class="verdict" id="panV" aria-live="polite">Lectura de ayer a las 7:00: 200.0 mm (agua a 5 cm del borde). Elige el tipo de día y pasa 24 horas.</p>
+      <p class="src">Dibujo propio, no está a escala: el cambio de nivel del tanque grande está exagerado y el día dura unos segundos. Las cantidades de evaporación y lluvia de cada tipo de día son inventadas para practicar.</p>
+    </div>
+    <div class="card">
+      <p><strong>El tanque:</strong> es circular, de 120.7 cm de diámetro y 25 cm de profundidad, de hierro galvanizado o acero inoxidable. Va sobre una tarima de madera abierta, 15 cm por encima del suelo, para que el aire circule por debajo. Se llena hasta 5 cm del borde.</p>
+      <p><strong>El pozo tranquilizador:</strong> un cilindro de unos 10 cm de diámetro y 20 cm de alto, dentro del tanque, con un orificio pequeño abajo. El agua entra y queda al mismo nivel, pero las ondas que hace el viento no pasan.</p>
+      <p><strong>El tornillo de gancho:</strong> se apoya en el borde del pozo y tiene una punta fina que sube o baja al girar la perilla. Se gira hasta que la punta toca justo la superficie y se lee la escala, con décimas de milímetro.</p>
+      <p><strong>Cómo se lee:</strong></p>
+      <ul class="clean">
+        <li>Todos los días temprano en la mañana, a la misma hora en que se lee el pluviómetro.</li>
+        <li>Se resta la lectura de hoy de la de ayer y se corrige con la lluvia y con el agua que se añadió o se sacó:<br><code>EV = Li − Lf + P + A − R</code></li>
+        <li>Li y Lf: lecturas al inicio y al final del periodo; P: lluvia; A: agua añadida; R: agua retirada (todo en mm).</li>
+        <li>Si no llovió ni se tocó el agua, la evaporación es simplemente lo que bajó el nivel.</li>
+        <li>El agua no debe quedar a más de 7.5 cm del borde: si baja más, se rellena y se anota cuánto.</li>
+      </ul>
+      <p class="src">Fuentes: Allen et al. (1998), FAO-56, cap. 4, recuadro 12; Goyal y Ramírez, p. 127 (ec. 98); “Hook gauge evaporimeter”, Wikipedia (descripción del tornillo de gancho).</p>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">Otros evaporímetros</h3>
+  <div class="duo">
+    <div class="card">
+      <p><strong>Tanque Colorado enterrado:</strong> cuadrado, de 92 cm de lado y 46 cm de profundidad, pintado de negro y enterrado con el borde 5 cm por encima del suelo. Estima la <a href="glosario.html#evapotranspiracion-de-referencia">evapotranspiración de referencia</a> mejor que el clase A, pero es más difícil de mantener y las fugas no se ven.</p>
+      <p class="src">Fuente: FAO-56, cap. 4, recuadro 13.</p>
+    </div>
+    <div class="card">
+      <p><strong>Evaporímetro de Piche:</strong> un tubo graduado de vidrio de 22.5 cm, lleno de agua, con un disco de papel filtro húmedo en la boca. Se lee cuánto bajó el agua del tubo. Es barato, pero se considera poco confiable: mide más el poder secante del aire que el agua que realmente se evapora.</p>
+      <p class="src">Fuente: Principles of Agroclimatology, diap. 68.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <h2>¿Dónde se instala?</h2>
+  <div class="duo">
+    <div class="card">
+      <svg id="site" viewBox="0 0 360 190" role="img" aria-label="Esquema del tanque y del terreno que el viento recorre antes de llegar a él"></svg>
+      <div class="ctl"><label for="caso">El tanque está…</label>
+        <select id="caso">
+          <option value="A" selected>Caso A: sobre grama, con suelo seco más lejos</option>
+          <option value="B">Caso B: sobre suelo seco, con cultivo verde más lejos</option>
+        </select></div>
+      <div class="ctl"><label for="dist" id="distL">Distancia de grama hacia donde viene el viento: <span id="distV">10 m</span></label>
+        <input type="range" id="dist" min="0" max="3" step="1" value="1"></div>
+      <div class="ctl"><label for="vto">Viento a 2 m</label>
+        <select id="vto">
+          <option value="0" selected>Suave (menos de 2 m/s)</option>
+          <option value="1">Moderado (2 a 5 m/s)</option>
+          <option value="2">Fuerte (5 a 8 m/s)</option>
+          <option value="3">Muy fuerte (más de 8 m/s)</option>
+        </select></div>
+      <div class="ctl"><label for="hr">Humedad relativa media</label>
+        <select id="hr">
+          <option value="0">Baja (menos de 40 %)</option>
+          <option value="1">Media (40 a 70 %)</option>
+          <option value="2" selected>Alta (más de 70 %)</option>
+        </select></div>
+      <div class="readout"><div><span>Coeficiente del tanque</span><strong id="rKp">0.85</strong></div><div><span>Si el tanque evapora</span><strong>5.0 mm</strong></div><div><span>ETo</span><strong id="rEto">4.3 mm</strong></div></div>
+      <p class="verdict" id="siteV" aria-live="polite"></p>
+      <p class="src">Coeficientes del cuadro 5 de FAO-56, cap. 4 (tanque clase A). Dibujo propio, no está a escala.</p>
+    </div>
+    <div class="card">
+      <p><strong>El sitio:</strong> preferiblemente sobre grama, en un área de 20 × 20 m abierta por todos lados para que el aire circule. Es mejor que la estación quede en el centro o del lado hacia donde se va el viento de un lote grande cultivado.</p>
+      <p><strong>Recomendación para estimar el riego:</strong> dentro de un área de cultivo verde y bajo de al menos 15 × 15 m, a no menos de 10 m del borde por el lado de donde viene el viento.</p>
+      <p><strong>El montaje:</strong></p>
+      <ul class="clean">
+        <li>Tarima de madera abierta a 15 cm del suelo; la tierra se rellena hasta 5 cm del fondo del tanque.</li>
+        <li>El tanque debe quedar nivelado.</li>
+        <li>Agua a 5 cm del borde; nunca a más de 7.5 cm.</li>
+        <li>Se cambia el agua al menos cada semana para que no se enturbie.</li>
+        <li>Si es galvanizado, se pinta cada año con pintura de aluminio.</li>
+        <li>Sin malla encima, pero con una cerca alrededor para que los animales no beban.</li>
+      </ul>
+      <p><strong>Por qué importa el alrededor:</strong> el aire que pasa sobre grama o cultivo verde llega al tanque más húmedo y más fresco que el que pasa sobre suelo seco. Por eso el mismo tanque evapora distinto según lo que tenga alrededor, y el coeficiente cambia.</p>
+      <p class="src">Fuentes: FAO-56, cap. 4, recuadro 12, figura 19 y recomendaciones del coeficiente del tanque.</p>
+    </div>
+  </div>
+</section>
+
+<section id="actual">
+  <h2>La versión actual: la estación automática y Penman-Monteith</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Actual</span>
+      <svg id="pm" viewBox="0 0 360 200" role="img" aria-label="Los sensores de radiación, temperatura, humedad y viento de una estación automática alimentan la ecuación FAO Penman-Monteith, que da la evapotranspiración de referencia ETo"></svg>
+      <p class="src">Dibujo propio.</p>
+    </div>
+    <div class="card">
+      <p><strong>Qué cambia:</strong> en lugar de medir el agua de un tanque, la estación mide radiación (<a href="instrumentos-5-radiacion.html">ficha 5</a>), temperatura (<a href="instrumentos.html">ficha 1</a>), humedad (<a href="instrumentos-2-humedad.html">ficha 2</a>) y viento a 2 m (<a href="instrumentos-4-viento.html">ficha 4</a>), y calcula la ETo con la ecuación FAO Penman-Monteith. Ese es el único método estándar de FAO-56 y puede trabajar con datos diarios o incluso horarios.</p>
+      <p><strong>Por qué el tanque no da la ETo directa:</strong></p>
+      <ul class="clean">
+        <li>El agua refleja la luz distinto que la grama.</li>
+        <li>El tanque guarda calor y sigue evaporando de noche, cuando casi todos los cultivos ya no transpiran.</li>
+        <li>Gana o pierde calor por las paredes.</li>
+      </ul>
+      <p><strong>Ejemplo con números:</strong> en una semana un tanque clase A sobre grama evaporó en promedio 7.9 mm/día. Con viento suave, humedad alta y mucha grama alrededor, el coeficiente es 0.85, y la ETo es 0.85 × 7.9 = <strong>6.7 mm/día</strong>.</p>
+      <p><strong>Cuál elegir:</strong> el tanque sigue siendo útil porque es barato y simple, pero conviene usarlo para periodos de 10 días o más y calibrar su coeficiente contra la ETo de Penman-Monteith de una estación cercana.</p>
+      <p class="src">Fuentes: FAO-56, cap. 4 (ec. 55, ejemplo 21 y método del tanque).</p>
+    </div>
+  </div>
+</section>
+
+<section id="para-que">
+  <h2>¿Para qué le sirve al agrónomo?</h2>
+  <div class="card">
+    <p><strong>Para saber cuánto regar.</strong> El dato del tanque pasa por dos coeficientes antes de llegar al cultivo:</p>
+    <svg id="chain" viewBox="0 0 360 150" role="img" aria-label="Cadena de cálculo: evaporación del tanque 7.9 mm por día por coeficiente del tanque 0.85 da ETo 6.7 mm por día; por coeficiente de cultivo 1.15 da ETc 7.7 mm por día, unos 77 metros cúbicos por hectárea por día"></svg>
+    <ul class="clean" style="margin-top:12px">
+      <li><code>ETo = Kp · Epan</code>: el coeficiente del tanque (Kp) pasa del agua libre a la grama de referencia.</li>
+      <li><code>ETc = Kc · ETo</code>: el <a href="glosario.html#coeficiente-de-cultivo">coeficiente de cultivo</a> (Kc) pasa de la grama al cultivo. Para papa, Kc es 0.50 al inicio, 1.15 en la etapa media y 0.75 al final.</li>
+      <li>La <a href="glosario.html#etc">ETc</a> menos la lluvia que entra al suelo es lo que el riego debe reponer. Eso se trabaja a fondo con el <a href="glosario.html#balance-hidrico">balance hídrico</a>.</li>
+    </ul>
+    <p class="src">Fuentes: FAO-56, cap. 4 (ec. 55 y ejemplo 21) y cap. 6 (ec. 58 y cuadro 12). Los valores de Kc de la papa son para clima subhúmedo (HR mínima cerca de 45 % y viento cerca de 2 m/s). El paso a ETc y a m³/ha es cálculo propio.</p>
+  </div>
+</section>
+
+<section id="ejercicio">
+  <h2>Ejercicio: ¿cuánto hay que regar la papa?</h2>
+  <div class="card">
+    <p>Una finca de papa en la sabana tiene un tanque clase A sobre grama, con 10 m de grama hacia donde viene el viento. En estos 10 días el viento medio fue de 1.6 m/s y la humedad relativa media de 76 %. La papa está en floración (etapa media). Estas son las lecturas del tornillo a las 7:00:</p>
+    <svg id="reg" viewBox="0 0 360 190" role="img" aria-label="Gráfica de las lecturas del tanque durante 11 días, con la lluvia en barras y el relleno del día 6"></svg>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Día</th><th>Lectura (mm)</th><th>Lluvia (mm)</th><th>Agua añadida (mm)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>200.0</td><td>—</td><td>0</td></tr>
+        <tr><td>2</td><td>195.8</td><td>0</td><td>0</td></tr>
+        <tr><td>3</td><td>191.2</td><td>0</td><td>0</td></tr>
+        <tr><td>4</td><td>192.2</td><td>3.0</td><td>0</td></tr>
+        <tr><td>5</td><td>187.7</td><td>0</td><td>0</td></tr>
+        <tr><td>6</td><td>182.9</td><td>0</td><td>17.1</td></tr>
+        <tr><td>7</td><td>195.7</td><td>0</td><td>0</td></tr>
+        <tr><td>8</td><td>192.1</td><td>0</td><td>0</td></tr>
+        <tr><td>9</td><td>198.0</td><td>7.5</td><td>0</td></tr>
+        <tr><td>10</td><td>194.1</td><td>0</td><td>0</td></tr>
+        <tr><td>11</td><td>189.6</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:.9rem;color:var(--ink2);margin-top:8px">La lluvia es la que marcó el pluviómetro en las 24 horas anteriores a cada lectura. El agua se añadió justo después de leer el día 6.</p>
+    <div class="verdict" style="margin-top:14px">
+      <ul class="clean" style="margin:0">
+        <li><code>EV = Li − Lf + P + A − R</code> (R = 0: no se sacó agua)</li>
+        <li><code>ETo = Kp · Epan</code>. Coeficiente del tanque clase A sobre grama con viento suave y 10 m de grama: 0.65 (HR baja), 0.75 (HR media) o 0.85 (HR alta, más de 70 %).</li>
+        <li><code>ETc = Kc · ETo</code>, con Kc = 1.15 para papa en la etapa media.</li>
+        <li>1 mm = 10 m³/ha. Supón que toda la lluvia entró al suelo.</li>
+      </ul>
+    </div>
+    <form id="quiz" autocomplete="off" style="margin-top:14px">
+      <div class="q"><label for="q1">1. Evaporación del tanque en los 10 días (mm)</label><input id="q1" inputmode="decimal"></div>
+      <div class="q"><label for="q2">2. ETo media (mm/día)</label><input id="q2" inputmode="decimal"></div>
+      <div class="q"><label for="q3">3. ETc de la papa en los 10 días (mm)</label><input id="q3" inputmode="decimal"></div>
+      <fieldset><legend>4. ¿Qué decides para el próximo riego?</legend>
+        <label class="opt"><input type="radio" name="dec" value="a"> No regar: el nivel del tanque solo bajó 10.4 mm y llovió 10.5 mm.</label>
+        <label class="opt"><input type="radio" name="dec" value="b"> Reponer unos 27 mm (cerca de 270 m³/ha): lo que gastó la papa menos la lluvia.</label>
+        <label class="opt"><input type="radio" name="dec" value="c"> Reponer 38 mm: todo lo que evaporó el tanque.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>El tanque evaporó 38.0 mm (3.8 mm/día), aunque su nivel solo bajó 10.4 mm: la lluvia y el relleno taparon la diferencia. Con Kp = 0.85, la ETo fue 3.23 mm/día; con Kc = 1.15 la papa gastó 37.1 mm en 10 días. Menos los 10.5 mm de lluvia quedan unos 27 mm por reponer, cerca de 270 m³/ha.</p>
+    </form>
+    <div id="dyn" hidden>
+      <svg id="bal" viewBox="0 0 360 150" role="img" aria-label="Barras del gasto de la papa, la lluvia y la lámina por reponer"></svg>
+      <div class="ctl"><label for="kc">Coeficiente de cultivo (Kc): <span id="kcV">1.15</span></label>
+        <input type="range" id="kc" min="0.5" max="1.15" step="0.05" value="1.15"></div>
+      <p class="verdict" id="kcT" aria-live="polite"></p>
+      <p class="verdict"><strong>Lo que no se puede concluir:</strong> estos datos no dicen cuánta agua queda en el suelo ni si la papa ya sufre falta de agua; para eso se necesita el balance hídrico o medir la humedad del suelo. Tampoco incluyen la eficiencia del riego ni la lluvia que se pierde por escorrentía. El coeficiente de la tabla es general: con una estación cercana conviene calibrarlo.</p>
+    </div>
+    <details class="sol">
+      <summary>Ver cómo se resuelve</summary>
+      <ol>
+        <li><strong>Evaporación:</strong> EV = Li − Lf + P + A = 200.0 − 189.6 + 10.5 + 17.1 = <strong>38.0 mm</strong>. La lluvia fue 3.0 + 7.5 = 10.5 mm y el relleno, 17.1 mm.</li>
+        <li><strong>Promedio:</strong> 38.0 / 10 = 3.8 mm/día.</li>
+        <li><strong>Coeficiente del tanque:</strong> grama, viento suave, 10 m y humedad alta (76 %): Kp = 0.85.</li>
+        <li><strong>ETo:</strong> 0.85 × 3.8 = <strong>3.23 mm/día</strong>.</li>
+        <li><strong>ETc:</strong> 1.15 × 3.23 × 10 = <strong>37.1 mm</strong>.</li>
+        <li><strong>Lámina:</strong> 37.1 − 10.5 = 26.6 mm, unos 27 mm, que son 266 m³/ha. Decisión: <strong>la segunda opción</strong>.</li>
+      </ol>
+    </details>
+    <p class="src">Lecturas, lluvia y finca inventadas para practicar. Ecuaciones: Goyal y Ramírez, p. 127 (ec. 98); FAO-56, cap. 4 (ec. 55 y cuadro 5) y cap. 6 (ec. 58 y cuadro 12).</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Antes de confiar en el dato</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><strong>Nivel del agua:</strong> debe estar entre 5 y 7.5 cm del borde. Si baja 10 cm más, el error puede llegar a 15 %.</li>
+      <li><strong>Malla encima:</strong> reduce la evaporación hasta 10 %; por eso no se recomienda.</li>
+      <li><strong>Color:</strong> blanco casi no cambia el dato; pintado de negro puede evaporar hasta 10 % más.</li>
+      <li><strong>Agua turbia:</strong> no suele cambiar el dato más de 5 %, pero el agua se cambia cada semana.</li>
+      <li><strong>Animales y aves:</strong> una cerca de malla alrededor. Para las aves se puede poner al lado otro recipiente lleno hasta el borde, del que prefieren beber.</li>
+      <li><strong>Cultivos altos alrededor:</strong> si el tanque queda rodeado, por ejemplo, de maíz de 2.5 m, el coeficiente de la tabla debe subir hasta 30 % en clima seco y con viento, y 5 a 10 % en clima húmedo y en calma.</li>
+      <li><strong>Mucho suelo desnudo alrededor:</strong> en zonas secas sin agricultura el coeficiente puede bajar hasta 20 %.</li>
+      <li><strong>Periodos cortos:</strong> un solo día puede engañar; el tanque estima bien la ETo en periodos de 10 días o más.</li>
+    </ul>
+    <p class="src">Fuente: FAO-56, cap. 4 (ajustes del coeficiente del tanque).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Crop evapotranspiration</em> (FAO-56), cap. 4 (<a href="https://www.fao.org/4/x0490e/x0490e08.htm" rel="noopener">en línea</a>) y cap. 6 (<a href="https://www.fao.org/4/x0490e/x0490e0b.htm" rel="noopener">en línea</a>). Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología</em>. Unisarc (páginas impresas). Olaoye, Olaniyan y Ahamafule. <em>Principles of Agroclimatology</em> (lecciones del curso). “Hook gauge evaporimeter”, Wikipedia.</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var HALO = 'class="halo"';
+  function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+
+  /* ---------- tanque clase A ---------- */
+  var DAYS = [
+    { e: 5.4, p: 0, sun: 1, wind: 1, txt: 'soleado, seco y con viento' },
+    { e: 4.1, p: 0, sun: 1, wind: 0, txt: 'soleado y en calma' },
+    { e: 1.6, p: 0, sun: 0, wind: 0, txt: 'nublado y húmedo' },
+    { e: 2.2, p: 9.0, sun: 0.5, wind: 0, txt: 'con aguacero en la tarde' }
+  ];
+  var L = 200, Li = 200, Lf = null, H = 196, P = 0, A = 0, R = 0, phase = 'dia', day = null, t = 0, raf = null, last = null, L0 = 200;
+  function yL(v) { return 140 + (200 - v) * 1.1; }
+  function drawPan() {
+    var s = '', i, d = day || DAYS[Number($('dia').value)];
+    // cielo
+    var anim = phase === 'anim';
+    if (d.sun > 0) {
+      var ang = anim ? Math.PI * t : Math.PI * 0.5, sx = 150 - 120 * Math.cos(ang), sy = 70 - 48 * Math.sin(ang);
+      s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="11" fill="#f2b632"/>';
+    }
+    if (d.sun < 1) {
+      var cx = 70 + (anim ? t * 60 : 30);
+      s += '<g fill="var(--wood2)"><ellipse cx="' + cx + '" cy="30" rx="34" ry="12"/><ellipse cx="' + (cx + 26) + '" cy="24" rx="22" ry="12"/><ellipse cx="' + (cx + 120) + '" cy="40" rx="30" ry="10"/></g>';
+    }
+    var raining = anim && d.p > 0 && t > 0.45 && t < 0.75;
+    if (raining) {
+      for (i = 0; i < 14; i++) {
+        var rx = 40 + i * 15, ry = 50 + ((t * 900 + i * 37) % 70);
+        s += '<line x1="' + rx + '" x2="' + (rx - 3) + '" y1="' + ry.toFixed(1) + '" y2="' + (ry + 9).toFixed(1) + '" stroke="var(--s1)" stroke-width="1.5"/>';
+      }
+    }
+    if (anim && d.wind) {
+      for (i = 0; i < 3; i++) {
+        var wx = ((t * 1400 + i * 110) % 300) - 20, wy = 92 + i * 9;
+        s += '<path d="M' + wx.toFixed(1) + ',' + wy + ' q 10,-5 20,0 t 20,0" fill="none" stroke="var(--axis)" stroke-width="1.5"/>';
+      }
+    }
+    // vapor
+    if (anim && !raining) {
+      var n = Math.round(d.e * 1.4);
+      for (i = 0; i < n; i++) {
+        var vx = 50 + (i * 47) % 150, ph = (t * 6 + i * 0.37) % 1, vy = yL(L) - 4 - ph * 34;
+        s += '<path d="M' + vx + ',' + vy.toFixed(1) + ' q 3,-4 0,-8 q -3,-4 0,-8" fill="none" stroke="var(--s1)" stroke-width="1.3" opacity="' + (1 - ph).toFixed(2) + '"/>';
+      }
+    }
+    // tanque
+    var yw = yL(L);
+    s += '<rect x="30" y="' + yw.toFixed(1) + '" width="190" height="' + (210 - yw).toFixed(1) + '" fill="var(--s1)" opacity=".28"/>';
+    s += '<line x1="30" x2="220" y1="' + yw.toFixed(1) + '" y2="' + yw.toFixed(1) + '" stroke="var(--s1)" stroke-width="2"/>';
+    s += '<path d="M28,118 L28,212 L222,212 L222,118" fill="none" stroke="var(--ink2)" stroke-width="3"/>';
+    // marcas de nivel
+    s += '<line x1="222" x2="232" y1="' + yL(200) + '" y2="' + yL(200) + '" stroke="var(--s3)" stroke-width="2"/><line x1="222" x2="232" y1="' + yL(175) + '" y2="' + yL(175) + '" stroke="var(--s2)" stroke-width="2"/>';
+    s += '<text x="6" y="112" ' + HALO + '>borde</text>';
+    // tarima y suelo
+    for (i = 0; i < 6; i++) s += '<rect x="' + (34 + i * 32) + '" y="214" width="22" height="16" fill="var(--wood2)" stroke="var(--ink2)"/>';
+    s += '<rect x="0" y="230" width="250" height="10" fill="var(--ground)"/>';
+    s += '<text x="6" y="256">tarima: 15 cm sobre el suelo</text>';
+    // pozo tranquilizador
+    s += '<rect x="180" y="112" width="24" height="88" fill="none" stroke="var(--ink)" stroke-width="1.8"/>';
+    s += '<rect x="184" y="' + yw.toFixed(1) + '" width="16" height="' + (199 - yw).toFixed(1) + '" fill="var(--s1)" opacity=".35"/>';
+    s += '<line x1="190" x2="194" y1="200" y2="200" stroke="var(--page)" stroke-width="3"/>';
+    s += '<text x="112" y="272">pozo tranquilizador</text><line x1="160" x2="186" y1="266" y2="204" stroke="var(--axis)"/>';
+    // tornillo de gancho
+    var yt = yL(H);
+    s += '<rect x="174" y="104" width="36" height="6" fill="var(--hg)" stroke="var(--ink2)"/>';
+    s += '<rect x="188" y="80" width="8" height="24" fill="var(--hg)" stroke="var(--ink2)"/><circle cx="192" cy="78" r="6" fill="var(--hg)" stroke="var(--ink2)"/>';
+    s += '<line x1="192" x2="192" y1="110" y2="' + (yt + 10).toFixed(1) + '" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<path d="M192,' + (yt + 10).toFixed(1) + ' q 0,6 -5,6 q -5,0 -5,-6 L182,' + (yt + 2).toFixed(1) + '" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    var touch = phase !== 'anim' && Math.abs(H - L) < 0.05;
+    s += '<circle cx="182" cy="' + yt.toFixed(1) + '" r="2.5" fill="' + (touch ? 'var(--s3)' : 'var(--s2)') + '"/>';
+    // vista ampliada
+    var zx = 248, zy = 104, zw = 106, zh = 150, cy = zy + zh / 2;
+    s += '<rect x="' + zx + '" y="' + zy + '" width="' + zw + '" height="' + zh + '" rx="8" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.5"/>';
+    s += '<text x="' + (zx + zw / 2) + '" y="' + (zy - 8) + '" text-anchor="middle" style="fill:var(--ink);font-weight:700">vista ampliada</text>';
+    s += '<line x1="204" x2="' + zx + '" y1="' + yt.toFixed(1) + '" y2="' + cy + '" stroke="var(--axis)" stroke-dasharray="3 3"/>';
+    s += '<defs><clipPath id="zc"><rect x="' + zx + '" y="' + zy + '" width="' + zw + '" height="' + zh + '" rx="8"/></clipPath></defs><g clip-path="url(#zc)">';
+    var k = 7, wy2 = cy + (H - L) * k;
+    if (wy2 < zy + zh) s += '<rect x="' + zx + '" y="' + Math.max(zy, wy2).toFixed(1) + '" width="' + zw + '" height="' + (zy + zh - Math.max(zy, wy2)).toFixed(1) + '" fill="var(--s1)" opacity=".28"/>';
+    if (wy2 > zy && wy2 < zy + zh) {
+      if (touch) s += '<line x1="' + zx + '" x2="' + (zx + 6) + '" y1="' + wy2.toFixed(1) + '" y2="' + wy2.toFixed(1) + '" stroke="var(--s1)" stroke-width="2"/><path d="M' + (zx + 6) + ',' + wy2.toFixed(1) + ' q 10,0 14,-4 q 4,4 14,4" fill="none" stroke="var(--s1)" stroke-width="2"/><line x1="' + (zx + 34) + '" x2="' + (zx + zw) + '" y1="' + wy2.toFixed(1) + '" y2="' + wy2.toFixed(1) + '" stroke="var(--s1)" stroke-width="2"/>';
+      else s += '<line x1="' + zx + '" x2="' + (zx + zw) + '" y1="' + wy2.toFixed(1) + '" y2="' + wy2.toFixed(1) + '" stroke="var(--s1)" stroke-width="2"/>';
+    }
+    // escala que se mueve con el tornillo
+    var v0 = Math.floor(H - 11);
+    for (var v = v0; v <= H + 11; v++) {
+      var ty = cy + (H - v) * k;
+      var major = v % 5 === 0;
+      s += '<line x1="' + (zx + zw - (major ? 22 : 12)) + '" x2="' + (zx + zw) + '" y1="' + ty.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="var(--ink2)"/>';
+      if (major) s += '<text x="' + (zx + zw - 25) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="end" style="font-size:11px">' + v + '</text>';
+    }
+    // gancho ampliado
+    s += '<line x1="' + (zx + 40) + '" x2="' + (zx + 40) + '" y1="' + zy + '" y2="' + (cy + 26) + '" stroke="var(--ink)" stroke-width="3"/>';
+    s += '<path d="M' + (zx + 40) + ',' + (cy + 26) + ' q 0,14 -10,14 q -10,0 -10,-14 L' + (zx + 20) + ',' + (cy + 4) + '" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    s += '<polygon points="' + (zx + 17) + ',' + (cy + 6) + ' ' + (zx + 23) + ',' + (cy + 6) + ' ' + (zx + 20) + ',' + cy + '" fill="' + (touch ? 'var(--s3)' : 'var(--ink)') + '"/>';
+    s += '</g>';
+    s += '<line x1="' + (zx + 24) + '" x2="' + (zx + zw) + '" y1="' + cy + '" y2="' + cy + '" stroke="var(--s2)" stroke-width="1.5" stroke-dasharray="3 2"/>';
+    s += '<text x="' + (zx + zw / 2) + '" y="' + (zy + zh + 16) + '" text-anchor="middle" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + f1(H) + ' mm</text>';
+    s += '<text x="' + (zx + zw / 2) + '" y="' + (zy + zh + 31) + '" text-anchor="middle" style="fill:' + (touch ? 'var(--s3)' : 'var(--muted)') + '">' + (touch ? 'la punta toca el agua' : (H < L ? 'punta bajo el agua' : 'punta sobre el agua')) + '</text>';
+    s += '<text x="236" y="' + (yL(200) + 4) + '" style="font-size:10px">5 cm</text><text x="236" y="' + (yL(175) + 4) + '" style="font-size:10px">7.5 cm</text>';
+    $('pan').setAttribute('aria-label', 'Tanque clase A. Nivel del agua ' + f1(L) + ' mm sobre el fondo. Punta del tornillo en ' + f1(H) + ' mm' + (touch ? ', tocando el agua.' : '.'));
+    $('pan').innerHTML = s;
+  }
+  function setH(v) {
+    H = Math.max(160, Math.min(225, Math.round(v * 10) / 10));
+    $('hook').value = H; $('hookV').textContent = f1(H) + ' mm';
+    drawPan();
+  }
+  function endDay() {
+    phase = 'leer'; P = day.p; L = Math.round((L0 - day.e + day.p) * 10) / 10;
+    $('dayBtn').disabled = true; $('dia').disabled = true;
+    $('panV').className = 'verdict';
+    $('panV').textContent = 'Son las 7:00 del día siguiente' + (P > 0 ? ' y el pluviómetro marca ' + f1(P) + ' mm de lluvia' : '') + '. Gira el tornillo hasta que la punta toque el agua y anota la lectura.';
+    drawPan();
+  }
+  function loop(ts) {
+    var dt = last === null ? 0.016 : Math.min(0.1, (ts - last) / 1000); last = ts;
+    t = Math.min(1, t + dt / 4);
+    var rainPart = day.p * Math.max(0, Math.min(1, (t - 0.45) / 0.3));
+    L = L0 - day.e * t + rainPart;
+    drawPan();
+    if (t < 1) raf = requestAnimationFrame(loop); else { raf = null; endDay(); }
+  }
+  $('dayBtn').addEventListener('click', function () {
+    if (phase !== 'dia') return;
+    day = DAYS[Number($('dia').value)]; L0 = L; t = 0; Lf = null;
+    $('rLf').textContent = '—'; $('rEv').textContent = '—'; $('fillBtn').disabled = true;
+    if (reduce) { endDay(); return; }
+    phase = 'anim'; $('dayBtn').disabled = true; last = null; raf = requestAnimationFrame(loop);
+  });
+  $('readBtn').addEventListener('click', function () {
+    if (phase !== 'leer') {
+      $('panV').className = 'verdict bad';
+      $('panV').textContent = phase === 'listo' ? 'Ya anotaste la lectura de hoy. Pasa otras 24 horas.' : 'Primero pasa 24 horas.';
+      return;
+    }
+    if (Math.abs(H - L) >= 0.05) {
+      $('panV').className = 'verdict bad';
+      $('panV').textContent = 'La punta no toca el agua: ' + (H > L ? 'está por encima; baja el tornillo.' : 'está sumergida; súbelo.') + ' Usa los botones de 0.1 mm para el ajuste fino.';
+      return;
+    }
+    Lf = H; phase = 'listo';
+    var ev = Math.round((Li - Lf + P + A - R) * 10) / 10, drop = Math.round((Li - Lf) * 10) / 10;
+    $('rLf').textContent = f1(Lf); $('rEv').textContent = f1(ev) + ' mm';
+    var msg = 'EV = ' + f1(Li) + ' − ' + f1(Lf) + ' + ' + f1(P) + ' (lluvia) + ' + f1(A) + ' (añadida) − ' + f1(R) + ' (retirada) = ' + f1(ev) + ' mm. ';
+    if (P > 0) msg += 'El nivel ' + (drop < 0 ? 'subió ' + f1(-drop) : 'bajó ' + f1(drop)) + ' mm, pero el tanque evaporó ' + f1(ev) + ' mm: la lluvia tapó la diferencia. ';
+    else if (A > 0 || R > 0) msg += 'Sin contar el agua añadida o retirada, la cuenta daría mal. ';
+    else msg += 'Sin lluvia ni relleno, la evaporación es lo que bajó el nivel. ';
+    if (Lf < 175) msg += 'El agua quedó a más de 7.5 cm del borde: hay que rellenar.';
+    else if (Lf < 200) msg += 'Puedes rellenar hasta 5 cm del borde; el agua añadida se suma en la próxima cuenta.';
+    else if (Lf > 200) msg += 'La lluvia dejó el agua a menos de 5 cm del borde: saca agua hasta 5 cm; lo retirado se resta en la próxima cuenta.';
+    $('panV').className = Lf < 175 ? 'verdict bad' : 'verdict';
+    $('panV').textContent = msg;
+    $('fillBtn').disabled = Math.abs(Lf - 200) < 0.05;
+    Li = Lf; A = 0; R = 0; P = 0; phase = 'dia';
+    $('dayBtn').disabled = false; $('dia').disabled = false;
+    $('rLi').textContent = f1(Li);
+    phase = 'dia';
+  });
+  $('fillBtn').addEventListener('click', function () {
+    var add = Math.round((200 - L) * 10) / 10;
+    if (add === 0) return;
+    if (add > 0) A = Math.round((A + add) * 10) / 10; else R = Math.round((R - add) * 10) / 10;
+    L = 200; this.disabled = true;
+    $('panV').className = 'verdict';
+    $('panV').textContent = (add > 0 ? 'Añadiste ' + f1(add) + ' mm de agua' : 'Sacaste ' + f1(-add) + ' mm de agua') + ' y el nivel quedó en 200.0 mm. La lectura anterior sigue siendo ' + f1(Li) + ' mm: ese cambio entra como ' + (add > 0 ? 'A' : 'R') + ' en la cuenta de mañana.';
+    drawPan();
+  });
+  $('resetBtn').addEventListener('click', function () {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    L = 200; Li = 200; Lf = null; P = 0; A = 0; R = 0; phase = 'dia'; day = null;
+    $('dayBtn').disabled = false; $('dia').disabled = false; $('fillBtn').disabled = true;
+    $('rLi').textContent = '200.0'; $('rLf').textContent = '—'; $('rEv').textContent = '—';
+    $('panV').className = 'verdict';
+    $('panV').textContent = 'Lectura de ayer a las 7:00: 200.0 mm (agua a 5 cm del borde). Elige el tipo de día y pasa 24 horas.';
+    setH(196);
+  });
+  $('dia').addEventListener('change', function () { if (phase === 'dia') drawPan(); });
+  $('hook').addEventListener('input', function () { setH(Number(this.value)); });
+  $('hUp').addEventListener('click', function () { setH(H + 0.1); });
+  $('hDn').addEventListener('click', function () { setH(H - 0.1); });
+
+  /* ---------- sitio y coeficiente del tanque ---------- */
+  var KP = {
+    A: [[[.55, .65, .75], [.65, .75, .85], [.7, .8, .85], [.75, .85, .85]],
+        [[.5, .6, .65], [.6, .7, .75], [.65, .75, .8], [.7, .8, .8]],
+        [[.45, .5, .6], [.55, .6, .65], [.6, .65, .7], [.65, .7, .75]],
+        [[.4, .45, .5], [.45, .55, .6], [.5, .6, .65], [.55, .6, .65]]],
+    B: [[[.7, .8, .85], [.6, .7, .8], [.55, .65, .75], [.5, .6, .7]],
+        [[.65, .75, .8], [.55, .65, .7], [.5, .6, .65], [.45, .55, .6]],
+        [[.6, .65, .7], [.5, .55, .65], [.45, .5, .6], [.4, .45, .55]],
+        [[.5, .6, .65], [.45, .5, .55], [.4, .45, .5], [.35, .4, .45]]]
+  };
+  var DIST = [1, 10, 100, 1000], st = 0, rafS = null, lastS = null;
+  function drawSite() {
+    var c = $('caso').value, di = Number($('dist').value), w = [14, 70, 140, 210][di], s = '', i;
+    var px = 300, gx = px + 22 - w - 22; // inicio del tramo
+    var nearCol = c === 'A' ? 'var(--s3)' : 'var(--wood2)', farCol = c === 'A' ? 'var(--wood2)' : 'var(--s3)';
+    // suelo lejano y cercano
+    s += '<rect x="0" y="140" width="360" height="14" fill="' + farCol + '"/>';
+    s += '<rect x="' + (px - w) + '" y="140" width="' + (360 - px + w) + '" height="14" fill="' + nearCol + '"/>';
+    // plantas
+    function tufts(x0, x1, tall) {
+      var o = '';
+      for (var x = x0 + 4; x < x1; x += tall ? 14 : 7) o += tall ? '<path d="M' + x + ',140 l0,-22 m0,8 l-6,-6 m6,12 l6,-6" stroke="var(--s3)" stroke-width="2" fill="none"/>' : '<path d="M' + x + ',140 l-2,-6 m2,6 l2,-7" stroke="var(--s3)" stroke-width="1.5" fill="none"/>';
+      return o;
+    }
+    if (c === 'A') s += tufts(px - w, 360, false); else s += tufts(0, px - w, true);
+    s += '<text x="' + Math.max(6, px - w) + '" y="170" ' + HALO + '>' + DIST[di] + ' m de ' + (c === 'A' ? 'grama' : 'suelo seco') + '</text>';
+    s += '<text x="6" y="186" ' + HALO + '>más lejos: ' + (c === 'A' ? 'suelo seco' : 'cultivo verde') + '</text>';
+    s += '<line x1="' + (px - w) + '" x2="' + px + '" y1="160" y2="160" stroke="var(--ink2)"/><line x1="' + (px - w) + '" x2="' + (px - w) + '" y1="156" y2="164" stroke="var(--ink2)"/>';
+    // tanque
+    s += '<rect x="' + px + '" y="124" width="44" height="12" fill="var(--hg)" stroke="var(--ink2)"/><rect x="' + (px + 4) + '" y="136" width="36" height="4" fill="var(--wood2)"/>';
+    s += '<text x="' + (px + 22) + '" y="116" text-anchor="middle" style="fill:var(--ink);font-weight:700">tanque</text>';
+    // viento: el color cambia segun la superficie que recorre
+    var nA = 7;
+    for (i = 0; i < nA; i++) {
+      var x = ((st * 60 + i * 50) % 350) - 30, y = 70 + (i % 3) * 14;
+      var over = x + 10 > px - w ? nearCol : farCol;
+      var hum = over === 'var(--s3)';
+      s += '<g><line x1="' + x.toFixed(1) + '" x2="' + (x + 22).toFixed(1) + '" y1="' + y + '" y2="' + y + '" stroke="' + (hum ? 'var(--s1)' : 'var(--s2)') + '" stroke-width="2.5"/><polygon points="' + (x + 22).toFixed(1) + ',' + (y - 4) + ' ' + (x + 29).toFixed(1) + ',' + y + ' ' + (x + 22).toFixed(1) + ',' + (y + 4) + '" fill="' + (hum ? 'var(--s1)' : 'var(--s2)') + '"/></g>';
+    }
+    s += '<text x="6" y="20" ' + HALO + ' style="fill:var(--ink);font-weight:700">viento →</text>';
+    s += '<text x="6" y="38" ' + HALO + '><tspan style="fill:var(--s1)">■</tspan> aire más húmedo y fresco  <tspan style="fill:var(--s2)">■</tspan> aire más caliente y seco</text>';
+    $('site').innerHTML = s;
+  }
+  function calcSite() {
+    var c = $('caso').value, di = Number($('dist').value), vi = Number($('vto').value), hi = Number($('hr').value);
+    var kp = KP[c][vi][di][hi];
+    $('distL').firstChild.nodeValue = (c === 'A' ? 'Distancia de grama' : 'Distancia de suelo seco') + ' hacia donde viene el viento: ';
+    $('distV').textContent = DIST[di] + ' m';
+    $('rKp').textContent = kp.toFixed(2);
+    $('rEto').textContent = f1(kp * 5) + ' mm';
+    var why = c === 'A'
+      ? 'Con más grama hacia el viento, el aire llega más húmedo y fresco y el tanque evapora menos; su dato se acerca más a la ETo y el coeficiente sube.'
+      : 'Con más suelo seco hacia el viento, el aire llega más caliente y seco, el tanque evapora de más, y el coeficiente baja.';
+    $('siteV').textContent = 'Kp = ' + kp.toFixed(2) + ': de cada 5.0 mm que evapora el tanque, la grama de referencia gasta ' + f1(kp * 5) + ' mm. ' + why + ' Más viento y aire más seco también bajan el coeficiente.';
+    $('site').setAttribute('aria-label', 'Caso ' + c + ': tanque con ' + DIST[di] + ' m de ' + (c === 'A' ? 'grama' : 'suelo seco') + ' hacia el viento. Coeficiente del tanque ' + kp.toFixed(2) + '.');
+    drawSite();
+  }
+  function loopS(ts) {
+    var dt = lastS === null ? 0.016 : Math.min(0.1, (ts - lastS) / 1000); lastS = ts;
+    st += dt; drawSite(); rafS = requestAnimationFrame(loopS);
+  }
+  ['caso', 'dist', 'vto', 'hr'].forEach(function (id) { $(id).addEventListener('input', calcSite); $(id).addEventListener('change', calcSite); });
+
+  /* ---------- Penman-Monteith ---------- */
+  function drawPM() {
+    var s = '', names = ['Radiación', 'Temperatura', 'Humedad', 'Viento a 2 m'], i;
+    for (i = 0; i < 4; i++) {
+      var y = 18 + i * 44;
+      s += '<rect x="8" y="' + y + '" width="110" height="32" rx="8" fill="var(--page)" stroke="var(--axis)"/><text x="63" y="' + (y + 21) + '" text-anchor="middle" style="fill:var(--ink)">' + names[i] + '</text>';
+      s += '<path class="flow" d="M118,' + (y + 16) + ' C150,' + (y + 16) + ' 148,100 166,100" fill="none" stroke="var(--s1)" stroke-width="2"/>';
+    }
+    s += '<rect x="166" y="72" width="118" height="56" rx="10" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.5"/><text x="225" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:700">FAO</text><text x="225" y="113" text-anchor="middle" style="fill:var(--ink);font-weight:700">Penman-Monteith</text>';
+    s += '<path class="flow" d="M284,100 L300,100" stroke="var(--s3)" stroke-width="2.5"/>';
+    s += '<rect x="300" y="80" width="54" height="40" rx="8" fill="var(--s3)"/><text x="327" y="105" text-anchor="middle" style="fill:#fff;font-weight:700">ETo</text>';
+    $('pm').innerHTML = s;
+  }
+
+  /* ---------- cadena ---------- */
+  function drawChain() {
+    var s = '', box = function (x, top, bot, col) {
+      return '<rect x="' + x + '" y="44" width="76" height="52" rx="10" fill="' + col + '" opacity=".18" stroke="' + col + '"/><text x="' + (x + 38) + '" y="66" text-anchor="middle" style="fill:var(--ink);font-weight:700">' + top + '</text><text x="' + (x + 38) + '" y="84" text-anchor="middle" style="fill:var(--ink)">' + bot + '</text>';
+    }, arr = function (x, lab) {
+      return '<line x1="' + x + '" x2="' + (x + 30) + '" y1="70" y2="70" stroke="var(--ink2)" stroke-width="2"/><polygon points="' + (x + 30) + ',65 ' + (x + 37) + ',70 ' + (x + 30) + ',75" fill="var(--ink2)"/><text x="' + (x + 18) + '" y="58" text-anchor="middle" style="fill:var(--ink);font-weight:700">' + lab + '</text>';
+    };
+    s += box(4, 'Tanque', '7.9 mm/día', 'var(--s1)') + arr(82, '× 0.85') + box(122, 'ETo', '6.7 mm/día', 'var(--s3)') + arr(200, '× 1.15') + box(240, 'ETc papa', '7.7 mm/día', 'var(--s2)');
+    s += '<text x="44" y="116" text-anchor="middle">agua libre</text><text x="160" y="116" text-anchor="middle">grama</text><text x="278" y="116" text-anchor="middle">cultivo</text>';
+    s += '<text x="278" y="136" text-anchor="middle" ' + HALO + ' style="fill:var(--ink)">≈ 77 m³/ha por día</text>';
+    s += '<text x="100" y="30" text-anchor="middle">Kp</text><text x="218" y="30" text-anchor="middle">Kc</text>';
+    $('chain').innerHTML = s;
+  }
+
+  /* ---------- registro del ejercicio ---------- */
+  var RD = [200.0, 195.8, 191.2, 192.2, 187.7, 182.9, 195.7, 192.1, 198.0, 194.1, 189.6];
+  var RP = [0, 0, 0, 3.0, 0, 0, 0, 0, 7.5, 0, 0];
+  function drawReg() {
+    var s = '', i, x0 = 40, x1 = 345, y0 = 20, y1 = 150;
+    function X(d) { return x0 + (d - 1) / 10 * (x1 - x0); }
+    function Y(v) { return y1 - (v - 175) / 30 * (y1 - y0); }
+    for (var v = 175; v <= 205; v += 5) s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--grid)"/><text x="' + (x0 - 5) + '" y="' + (Y(v) + 4) + '" text-anchor="end" style="font-size:11px">' + v + '</text>';
+    s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(175) + '" y2="' + Y(175) + '" stroke="var(--s2)" stroke-dasharray="4 3"/><text x="' + x1 + '" y="' + (Y(175) - 4) + '" text-anchor="end" ' + HALO + ' style="font-size:11px;fill:var(--s2)">límite: 7.5 cm del borde</text>';
+    for (i = 0; i < 11; i++) {
+      if (RP[i] > 0) s += '<rect x="' + (X(i + 1) - 6) + '" y="' + (y1 - RP[i] * 6) + '" width="12" height="' + (RP[i] * 6) + '" fill="var(--s1)" opacity=".5"/><text x="' + X(i + 1) + '" y="' + (y1 - RP[i] * 6 - 4) + '" text-anchor="middle" ' + HALO + ' style="font-size:11px;fill:var(--s1)">' + f1(RP[i]) + ' mm</text>';
+    }
+    var pts = '';
+    for (i = 0; i < 11; i++) {
+      pts += X(i + 1) + ',' + Y(RD[i]).toFixed(1) + ' ';
+      if (i === 5) pts += X(6) + ',' + Y(200).toFixed(1) + ' ';
+    }
+    s += '<polyline points="' + pts + '" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    for (i = 0; i < 11; i++) s += '<circle cx="' + X(i + 1) + '" cy="' + Y(RD[i]).toFixed(1) + '" r="3.5" fill="var(--ink)"/><text x="' + X(i + 1) + '" y="168" text-anchor="middle" style="font-size:11px">' + (i + 1) + '</text>';
+    s += '<text x="' + (X(6) + 6) + '" y="' + (Y(200) - 6) + '" ' + HALO + ' style="font-size:11px;fill:var(--ink)">relleno</text>';
+    s += '<text x="' + ((x0 + x1) / 2) + '" y="186" text-anchor="middle">día (lectura a las 7:00)</text><text x="4" y="12" style="font-size:11px">mm</text>';
+    $('reg').innerHTML = s;
+  }
+
+  /* ---------- ejercicio ---------- */
+  var ETO10 = 0.85 * 3.8 * 10, RAIN = 10.5, solved = false, cur = [0, 0, 0], tgt = [0, 0, 0], rafE = null, lastE = null;
+  function drawBal() {
+    var s = '', labs = ['Gasto de la papa (ETc)', 'Lluvia', 'Lámina por reponer'], cols = ['var(--s2)', 'var(--s1)', 'var(--s3)'], i, sc = 5;
+    for (i = 0; i < 3; i++) {
+      var y = 8 + i * 44;
+      s += '<text x="8" y="' + (y + 10) + '" style="fill:var(--ink);font-weight:600">' + labs[i] + '</text>';
+      s += '<rect x="8" y="' + (y + 16) + '" width="' + (cur[i] * sc).toFixed(1) + '" height="18" fill="' + cols[i] + '"/>';
+      s += '<text x="' + (14 + cur[i] * sc).toFixed(1) + '" y="' + (y + 30) + '" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + f1(cur[i]) + ' mm</text>';
+    }
+    $('bal').setAttribute('aria-label', 'Gasto de la papa ' + f1(tgt[0]) + ' mm, lluvia ' + f1(tgt[1]) + ' mm, lámina por reponer ' + f1(tgt[2]) + ' mm.');
+    $('bal').innerHTML = s;
+  }
+  function calcKc() {
+    var kc = Number($('kc').value), etc = kc * ETO10, lam = Math.max(0, etc - RAIN);
+    $('kcV').textContent = kc.toFixed(2) + (kc <= 0.5 ? ' (recién sembrada)' : kc >= 1.15 ? ' (floración, etapa media)' : ' (creciendo)');
+    tgt = [etc, RAIN, lam];
+    $('kcT').textContent = 'Con Kc = ' + kc.toFixed(2) + ' la papa gasta ' + f1(etc) + ' mm en 10 días. ' + (lam > 0 ? 'Hay que reponer ' + f1(lam) + ' mm, unos ' + Math.round(lam * 10) + ' m³/ha.' : 'La lluvia alcanza a cubrir el gasto.') + ' El mismo tanque y la misma lluvia dan riegos muy distintos según la etapa del cultivo.';
+    if (reduce) { cur = tgt.slice(); drawBal(); } else if (!rafE) { lastE = null; rafE = requestAnimationFrame(loopE); }
+  }
+  function loopE(ts) {
+    var dt = lastE === null ? 0.016 : Math.min(0.1, (ts - lastE) / 1000); lastE = ts;
+    var k = Math.min(1, dt * 8), moving = false;
+    for (var i = 0; i < 3; i++) { if (Math.abs(tgt[i] - cur[i]) < 0.05) cur[i] = tgt[i]; else { cur[i] += (tgt[i] - cur[i]) * k; moving = true; } }
+    drawBal();
+    rafE = moving ? requestAnimationFrame(loopE) : null;
+  }
+  $('kc').addEventListener('input', calcKc);
+  function num(id) { return $(id).value.trim().replace(',', '.'); }
+  function pass(raw, lo, hi) { var n = Number(raw); return raw !== '' && isFinite(n) && n >= lo && n <= hi; }
+  function mark(id, ok) { $(id).className = ok ? 'ok' : 'no'; $(id).setAttribute('aria-invalid', ok ? 'false' : 'true'); }
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r1 = num('q1'), r2 = num('q2'), r3 = num('q3'), con = document.querySelector('input[name=dec]:checked');
+    var o1 = pass(r1, 37.8, 38.2), o2 = pass(r2, 3.1, 3.3), o3 = pass(r3, 36.5, 37.7), o4 = !!con && con.value === 'b';
+    mark('q1', o1); mark('q2', o2); mark('q3', o3);
+    var n1 = Number(r1), h1;
+    if (r1 === '') h1 = 'escribe el valor.';
+    else if (Math.abs(n1 - 10.4) < 0.3) h1 = 'eso es solo lo que bajó el nivel; suma la lluvia y el agua añadida.';
+    else if (Math.abs(n1 - 27.5) < 0.3) h1 = 'falta sumar la lluvia (3.0 + 7.5 mm).';
+    else if (Math.abs(n1 - 20.9) < 0.3) h1 = 'falta sumar el agua añadida el día 6.';
+    else h1 = 'usa EV = Li − Lf + P + A con la primera y la última lectura.';
+    var h2 = r2 === '' ? 'escribe el valor.' : 'divide la evaporación entre 10 días y multiplica por Kp (humedad alta: 0.85).';
+    var h3 = r3 === '' ? 'escribe el valor.' : 'multiplica la ETo de los 10 días por Kc = 1.15.';
+    var h4 = !con ? 'elige una opción.' : (con.value === 'a' ? 'el nivel no es la evaporación: con la lluvia y el relleno, el tanque evaporó mucho más.' : 'el cultivo no gasta lo mismo que el tanque: hay que pasar por Kp y Kc y restar la lluvia.');
+    $('feedback').textContent = (o1 ? '1: bien.' : '1: ' + h1) + ' ' + (o2 ? '2: bien.' : '2: ' + h2) + ' ' + (o3 ? '3: bien.' : '3: ' + h3) + ' ' + (o4 ? '4: bien.' : '4: ' + h4);
+    var all = o1 && o2 && o3 && o4;
+    $('explain').hidden = !all; $('dyn').hidden = !all;
+    if (all && !solved) { cur = [0, 0, 0]; calcKc(); }
+    solved = all;
+  });
+  $('quiz').addEventListener('reset', function () {
+    $('feedback').textContent = ''; $('explain').hidden = true; $('dyn').hidden = true; solved = false;
+    ['q1', 'q2', 'q3'].forEach(function (id) { $(id).className = ''; $(id).removeAttribute('aria-invalid'); });
+  });
+
+  drawPan(); calcSite(); drawPM(); drawChain(); drawReg();
+  if (!reduce) rafS = requestAnimationFrame(loopS);
+})();
+</script>
+</body>
+</html>

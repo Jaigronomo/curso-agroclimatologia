@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ficha 6 de instrumentos: barómetro y barógrafo; qué mide la presión, cómo baja con la altitud y por qué importa al calcular la humedad con el psicrómetro.">
+<title>Presión atmosférica · Agroclimatología</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #a9a89e; --s1: #2a78d6; --s2: #eb6834; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --wood: #ffffff; --wood2: #d8d6cc; --alc: #d5503c; --hg: #6d747c; --ground: #8a9a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255, 255, 255, 0.10);
+    --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #5a5952; --s1: #3987e5; --s2: #d95926; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255, 255, 255, 0.10);
+  --wood: #cfcdc4; --wood2: #8f8d85; --alc: #e0664f; --hg: #aab2bb; --ground: #55633a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.links a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+button { font: inherit; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--grid); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themebtn { font-size: .82rem; padding: 4px 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } html { scroll-padding-top: 108px; } }
+
+.hero { padding: 44px 0 8px; }
+.kicker { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: var(--grid); color: var(--ink2); font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; }
+.lead { font-size: 1.1rem; color: var(--ink2); max-width: 42em; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.index li { font-size: .84rem; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--muted); }
+.index li.live { border: 1px solid var(--s3); background: var(--s3); color: #fff; }
+.index li.live a { color: #fff; text-decoration: none; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 46px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.sec-lead { color: var(--ink2); max-width: 46em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.duo { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--grid); color: var(--ink2); margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg text { fill: var(--ink2); font-size: 12px; font-family: system-ui, sans-serif; }
+.src { font-size: .82rem; color: var(--muted); }
+ul.clean { padding-left: 1.1em; margin: 0 0 12px; }
+ul.clean li { margin-bottom: 8px; }
+
+/* garita */
+#garitaSvg { max-width: 420px; }
+#door { transform-origin: 130px 0; transition: transform .8s ease; }
+.open #door { transform: scaleX(.12); }
+@media (prefers-reduced-motion: reduce) { #door { transition: none; } .flow { animation: none !important; } html { scroll-behavior: auto; } }
+.ctl { margin: 10px 0; }
+.ctl label { display: block; font-weight: 600; font-size: .95rem; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+.verdict { border-left: 4px solid var(--s3); padding: 8px 12px; background: var(--grid); border-radius: 8px; font-size: .95rem; }
+.verdict.bad { border-left-color: var(--s2); }
+
+/* simulador */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.controls .grow { flex: 1 1 220px; }
+#six, #quizSix { max-width: 300px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+.readout div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; background: var(--page); }
+.readout span { display: block; font-size: .76rem; color: var(--muted); }
+.readout strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.flow { stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+figure { margin: 12px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* taller */
+.q { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q input { font: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.q input.ok { border: 2px solid var(--s3); }
+.q input.no { border: 2px solid var(--s2); }
+#feedback { min-height: 1.6em; font-weight: 600; }
+footer { margin: 50px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--ink2); }
+select { font: inherit; font-size: .95rem; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+:root { --burn: #1d1a17; }
+#baro { max-width: 380px; }
+#barog, #casetas, #bars { max-width: 440px; }
+.readout.r6 strong { font-size: 1.1rem; }
+.readout small { display: block; font-size: .78rem; color: var(--muted); }
+th { color: var(--ink2); font-size: .82rem; }
+.verdict ul { margin: 0; }
+fieldset { border: 0; padding: 0; margin: 14px 0; }
+legend { font-weight: 600; margin-bottom: 8px; }
+.opt { display: block; margin-bottom: 8px; cursor: pointer; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.eq { margin: 0 0 12px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--grid); padding: 2px 6px; border-radius: 6px; }
+.wf { stroke-dasharray: 6 5; animation: wfl .3s linear infinite; }
+@keyframes wfl { to { stroke-dashoffset: -11; } }
+details.sol { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); }
+details.sol summary { cursor: pointer; font-weight: 600; }
+details.sol ol { margin: 10px 0 0; padding-left: 20px; }
+details.sol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación del curso">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="instrumentos.html" aria-current="page">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Estación meteorológica · Ficha 6</p>
+  <h1>Presión atmosférica</h1>
+  <p class="lead">El barómetro mide el peso del aire que hay encima de nosotros. Ese peso baja rápido al subir la montaña, y eso cambia los cálculos de humedad y de evapotranspiración de un cultivo de clima frío.</p>
+  <ol class="index">
+    <li><a href="instrumentos.html">1. Garita y termómetros</a></li>
+    <li><a href="instrumentos-2-humedad.html">2. Psicrómetro e higrógrafo</a></li>
+    <li><a href="instrumentos-3-lluvia.html">3. Pluviómetro y pluviógrafo</a></li>
+    <li><a href="instrumentos-4-viento.html">4. Anemómetro y veleta</a></li>
+    <li><a href="instrumentos-5-radiacion.html">5. Radiación y brillo solar</a></li>
+    <li class="live"><a href="#que-mide">6. Barómetro y barógrafo</a></li>
+    <li><a href="instrumentos-7-evaporacion.html">7. Tanque evaporímetro</a></li>
+    <li>8. Temperatura del suelo</li>
+  </ol>
+</header>
+
+<main>
+<section id="que-mide">
+  <h2>¿Qué mide?</h2>
+  <div class="card">
+    <p><strong>Presión atmosférica:</strong> el peso de la columna de aire que va desde el tope de la atmósfera hasta una superficie horizontal a nivel del suelo.</p>
+    <p><strong>Unidades:</strong> hectopascal (hPa), que es lo mismo que milibar (mb); kilopascal (kPa); milímetros de mercurio (mmHg).</p>
+    <table>
+      <thead><tr><th>Equivalencias</th></tr></thead>
+      <tbody>
+        <tr><td>1 atm = 760 mmHg = 1013.25 hPa = 101.325 kPa</td></tr>
+        <tr><td>1 hPa = 1 mb = 0.750062 mmHg</td></tr>
+        <tr><td>1 kPa = 10 hPa</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><strong>Con la altitud:</strong> la presión baja rápido en las capas bajas de la atmósfera: mientras la altitud sube de manera aritmética, la presión baja de manera geométrica. Al nivel del mar es 101.3 kPa.</p>
+    <p><strong>Ejemplo:</strong> a 2590 m (estación Villa Inés, Facatativá) la presión normal es unos 74.2 kPa (742 hPa, 557 mmHg): casi un 27 % menos que en la costa.</p>
+    <p class="src">Fuentes: Goyal y Ramírez, p. 109, 110, 111 y 264; Lalić et al. (2018), p. 18 y 298. El valor a 2590 m se calculó con la ecuación de FAO-56 (ec. 7).</p>
+  </div>
+</section>
+
+<section id="analogo">
+  <h2>Barómetro de mercurio y barómetro aneroide</h2>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="baro" viewBox="0 0 360 392" role="img" aria-label="Barómetro de mercurio y barómetro aneroide marcando la presión de la altitud elegida"></svg>
+      <div class="ctl"><label for="alt">Altitud de la estación (m)</label>
+        <input type="range" id="alt" min="0" max="3500" step="10" value="0"></div>
+      <div class="controls"><button type="button" class="primary" id="playBtn">▶ Subir la montaña</button><button type="button" id="resetBtn">Reiniciar</button><button type="button" id="villaBtn">Villa Inés (2590 m)</button></div>
+      <div class="readout r6"><div><span>Altitud</span><strong id="rZ">0 m</strong></div><div><span>Presión</span><strong id="rHpa">1013 hPa</strong><small id="rKpa">101.3 kPa</small></div><div><span>Columna de mercurio</span><strong id="rMm">760 mm</strong></div></div>
+      <p class="src">Dibujo propio, no está a escala. Presión calculada con la ecuación de FAO-56 (ec. 7) para una atmósfera estándar.</p>
+    </div>
+    <div class="card">
+      <p><strong>Barómetro de mercurio:</strong> un tubo de vidrio cerrado arriba y lleno de mercurio se invierte en una cubeta. El mercurio baja hasta que su peso queda en equilibrio con la presión del aire sobre la cubeta; arriba queda un vacío casi perfecto. La altura de la columna es la medida de la presión. Es muy preciso.</p>
+      <p><strong>Barómetro aneroide:</strong> una cápsula metálica de paredes muy delgadas, sellada al vacío, se contrae o se dilata con los cambios de presión, y ese movimiento mueve la aguja. Muchos lo prefieren por razones prácticas.</p>
+      <p><strong>El altímetro es un aneroide:</strong> está calibrado para mostrar la altitud en metros en vez de la presión, y solo es exacto en una atmósfera estándar.</p>
+      <p class="src">Fuentes: Lalić et al. (2018), p. 256 y 298; Goyal y Ramírez, p. 261 y 262.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">Barógrafo</h3>
+  <div class="duo">
+    <div class="card">
+      <span class="tag">Análogo</span>
+      <svg id="barog" viewBox="0 0 360 246" role="img" aria-label="Barógrafo: una pila de cápsulas aneroides mueve una plumilla sobre un papel que avanza en un tambor de reloj y deja una línea continua"></svg>
+      <div class="controls"><button type="button" class="primary" id="recBtn">▶ Registrar</button></div>
+      <p class="src">Dibujo propio, no está a escala; la línea es ilustrativa.</p>
+    </div>
+    <div class="card">
+      <p><strong>Barógrafo:</strong> instrumento que registra las variaciones de la presión. Una pila de cápsulas aneroides mueve una plumilla sobre un papel montado en un tambor de reloj; el resultado es una línea continua llamada barograma.</p>
+      <p><strong>Microbarógrafo:</strong> versión muy sensible que dibuja las variaciones con escala agrandada.</p>
+      <p class="src">Fuentes: Goyal y Ramírez, p. 262 y 275; USGS, “Barometer or Barograph” (USGS-000242), descripción del instrumento. Dibujo propio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalacion">
+  <h2>¿Dónde se instala?</h2>
+  <div class="card">
+    <p><strong>La presión es la del sitio:</strong> el barómetro mide la presión a la altura donde está. Por eso cada estación anota su altitud, y un dato de presión no se puede comparar con el de otra estación sin tener en cuenta la diferencia de altitud.</p>
+    <p><strong>Cuánto cambia:</strong> cerca de 2590 m, subir 100 m baja la presión normal unos 0.9 kPa (9 hPa), algo más de 1 %.</p>
+    <svg id="casetas" viewBox="0 0 360 170" role="img" aria-label="Dos casetas, una a 2590 m con 742 hPa y otra 100 m más arriba, a 2690 m, con 733 hPa"></svg>
+    <p class="src">Cálculo con la ecuación de FAO-56 (ec. 7).</p>
+  </div>
+</section>
+
+<section id="actual">
+  <h2>La versión actual: el barómetro electrónico</h2>
+  <div class="card">
+    <span class="tag">Actual</span>
+    <p><strong>Qué cambia:</strong> las estaciones automáticas usan sensores electrónicos desde los años ochenta: la señal eléctrica del sensor se digitaliza y la estación trabaja sin observador, pero necesita energía eléctrica.</p>
+    <p><strong>Dónde falla:</strong> los sensores de presión de las estaciones automáticas tienen una deriva propia, normalmente menor de 0.2 a 0.3 hPa cada seis meses, y por eso requieren calibración periódica. En muchas estaciones la calibración casi nunca se hace y los datos rara vez se revisan.</p>
+    <p><strong>Qué revisar en un dato:</strong> que el valor coincida con la altitud de la estación (a 2590 m, alrededor de 742 hPa; un dato cercano a 1013 hPa en Facatativá indica que la presión fue reducida al nivel del mar o que hay un error).</p>
+    <p class="src">Fuentes: Lalić et al. (2018), p. 256 y 262; OMM, Guía de instrumentos y métodos de observación (OMM-N.° 8), parte II, p. II.1-5.</p>
+  </div>
+</section>
+
+<section id="para-que">
+  <h2>¿Para qué le sirve al agrónomo?</h2>
+  <div class="card">
+    <p><strong>Humedad con psicrómetro:</strong> la constante psicrométrica depende de la presión: <code>γ = A · P</code>.</p>
+    <p><strong>Evapotranspiración:</strong> la ecuación FAO Penman-Monteith usa γ, y FAO-56 la calcula con la presión media del sitio a partir de la altitud.</p>
+    <p><strong>Viento:</strong> el aire se mueve por la diferencia de presión entre dos lugares (ver la <a href="instrumentos-4-viento.html">ficha 4</a>).</p>
+    <p><strong>Ecuación para Colombia:</strong> con 53 estaciones de Colombia se ajustó <code>ln P = 6.91745 − 0.00012 · A</code> (P en hPa, A en m; R² = 0.99). A 2590 m da 740 hPa, casi igual a FAO-56 (742 hPa).</p>
+    <p class="src">Fuentes: Goyal y Ramírez, p. 109, 110, 115 y 146-147; Lalić et al. (2018), p. 99, 315 y 322; Allen et al. (1998), FAO-56, cap. 3, ec. 7 y 8 (<a href="https://www.fao.org/4/x0490e/x0490e07.htm" rel="noopener">en línea</a>).</p>
+  </div>
+</section>
+
+<section id="ejercicio">
+  <h2>Ejercicio: ¿importa la altitud al leer el psicrómetro?</h2>
+  <div class="card">
+    <p>En la estación de Villa Inés (Facatativá, 2590 m) un psicrómetro ventilado marca temperatura seca T = 20 °C y temperatura húmeda Tw = 15 °C. Un compañero calcula la humedad con P = 101.3 kPa, la presión del nivel del mar.</p>
+    <div class="verdict">
+      <ul class="clean" style="margin:0">
+        <li><code>P = 101.3 · ((293 − 0.0065 · z) / 293)^5.26</code> (kPa, z en m)</li>
+        <li><code>ea = es(Tw) − A · P · (T − Tw)</code>, con A = 0.000662 °C⁻¹ (psicrómetro ventilado)</li>
+        <li><code>HR = 100 · ea / es(T)</code></li>
+        <li>es(15 °C) = 1.705 kPa; es(20 °C) = 2.338 kPa</li>
+      </ul>
+    </div>
+    <form id="quiz" autocomplete="off" style="margin-top:14px">
+      <div class="q"><label for="q1">1. Presión normal en la estación (kPa)</label><input id="q1" inputmode="decimal"></div>
+      <div class="q"><label for="q2">2. Humedad relativa con la presión de la estación (%)</label><input id="q2" inputmode="decimal"></div>
+      <fieldset><legend>3. ¿Qué presión debe usar?</legend>
+        <label class="opt"><input type="radio" name="pres" value="a"> 101.3 kPa: la diferencia es mínima.</label>
+        <label class="opt"><input type="radio" name="pres" value="b"> La presión de la estación, unos 74.2 kPa.</label>
+        <label class="opt"><input type="radio" name="pres" value="c"> Da igual, el psicrómetro no depende de la presión.</label>
+      </fieldset>
+      <div class="controls"><button type="submit" class="primary">Comprobar</button><button type="reset">Borrar</button></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="verdict" id="explain" hidden>Con 74.2 kPa: ea = 1.705 − 0.000662 · 74.2 · 5 = 1.459 kPa y HR = 62.4 %. Con 101.3 kPa: ea = 1.370 kPa y HR = 58.6 %. Usar la presión del nivel del mar subestima la humedad en casi 4 puntos (3.8).</p>
+    </form>
+    <div id="dyn" hidden>
+      <svg id="bars" viewBox="0 0 360 150" role="img" aria-label="Dos barras de humedad relativa"></svg>
+      <div class="ctl"><label for="alt2">Altitud (m): <span id="alt2V">2590 m</span></label>
+        <input type="range" id="alt2" min="0" max="3500" step="10" value="2590"></div>
+      <p class="verdict" id="bV" aria-live="polite"></p>
+      <p class="verdict"><strong>Lo que no se puede concluir:</strong> estos datos no dicen si va a llover ni si el aire se está secando: para eso se necesita la serie de varias horas.</p>
+    </div>
+    <details class="sol">
+      <summary>Ver cómo se resuelve</summary>
+      <ol>
+        <li><strong>Presión:</strong> P = 101.3 · ((293 − 0.0065 · 2590) / 293)^5.26 = <strong>74.2 kPa</strong>.</li>
+        <li><strong>Término psicrométrico:</strong> A · P · (T − Tw) = 0.000662 · 74.2 · 5 = 0.246 kPa.</li>
+        <li><strong>Presión de vapor:</strong> ea = 1.705 − 0.246 = 1.459 kPa.</li>
+        <li><strong>Humedad relativa:</strong> HR = 100 · 1.459 / 2.338 = <strong>62.4 %</strong>.</li>
+        <li><strong>Con 101.3 kPa:</strong> 0.000662 · 101.3 · 5 = 0.335, ea = 1.370 kPa y HR = 58.6 %.</li>
+        <li><strong>Decisión:</strong> usar la presión de la estación (<strong>la segunda opción</strong>).</li>
+      </ol>
+    </details>
+    <p class="src">Ecuaciones: FAO-56 (ec. 7); Goyal y Ramírez, p. 115 (ec. 94); Lalić et al. (2018), p. 315. Lecturas del psicrómetro inventadas para practicar.</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <h2>Cuidados al usar el dato</h2>
+  <div class="card">
+    <ul class="clean">
+      <li>Revisa si la presión del registro es la del sitio o la reducida al nivel del mar antes de usarla en una fórmula.</li>
+      <li>Si no hay barómetro, FAO-56 permite calcular la presión media con la altitud (ec. 7); basta para γ.</li>
+      <li>Un sensor sin calibrar puede derivar unas décimas de hPa cada seis meses.</li>
+    </ul>
+    <p class="src">Fuentes: Allen et al. (1998), FAO-56, cap. 3; OMM-N.° 8, parte II, p. II.1-5.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Goyal, M.R. y Ramírez Builes, V.H. <em>Manual de agroclimatología</em> (páginas impresas). Lalić, B. et al. (2018). <em>Meteorological Monitoring and Weather Forecasts in Agriculture</em>... Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Crop evapotranspiration</em> (FAO-56), <a href="https://www.fao.org/4/x0490e/x0490e07.htm" rel="noopener">en línea</a>. OMM (N.° 8), <em>Guía de instrumentos y métodos de observación</em>. USGS (imagen USGS-000242, dominio público, solo como referencia del dibujo).</p>
+  <p><a href="index.html">← Volver al inicio del curso</a></p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function eff() { return root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function paint() { btn.textContent = eff() === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro'; }
+  try { var s = localStorage.getItem('tema-curso'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch (e) {}
+  paint();
+  btn.addEventListener('click', function () {
+    var n = eff() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem('tema-curso', n); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var HALO = 'class="halo"';
+  function Pk(z) { return 101.3 * Math.pow((293 - 0.0065 * z) / 293, 5.26); }
+
+  /* barometros */
+  var MT = [[0, 92], [0, 72], [50, 66], [100, 56], [150, 44], [200, 34], [250, 24], [300, 16], [340, 14], [360, 22], [360, 92]];
+  function surfY(x) {
+    for (var i = 1; i < MT.length; i++) {
+      if (x <= MT[i][0] && MT[i][0] > MT[i - 1][0]) {
+        var f = (x - MT[i - 1][0]) / (MT[i][0] - MT[i - 1][0]);
+        return MT[i - 1][1] + f * (MT[i][1] - MT[i - 1][1]);
+      }
+    }
+    return 22;
+  }
+  function yM(mm) { return 330 - (mm - 450) / 350 * 190; }
+  function pol(cx, cy, r, a) { var q = a * Math.PI / 180; return [cx + r * Math.sin(q), cy - r * Math.cos(q)]; }
+  function angH(h) { return -135 + (h - 600) / 450 * 270; }
+  var zT = 0, zD = 0, rafB = null, lastB = null, play = false, lastPlay = null;
+
+  function drawBaro() {
+    var z = zD, P = Pk(z), h = P * 10, mm = h * 0.750062, s = '', i, p, q, a;
+    // montana
+    s += '<polygon points="' + MT.map(function (m) { return m.join(','); }).join(' ') + '" fill="var(--grid)" stroke="var(--axis)"/>';
+    var sx = 24 + z / 3500 * 300, sy = surfY(sx) - 7;
+    s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="5.5" fill="var(--s2)" stroke="var(--ink)" stroke-width="1.5"/>';
+    s += '<text x="' + (sx > 230 ? sx - 10 : sx + 10).toFixed(1) + '" y="' + (sy - 6).toFixed(1) + '" text-anchor="' + (sx > 230 ? 'end' : 'start') + '" ' + HALO + '>estación</text>';
+    s += '<text x="6" y="87" ' + HALO + '>nivel del mar</text>';
+    // titulos
+    s += '<text x="70" y="110" text-anchor="middle" style="font-weight:700;fill:var(--ink)">Mercurio</text><text x="270" y="110" text-anchor="middle" style="font-weight:700;fill:var(--ink)">Aneroide</text>';
+    // mercurio: cubeta
+    s += '<path d="M35,340 L105,340 L105,356 Q105,366 95,366 L45,366 Q35,366 35,356 Z" fill="var(--hg)" opacity=".9"/>';
+    var yt = yM(mm);
+    s += '<rect x="64.5" y="' + yt.toFixed(1) + '" width="11" height="' + (355 - yt).toFixed(1) + '" fill="var(--hg)"/>';
+    s += '<path d="M34,336 L34,356 Q34,367 45,367 L95,367 Q106,367 106,356 L106,336" fill="none" stroke="var(--ink2)" stroke-width="2"/>';
+    s += '<path d="M63,355 L63,132 Q63,125 70,125 Q77,125 77,132 L77,355" fill="none" stroke="var(--ink2)" stroke-width="2"/>';
+    s += '<text x="84" y="142">vacío</text>';
+    // escala mm
+    s += '<line x1="52" x2="52" y1="140" y2="330" stroke="var(--axis)"/>';
+    for (i = 450; i <= 800; i += 50) {
+      s += '<line x1="48" x2="52" y1="' + yM(i).toFixed(1) + '" y2="' + yM(i).toFixed(1) + '" stroke="var(--axis)"/><text x="45" y="' + (yM(i) + 4).toFixed(1) + '" text-anchor="end" style="font-size:11px">' + i + '</text>';
+    }
+    s += '<text x="4" y="132" style="font-size:11px">mm</text>';
+    s += '<line x1="52" x2="63" y1="' + yt.toFixed(1) + '" y2="' + yt.toFixed(1) + '" stroke="var(--s2)" stroke-width="2.5"/>';
+    // flechas peso del aire
+    s += '<text x="88" y="288" ' + HALO + '>peso del aire</text>';
+    [100, 124].forEach(function (x) { s += '<line x1="' + x + '" x2="' + x + '" y1="296" y2="328" stroke="var(--ink2)" stroke-width="2"/><polygon points="' + (x - 5) + ',326 ' + (x + 5) + ',326 ' + x + ',336" fill="var(--ink2)"/>'; });
+    s += '<text x="70" y="384" text-anchor="middle">cubeta</text>';
+    // aneroide
+    var cx = 270, cy = 190;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="66" fill="var(--surface)" stroke="var(--ink2)" stroke-width="2.5"/>';
+    for (i = 600; i <= 1050; i += 50) {
+      var major = (i - 600) % 150 === 0;
+      p = pol(cx, cy, major ? 52 : 56, angH(i)); q = pol(cx, cy, 62, angH(i));
+      s += '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="var(--ink2)" stroke-width="' + (major ? 1.8 : 1) + '"/>';
+      if (major) { var t = pol(cx, cy, 40, angH(i)); s += '<text x="' + t[0].toFixed(1) + '" y="' + (t[1] + 4).toFixed(1) + '" text-anchor="middle" style="font-size:11px">' + i + '</text>'; }
+    }
+    s += '<text x="' + cx + '" y="' + (cy + 40) + '" text-anchor="middle" style="font-size:11px">hPa</text>';
+    a = angH(h);
+    s += '<g transform="rotate(' + a.toFixed(1) + ' ' + cx + ' ' + cy + ')"><line x1="' + cx + '" y1="' + (cy + 12) + '" x2="' + cx + '" y2="' + (cy - 50) + '" stroke="var(--s2)" stroke-width="3" stroke-linecap="round"/></g>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="var(--ink)"/>';
+    // capsula
+    var H = 18 + (101.3 - P) / (101.3 - 66.2) * 16, top = 350 - H;
+    s += '<rect x="238" y="' + top.toFixed(1) + '" width="64" height="5" rx="2" fill="var(--hg)" stroke="var(--ink2)"/><rect x="238" y="345" width="64" height="5" rx="2" fill="var(--hg)" stroke="var(--ink2)"/>';
+    s += '<path d="M241,' + (top + 5).toFixed(1) + ' Q250,' + ((top + 350) / 2).toFixed(1) + ' 241,345 M299,' + (top + 5).toFixed(1) + ' Q290,' + ((top + 350) / 2).toFixed(1) + ' 299,345" fill="none" stroke="var(--ink2)" stroke-width="2"/>';
+    s += '<line x1="270" x2="270" y1="' + (cy + 66) + '" y2="' + (top - 2).toFixed(1) + '" stroke="var(--axis)" stroke-dasharray="3 3"/>';
+    s += '<text x="270" y="372" text-anchor="middle">cápsula sellada</text><text x="270" y="386" text-anchor="middle">(más alta con menos presión)</text>';
+    $('baro').setAttribute('aria-label', 'Barómetro de mercurio y aneroide a ' + Math.round(z) + ' m de altitud: presión ' + Math.round(h) + ' hPa, columna de mercurio de ' + Math.round(mm) + ' mm.');
+    $('baro').innerHTML = s;
+  }
+  function readout() {
+    var z = zT, P = Pk(z), h = P * 10;
+    $('rZ').textContent = Math.round(z) + ' m';
+    $('rHpa').textContent = Math.round(h) + ' hPa';
+    $('rKpa').textContent = P.toFixed(1) + ' kPa';
+    $('rMm').textContent = Math.round(h * 0.750062) + ' mm';
+  }
+  function setZ(z) { zT = z; $('alt').value = z; readout(); if (reduce) { zD = zT; drawBaro(); } else kick(); }
+  function kick() { if (!rafB) { lastB = null; rafB = requestAnimationFrame(loopB); } }
+  function loopB(ts) {
+    var dt = lastB === null ? 0.016 : Math.min(0.1, (ts - lastB) / 1000); lastB = ts;
+    if (play) { zT = Math.min(3500, zT + dt * 3500 / 6); $('alt').value = zT; readout(); if (zT >= 3500) { play = false; $('playBtn').textContent = '▶ Subir la montaña'; } }
+    var d = zT - zD;
+    zD = Math.abs(d) < 0.5 ? zT : zD + d * Math.min(1, dt * 9);
+    drawBaro();
+    if (play || zD !== zT) rafB = requestAnimationFrame(loopB); else rafB = null;
+  }
+  $('alt').addEventListener('input', function () { play = false; $('playBtn').textContent = '▶ Subir la montaña'; setZ(Number(this.value)); });
+  $('playBtn').addEventListener('click', function () {
+    if (play) { play = false; this.textContent = '▶ Continuar'; return; }
+    if (reduce) { setZ(3500); return; }
+    if (zT >= 3500) { zT = 0; zD = 0; }
+    play = true; this.textContent = '⏸ Pausar'; kick();
+  });
+  $('resetBtn').addEventListener('click', function () { play = false; $('playBtn').textContent = '▶ Subir la montaña'; setZ(0); });
+  $('villaBtn').addEventListener('click', function () { play = false; $('playBtn').textContent = '▶ Subir la montaña'; setZ(2590); });
+
+  /* barografo */
+  var bt = 8, rec = false, rafG = null, lastG = null, SPD = 25, PX = 262;
+  function sig(tau) { return 120 + 26 * Math.sin(0.33 * tau) + 11 * Math.sin(0.85 * tau + 1); }
+  function drawBarog() {
+    var s = '', i, pts = [], ys = sig(bt), d = (ys - 120) * 0.3;
+    // papel y tambor
+    s += '<rect x="14" y="52" width="268" height="8" rx="3" fill="var(--hg)"/><rect x="14" y="182" width="268" height="8" rx="3" fill="var(--hg)"/>';
+    s += '<rect x="16" y="60" width="264" height="122" fill="var(--wood)" stroke="var(--axis)"/>';
+    var off = (bt * SPD) % 24;
+    for (i = 0; i < 12; i++) { var gx = PX + 8 - off - i * 24; if (gx > 17 && gx < 279) s += '<line x1="' + gx.toFixed(1) + '" x2="' + gx.toFixed(1) + '" y1="61" y2="181" stroke="var(--grid)"/>'; }
+    for (var x = 16; x <= PX; x += 3) { var age = (PX - x) / SPD, tt = bt - age; if (tt >= 0) pts.push(x + ',' + sig(tt).toFixed(1)); }
+    if (pts.length > 1) s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>';
+    // palanca y plumilla
+    s += '<line x1="324" y1="' + (120 + d).toFixed(1) + '" x2="' + PX + '" y2="' + ys.toFixed(1) + '" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>';
+    s += '<circle cx="' + PX + '" cy="' + ys.toFixed(1) + '" r="4.5" fill="var(--s2)" stroke="var(--ink)" stroke-width="1.5"/>';
+    s += '<text x="' + (PX - 8) + '" y="' + (ys - 9).toFixed(1) + '" text-anchor="end" ' + HALO + '>plumilla</text>';
+    // pila de capsulas
+    var top = 146 + d;
+    s += '<line x1="324" x2="324" y1="' + (120 + d).toFixed(1) + '" y2="' + top.toFixed(1) + '" stroke="var(--ink)" stroke-width="2.5"/>';
+    for (i = 0; i < 5; i++) s += '<ellipse cx="324" cy="' + (top + 6 + i * 12).toFixed(1) + '" rx="22" ry="5" fill="var(--hg)" stroke="var(--ink2)"/>';
+    s += '<text x="344" y="226" text-anchor="end">pila de cápsulas</text>';
+    // reloj
+    s += '<rect x="100" y="196" width="60" height="30" rx="5" fill="var(--surface)" stroke="var(--ink2)"/><circle cx="130" cy="211" r="10" fill="none" stroke="var(--ink2)"/>';
+    var ra = bt * 20, p1 = pol(130, 211, 8, ra), p2 = pol(130, 211, 5, ra / 12);
+    s += '<line x1="130" y1="211" x2="' + p1[0].toFixed(1) + '" y2="' + p1[1].toFixed(1) + '" stroke="var(--ink)"/><line x1="130" y1="211" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<text x="14" y="214">mecanismo</text><text x="14" y="228">de reloj</text>';
+    s += '<text x="14" y="244">El papel avanza hacia la izquierda.</text>';
+    $('barog').innerHTML = s;
+  }
+  function loopG(ts) {
+    var dt = lastG === null ? 0 : Math.min(0.1, (ts - lastG) / 1000); lastG = ts;
+    bt += dt; drawBarog();
+    rafG = rec ? requestAnimationFrame(loopG) : null;
+  }
+  $('recBtn').addEventListener('click', function () {
+    if (rec) { rec = false; this.textContent = '▶ Registrar'; return; }
+    if (reduce) { bt += 6; drawBarog(); return; }
+    rec = true; this.textContent = '⏸ Pausar'; lastG = null; if (!rafG) rafG = requestAnimationFrame(loopG);
+  });
+
+  /* casetas */
+  function drawCasetas() {
+    var s = '';
+    s += '<polygon points="0,170 0,128 90,118 180,98 270,64 360,48 360,170" fill="var(--grid)" stroke="var(--axis)"/>';
+    function caseta(x, y, h, lab) {
+      var t = '<rect x="' + x + '" y="' + (y - 22) + '" width="30" height="22" fill="var(--wood)" stroke="var(--ink2)" stroke-width="1.5"/><polygon points="' + (x - 3) + ',' + (y - 22) + ' ' + (x + 15) + ',' + (y - 33) + ' ' + (x + 33) + ',' + (y - 22) + '" fill="var(--wood2)" stroke="var(--ink2)" stroke-width="1.5"/>';
+      return t;
+    }
+    s += caseta(100, 116, 0);
+    s += caseta(230, 76, 0);
+    s += '<text x="115" y="136" text-anchor="middle" ' + HALO + ' style="fill:var(--ink);font-weight:700">2590 m</text><text x="115" y="152" text-anchor="middle" ' + HALO + '>742 hPa</text>';
+    s += '<text x="245" y="96" text-anchor="middle" ' + HALO + ' style="fill:var(--ink);font-weight:700">2690 m</text><text x="245" y="112" text-anchor="middle" ' + HALO + '>733 hPa</text>';
+    s += '<line x1="180" x2="180" y1="116" y2="76" stroke="var(--s2)" stroke-width="2" stroke-dasharray="4 3"/><line x1="115" x2="180" y1="116" y2="116" stroke="var(--axis)" stroke-dasharray="2 3"/><line x1="180" x2="245" y1="76" y2="76" stroke="var(--axis)" stroke-dasharray="2 3"/>';
+    s += '<text x="186" y="20" ' + HALO + '>+100 m: unos 9 hPa menos</text>';
+    $('casetas').innerHTML = s;
+  }
+
+  /* ejercicio */
+  var TW = 1.705, TS = 2.338, A = 0.000662, solved = false, bc1 = 0, bc2 = 0, bt1 = 0, bt2 = 0, rafE = null, lastE = null;
+  function hrAt(P) { return 100 * (TW - A * P * 5) / TS; }
+  function drawBars() {
+    var s = '', i, x0 = 10;
+    s += '<text x="10" y="16" style="fill:var(--ink);font-weight:700">Con la presión de la estación</text>';
+    s += '<rect x="' + x0 + '" y="22" width="' + (bc1 * 2.5).toFixed(1) + '" height="24" fill="var(--s1)"/>';
+    s += '<text x="' + (x0 + bc1 * 2.5 + 6).toFixed(1) + '" y="39" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + bc1.toFixed(1) + ' %</text>';
+    s += '<text x="10" y="76" style="fill:var(--ink);font-weight:700">Con 101.3 kPa (nivel del mar)</text>';
+    s += '<rect x="' + x0 + '" y="82" width="' + (bc2 * 2.5).toFixed(1) + '" height="24" fill="var(--s2)"/>';
+    s += '<text x="' + (x0 + bc2 * 2.5 + 6).toFixed(1) + '" y="99" ' + HALO + ' style="fill:var(--ink);font-weight:700">' + bc2.toFixed(1) + ' %</text>';
+    s += '<line x1="10" x2="260" y1="120" y2="120" stroke="var(--axis)"/>';
+    [0, 50, 100].forEach(function (v) { s += '<line x1="' + (10 + v * 2.5) + '" x2="' + (10 + v * 2.5) + '" y1="120" y2="125" stroke="var(--axis)"/><text x="' + (10 + v * 2.5) + '" y="140" text-anchor="middle">' + v + '</text>'; });
+    s += '<text x="266" y="124">HR (%)</text>';
+    $('bars').setAttribute('aria-label', 'Humedad relativa con la presión de la estación: ' + bt1.toFixed(1) + ' %. Con 101.3 kPa: ' + bt2.toFixed(1) + ' %.');
+    $('bars').innerHTML = s;
+  }
+  function calcE() {
+    var z = Number($('alt2').value), P = Pk(z), e = TW - A * P * 5;
+    bt1 = hrAt(P); bt2 = hrAt(101.3);
+    $('alt2V').textContent = z + ' m';
+    $('bV').textContent = 'A ' + z + ' m: P = ' + P.toFixed(1) + ' kPa, ea = ' + e.toFixed(3) + ' kPa y HR = ' + bt1.toFixed(1) + ' %. Con 101.3 kPa la HR sería ' + bt2.toFixed(1) + ' %. Diferencia: ' + (bt1 - bt2).toFixed(1) + ' puntos.';
+    if (reduce) { bc1 = bt1; bc2 = bt2; drawBars(); } else kickE();
+  }
+  function kickE() { if (!rafE) { lastE = null; rafE = requestAnimationFrame(loopE); } }
+  function loopE(ts) {
+    var dt = lastE === null ? 0.016 : Math.min(0.1, (ts - lastE) / 1000); lastE = ts;
+    var k = Math.min(1, dt * 8);
+    bc1 = Math.abs(bt1 - bc1) < 0.02 ? bt1 : bc1 + (bt1 - bc1) * k;
+    bc2 = Math.abs(bt2 - bc2) < 0.02 ? bt2 : bc2 + (bt2 - bc2) * k;
+    drawBars();
+    rafE = (bc1 !== bt1 || bc2 !== bt2) ? requestAnimationFrame(loopE) : null;
+  }
+  $('alt2').addEventListener('input', calcE);
+  function pass(raw, lo, hi) { var n = Number(raw); return raw !== '' && isFinite(n) && n >= lo && n <= hi; }
+  $('quiz').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r1 = $('q1').value.trim().replace(',', '.'), r2 = $('q2').value.trim().replace(',', '.'), con = document.querySelector('input[name=pres]:checked');
+    var o1 = pass(r1, 73.8, 74.6), o2 = pass(r2, 62, 63), o3 = !!con && con.value === 'b';
+    $('q1').className = o1 ? 'ok' : 'no'; $('q1').setAttribute('aria-invalid', o1 ? 'false' : 'true');
+    $('q2').className = o2 ? 'ok' : 'no'; $('q2').setAttribute('aria-invalid', o2 ? 'false' : 'true');
+    var h1 = 'Usa P = 101.3 · ((293 − 0.0065 · z) / 293)^5.26 con z = 2590 m.';
+    var h2 = 'Calcula ea = es(Tw) − A · P · (T − Tw) con la presión de la estación y luego HR = 100 · ea / es(T).';
+    var h3 = !con ? 'elige una opción. ' : (con.value === 'a' ? 'con 101.3 kPa la HR da 58.6 %, casi 4 puntos menos. ' : 'la constante psicrométrica es γ = A · P, así que sí depende de la presión. ');
+    $('feedback').textContent = (o1 ? '1: bien.' : '1: ' + (r1 === '' ? 'escribe el valor. ' : '') + h1) + ' ' + (o2 ? '2: bien.' : '2: ' + (r2 === '' ? 'escribe el valor. ' : '') + h2) + ' ' + (o3 ? '3: bien.' : '3: ' + h3);
+    var all = o1 && o2 && o3;
+    $('explain').hidden = !all; $('dyn').hidden = !all;
+    if (all && !solved) { calcE(); }
+    solved = all;
+  });
+  $('quiz').addEventListener('reset', function () {
+    $('feedback').textContent = ''; $('explain').hidden = true; $('dyn').hidden = true; solved = false;
+    ['q1', 'q2'].forEach(function (id) { $(id).className = ''; $(id).removeAttribute('aria-invalid'); });
+  });
+
+  zD = zT; drawBaro(); drawBarog(); drawCasetas(); readout();
+})();
+</script>
+</body>
+</html>
