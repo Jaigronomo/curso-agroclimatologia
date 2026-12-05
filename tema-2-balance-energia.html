@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 2 · Balance de energía global</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --sun: #d98a1c; --sw: #e0a11b; --lw: #d0553a; --lat: #2a78d6; --sen: #2f855a;
+  --sky-day: #dfeaf2; --atm: rgba(42,120,214,.10); --soil: #8a6a47; --plant: #4f8a3c;
+  --night1: #18233a; --night2: #2c3d5e; --plate: #f3f1ea; --plateline: #e3e0d4;
+  --warn: #b4441c; --ok: #2f855a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255,255,255,0.10);
+    --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+    --sky-day: #18222b; --atm: rgba(57,135,229,.16); --soil: #6b5236; --plant: #5f9d4a;
+    --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+    --warn: #f08a5d; --ok: #4cb07f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255,255,255,0.10);
+  --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+  --sky-day: #18222b; --atm: rgba(57,135,229,.16); --soil: #6b5236; --plant: #5f9d4a;
+  --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+  --warn: #f08a5d; --ok: #4cb07f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+sub, sup { line-height: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.15; margin: 72px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { font-size: 1.16rem; color: var(--ink2); max-width: 38em; }
+.sec-lead { color: var(--ink2); max-width: 44em; }
+.prose { max-width: 46em; }
+.src { font-size: .82rem; color: var(--muted); margin-top: 8px; max-width: 52em; }
+.unit { color: var(--ink2); }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+/* Navegación */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.themebtn { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+.themebtn:hover { background: var(--grid); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
+
+.hero { padding: 52px 0 6px; }
+.place { margin: 0 0 8px; color: var(--ink2); font-size: .95rem; }
+.question { border-left: 4px solid var(--sun); padding: 6px 0 6px 16px; margin: 22px 0 0; font-family: Georgia, serif; font-size: 1.2rem; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.btn { display: inline-block; font: inherit; font-size: .95rem; font-weight: 600; padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+.btn.sm { font-size: .85rem; padding: 6px 14px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Tablas */
+.tbl { border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; min-width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--grid); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; max-width: 100%; }
+
+/* Láminas */
+.plate { background: var(--plate); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 22px 0; background-image: linear-gradient(var(--plateline) 1px, transparent 1px), linear-gradient(90deg, var(--plateline) 1px, transparent 1px); background-size: 22px 22px; }
+.plate-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.plate-h .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; }
+.plate-h h3 { margin: 0; font-size: 1.15rem; }
+.plate p.how { color: var(--ink2); font-size: .95rem; margin-bottom: 12px; background: var(--surface); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.svgscroll { overflow-x: auto; }
+#m2svg { min-width: 640px; }
+#labsvg { min-width: 420px; }
+.plate svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.plate svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.panel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+.ctrls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.ctrl { margin-bottom: 14px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl label, .ctrl .lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .93rem; }
+.ctrl label output, .ctrl .lbl output { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); margin: 6px 0 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+.ctrls > p.hint { font-size: .88rem; color: var(--ink2); }
+.ctrl select { width: 100%; font: inherit; font-size: .93rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); margin-top: 6px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.card .k { font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.card .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .72rem; font-weight: 500; color: var(--ink2); }
+.badge { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .9rem; }
+.badge.hi { background: var(--warn); color: #fff; }
+.badge.mid { background: var(--sun); color: #1a1200; }
+.badge.lo { background: var(--ok); color: #fff; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+
+/* Ecuaciones */
+.eq { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+dl.vars { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .93rem; margin: 6px 0 12px; }
+dl.vars dt { font-family: "Cambria Math", Georgia, serif; font-weight: 700; }
+dl.vars dd { margin: 0; color: var(--ink2); }
+
+/* Tarjetas de agronomía */
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 16px; }
+.agro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.agro .num { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: .8rem; }
+.agro h3 { margin: 2px 0 8px; font-size: 1.12rem; }
+.agro p { font-size: .95rem; }
+
+/* Taller */
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.ex h3 { margin-top: 0; }
+.ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ans input[type=number] { font: inherit; width: 8.5em; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.fb { font-size: .92rem; font-weight: 600; }
+.fb.ok { color: var(--ok); } .fb.no { color: var(--warn); }
+details.sol { margin-top: 10px; border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--link); }
+details.sol ol, details.sol ul { padding-left: 1.3em; }
+.nights td.chk { text-align: center; }
+.nights input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--warn); }
+.nights .tmin { color: var(--muted); }
+.nights tr.hit td { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.note { font-size: .9rem; color: var(--ink2); border-left: 3px solid var(--axis); padding-left: 12px; margin: 12px 0; }
+footer { margin: 80px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); }
+footer p { max-width: 60em; }
+.next { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">← Inicio</a>
+      <a href="tema-1-radiacion-solar.html">Tema 1</a>
+      <a href="#ondas">Ondas</a>
+      <a href="#albedo">Albedo</a>
+      <a href="#cien">100 unidades</a>
+      <a href="#invernadero">Efecto invernadero</a>
+      <a href="#neta">Radiación neta</a>
+      <a href="#agronomia">Agronomía</a>
+      <a href="#taller">Taller</a>
+      <a href="instrumentos.html">Instrumentos</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button">Modo oscuro</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="place">Agroclimatología · Módulo 1 · Tema 2</p>
+  <h1>Balance de energía global</h1>
+  <p class="lead">En el Tema 1 calculaste cuánta radiación solar llega al cultivo. Aquí sigues esa energía: cuánta se refleja, cuánta devuelve el suelo hacia el cielo y cuánta queda para calentar, evaporar y hacer crecer.</p>
+  <p class="question">¿Por qué la Tierra no se congela, y por qué una noche despejada en la Sabana sí puede helar el cultivo?</p>
+  <div class="cta">
+    <a class="btn main" href="#noche">Ir a la noche en la Sabana ↓</a>
+    <a class="btn" href="#taller">Ver el taller</a>
+  </div>
+</header>
+
+<!-- 1. Ondas -->
+<section id="ondas">
+<h2>1. Onda corta y onda larga</h2>
+<div class="prose">
+<p>Todo cuerpo con temperatura emite radiación, y cuanto más caliente está, más emite y en ondas más cortas. Por eso el Sol entrega <strong>onda corta</strong> y la Tierra devuelve <strong>onda larga</strong>.</p>
+<p><strong>Cuánto emite un cuerpo:</strong> lo dice la ley de Stefan-Boltzmann. La emisión crece con la cuarta potencia de la temperatura absoluta: si la temperatura se duplica, la emisión se multiplica por 16.</p>
+<div class="eq">B = ε · σ · T<sup>4</sup></div>
+<dl class="vars">
+  <dt>B</dt><dd>Energía emitida, en W m<sup>−2</sup> (vatios por metro cuadrado: julios que salen cada segundo de cada metro cuadrado de superficie; un vatio es un julio por segundo).</dd>
+  <dt>ε</dt><dd>Emisividad, sin unidades: de 0 a 1. Las superficies naturales están entre 0.88 y 0.99.</dd>
+  <dt>σ</dt><dd>Constante de Stefan-Boltzmann: 5.67 × 10<sup>−8</sup> W m<sup>−2</sup> K<sup>−4</sup>.</dd>
+  <dt>T</dt><dd>Temperatura absoluta, en K (kelvin: la escala que empieza en el cero absoluto; K = °C + 273.15).</dd>
+</dl>
+<p><strong>Ejemplo:</strong> una superficie a 18.55 °C (291.7 K) con emisividad 0.95 emite 0.95 × 5.67 × 10<sup>−8</sup> × 291.7<sup>4</sup> = <strong>390 W m<sup>−2</sup></strong>.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th></th><th>Sol</th><th>Superficie de la Tierra y aire</th></tr></thead>
+  <tbody>
+    <tr><td>Temperatura que emite</td><td>Cerca de 6000 °C</td><td>200 a 300 K (−73 a 27 °C)</td></tr>
+    <tr><td>Máximo de su emisión</td><td>Cerca de 500 nm (nanómetros: milmillonésimas de metro), en la luz visible</td><td>Cerca de 10 µm (micrómetros: millonésimas de metro), en el infrarrojo térmico</td></tr>
+    <tr><td>Nombre</td><td>Onda corta: de 0.3 a 3 µm al llegar al suelo</td><td>Onda larga: de 4 a 100 µm</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Por qué importa:</strong> la atmósfera deja pasar casi toda la luz visible, pero el vapor de agua, el CO<sub>2</sub>, el ozono, el óxido nitroso y el metano absorben buena parte de la onda larga que sale del suelo. Las nubes y el aire húmedo devuelven más energía hacia el suelo, y por eso pueden mantener el balance positivo incluso de noche.</p>
+<p class="src">Fuentes: Lalić et al. (2018), p. 25-30 (ec. 2.3) y p. 32 (ejemplo de 390 W m<sup>−2</sup>, recalculado).</p>
+</div>
+</section>
+
+<!-- 2. Albedo -->
+<section id="albedo">
+<h2>2. Albedo: lo que se refleja de inmediato</h2>
+<div class="prose">
+<p>El albedo es la fracción de la radiación solar que una superficie refleja: 0.23 quiere decir que devuelve el 23 % y absorbe el resto. Cambia con el color, la humedad, la estructura y la cobertura del suelo.</p>
+<p><strong>Superficies oscuras y húmedas absorben más:</strong> un suelo recién arado, oscuro y húmedo tiene albedo bajo, porque la luz rebota varias veces entre los terrones antes de salir. En un cultivo influyen además la densidad, el arreglo de las hojas y el ángulo del Sol.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Cobertura</th><th class="n">Albedo</th><th>Fuente</th></tr></thead>
+  <tbody>
+    <tr><td>Agua</td><td class="n">menos de 0.08</td><td>Lalić, tabla 2.1</td></tr>
+    <tr><td>Bosque tropical</td><td class="n">0.13 a 0.15</td><td>Lalić, tabla 2.1; Goyal, tabla 6</td></tr>
+    <tr><td>Caña</td><td class="n">0.05 a 0.18</td><td>Goyal, tabla 6</td></tr>
+    <tr><td>Cultivos y pastos naturales</td><td class="n">0.20</td><td>Lalić, tabla 2.1</td></tr>
+    <tr><td>Pasto de referencia (FAO)</td><td class="n">0.23</td><td>FAO-56, ec. 38</td></tr>
+    <tr><td>Suelo arcilloso seco</td><td class="n">0.20 a 0.35</td><td>Goyal, tabla 6</td></tr>
+    <tr><td>Suelo arenoso seco</td><td class="n">0.25 a 0.45</td><td>Goyal, tabla 6</td></tr>
+    <tr><td>Desierto de arena seca</td><td class="n">0.37</td><td>Lalić, tabla 2.1</td></tr>
+    <tr><td>Nieve fresca</td><td class="n">0.80 a 0.85</td><td>Goyal, tabla 6</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Ejemplo:</strong> en Bogotá el 15 de abril, con medio día de sol, llegan R<sub>s</sub> = 18.7 MJ m<sup>−2</sup> día<sup>−1</sup> (megajulios por metro cuadrado en un día; un megajulio es un millón de julios). Ese valor sale del laboratorio del Tema 1.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Cobertura</th><th class="n">Albedo</th><th class="n">Absorbe (1 − albedo) × 18.7</th></tr></thead>
+  <tbody>
+    <tr><td>Bosque tropical</td><td class="n">0.13</td><td class="n">16.3 MJ m<sup>−2</sup> día<sup>−1</sup></td></tr>
+    <tr><td>Pasto de referencia</td><td class="n">0.23</td><td class="n">14.4 MJ m<sup>−2</sup> día<sup>−1</sup></td></tr>
+    <tr><td>Arena seca</td><td class="n">0.37</td><td class="n">11.8 MJ m<sup>−2</sup> día<sup>−1</sup></td></tr>
+  </tbody>
+</table></div>
+<p>Con la misma luz, el bosque se queda con 4.5 MJ más por metro cuadrado que la arena seca. Esa energía extra se va en calentar y en evaporar agua.</p>
+<p class="src">Fuentes: Lalić et al. (2018), p. 26 (tabla 2.1) y p. 30-31; Goyal y Ramírez, p. 41-42 (tabla 6, con Rosenberg 1974 y Giraldo 1989); Allen et al. (1998), FAO-56, cap. 3, ec. 38. Cálculos propios.</p>
+</div>
+</section>
+
+<!-- 3. Cien unidades -->
+<section id="cien">
+<h2>3. El presupuesto de 100 unidades</h2>
+<p class="sec-lead">Para ver el balance completo se pone en 100 unidades toda la radiación solar que llega al tope de la atmósfera. Ese 100 equivale en promedio a 342 W m<sup>−2</sup>: la constante solar (1367 W m<sup>−2</sup>) repartida sobre toda la esfera, de día y de noche, es una cuarta parte.</p>
+
+<div class="plate" id="m2">
+  <div class="plate-h"><span class="tag">Lámina 1</span><h3>¿A dónde va la energía del Sol?</h3></div>
+  <p class="how">Avanza por pasos. Cada flecha es un flujo, y su grosor es proporcional a las unidades. Toca o pasa el cursor sobre una flecha para ver qué es.</p>
+  <div class="steps" role="group" aria-label="Pasos">
+    <button class="btn sm" data-step="1" aria-pressed="true" type="button">1. Onda corta</button>
+    <button class="btn sm" data-step="2" aria-pressed="false" type="button">2. Onda larga</button>
+    <button class="btn sm" data-step="3" aria-pressed="false" type="button">3. Calor del suelo al aire</button>
+    <button class="btn sm" data-step="4" aria-pressed="false" type="button">4. ¿Cuadra?</button>
+  </div>
+  <div class="svgscroll"><svg id="m2svg" viewBox="0 0 800 470" role="img" aria-labelledby="m2title">
+    <title id="m2title">Flujos de energía entre el Sol, la atmósfera y la superficie, en unidades sobre 100</title>
+  </svg></div>
+  <p id="m2info" class="how" aria-live="polite" style="margin-top:10px">Paso 1. De cada 100 unidades de onda corta, 30 vuelven al espacio, 19 se quedan en la atmósfera y 51 llegan al suelo.</p>
+  <div id="m2table" hidden>
+    <div class="tscroll"><table class="tbl">
+      <thead><tr><th>Dónde</th><th class="n">Entra</th><th class="n">Sale</th></tr></thead>
+      <tbody>
+        <tr><td>Tope de la atmósfera</td><td class="n">100 del Sol</td><td class="n">30 reflejadas + 6 del suelo + 64 de la atmósfera = 100</td></tr>
+        <tr><td>Atmósfera</td><td class="n">19 + 111 + 23 + 7 = 160</td><td class="n">96 al suelo + 64 al espacio = 160</td></tr>
+        <tr><td>Superficie</td><td class="n">51 + 96 = 147</td><td class="n">117 + 23 + 7 = 147</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="src">Dibujo propio con los valores de Lalić et al. (2018), p. 31-33. Las sumas por capa son cálculo propio.</p>
+</div>
+
+<div class="prose">
+<p><strong>Lo que hay que notar:</strong> el suelo recibe 147 unidades, casi tres veces lo que le llega del Sol (51), porque la atmósfera le devuelve 96 en onda larga. Sin esa devolución el suelo se enfriaría mucho más. Al año, lo que entra al planeta y lo que sale debe ser igual; si no, la temperatura media cambiaría.</p>
+<p class="src">Fuente: Lalić et al. (2018), p. 31-33.</p>
+</div>
+</section>
+
+<!-- 4. Invernadero -->
+<section id="invernadero">
+<h2>4. Efecto invernadero y temperatura de equilibrio</h2>
+<div class="prose">
+<p>Sin gases que absorban onda larga, la superficie de la Tierra estaría cerca de −18 °C. Con ellos está cerca de 15 °C. Esa diferencia es el efecto invernadero natural.</p>
+<p><strong>Por qué −18 °C:</strong> el planeta absorbe 342 × (1 − 0.30) = 239 W m<sup>−2</sup> y, en equilibrio, debe emitir lo mismo. Con Stefan-Boltzmann, la temperatura que emite 239 W m<sup>−2</sup> es 255 K, o sea −18.2 °C.</p>
+<p><strong>El nombre engaña:</strong> un invernadero de plástico o vidrio se calienta sobre todo porque sus paredes no dejan escapar el aire caliente, no por el mismo mecanismo. En la atmósfera el calentamiento viene de que los gases absorben onda larga y la devuelven al suelo.</p>
+<p class="src">Fuentes: Lalić et al. (2018), p. 26, 30 (nota 2), 31 y 33. La temperatura de equilibrio es cálculo propio con la ec. 2.3 de Lalić.</p>
+</div>
+
+<div class="plate" id="m1">
+  <div class="plate-h"><span class="tag">Lámina 2</span><h3>Termómetro del planeta</h3></div>
+  <p class="how">Mueve los gases: la capa empieza a atrapar la onda larga del suelo y a devolverle una parte, y el termómetro sube. Después cambia el albedo: más nubes o más hielo reflejan más luz y enfrían. Los números están en W m<sup>−2</sup>.</p>
+  <div class="panel">
+    <svg id="m1svg" viewBox="0 0 640 360" role="img" aria-label="Esquema de una capa de gases: la luz absorbida, la onda larga que emite el suelo, la que escapa y la que la capa devuelve, con un termómetro de la superficie"></svg>
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="m1f">Gases que atrapan onda larga <output id="m1fo"></output></label>
+        <input id="m1f" type="range" min="0" max="1" step="0.01" value="0">
+        <p class="hint">Fracción de la onda larga del suelo que absorbe la atmósfera (0 = sin gases, 1 = la absorbe toda).</p>
+      </div>
+      <div class="ctrl">
+        <label for="m1a">Albedo del planeta <output id="m1ao"></output></label>
+        <input id="m1a" type="range" min="0.20" max="0.40" step="0.01" value="0.30">
+        <p class="hint">El valor actual es cerca de 0.30.</p>
+      </div>
+      <div class="readout">
+        <div class="card"><div class="k">Absorbe el planeta</div><div class="v" id="m1abs"></div></div>
+        <div class="card"><div class="k">Temperatura de la superficie</div><div class="v" id="m1t"></div></div>
+      </div>
+      <p class="hint" id="m1msg" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <p class="src">Modelo simplificado de una capa, cálculo propio: T<sub>e</sub> = [342 (1 − albedo) / σ]<sup>1/4</sup> y T<sub>superficie</sub> = T<sub>e</sub> · [2 / (2 − f)]<sup>1/4</sup>. Con f = 0.78 da unos 15 °C. Sirve para ver la tendencia, no para predecir el clima. Datos de entrada de Lalić et al. (2018), p. 26, 31 y 32.</p>
+</div>
+</section>
+
+<!-- 5. Radiación neta -->
+<section id="neta">
+<h2>5. Del planeta al lote: la radiación neta</h2>
+<div class="prose">
+<p>La radiación neta (R<sub>n</sub>) es la energía que le queda a la superficie del cultivo después de restar lo que refleja y lo que pierde en onda larga. Es la energía disponible para calentar el suelo y el aire y para evaporar agua, y el Tema 3 la reparte entre esos destinos.</p>
+<div class="eq">R<sub>n</sub> = (1 − α) · R<sub>s</sub> − R<sub>nl</sub></div>
+<dl class="vars">
+  <dt>R<sub>s</sub></dt><dd>Radiación solar global que llega al cultivo (Tema 1), en MJ m<sup>−2</sup> día<sup>−1</sup>.</dd>
+  <dt>α</dt><dd>Albedo. Para el pasto de referencia es 0.23.</dd>
+  <dt>R<sub>nl</sub></dt><dd>Pérdida neta de onda larga: lo que emite la superficie menos lo que le devuelve el cielo.</dd>
+</dl>
+<p><strong>Cómo se estima la pérdida de onda larga:</strong> se parte de Stefan-Boltzmann y se corrige por la humedad del aire y por las nubes, porque ambas devuelven energía al suelo.</p>
+<div class="eq">R<sub>nl</sub> = σ · [(T<sub>máx,K</sub><sup>4</sup> + T<sub>mín,K</sub><sup>4</sup>) / 2] · (0.34 − 0.14 √e<sub>a</sub>) · (1.35 R<sub>s</sub>/R<sub>so</sub> − 0.35)</div>
+<dl class="vars">
+  <dt>σ</dt><dd>4.903 × 10<sup>−9</sup> MJ K<sup>−4</sup> m<sup>−2</sup> día<sup>−1</sup> (la misma constante, expresada por día).</dd>
+  <dt>T<sub>K</sub></dt><dd>Temperaturas máxima y mínima del aire en kelvin (°C + 273.16).</dd>
+  <dt>e<sub>a</sub></dt><dd>Presión real de vapor del aire, en kPa (kilopascales: mil pascales; la presión atmosférica al nivel del mar es 101.3 kPa). Más vapor, menor pérdida.</dd>
+  <dt>R<sub>s</sub>/R<sub>so</sub></dt><dd>Qué tan despejado estuvo el día: 1 es cielo despejado (R<sub>so</sub>, Tema 1) y cerca de 0.3 es cielo cubierto. Más nubes, menor pérdida.</dd>
+</dl>
+<p><strong>De energía a agua:</strong> 1 MJ m<sup>−2</sup> día<sup>−1</sup> evapora 0.408 mm día<sup>−1</sup> (milímetros de lámina de agua por día; 1 mm equivale a 1 litro por metro cuadrado).</p>
+<p class="src">Fuentes: Allen et al. (1998), FAO-56, cap. 3, ec. 38, 39 y 40 (verificadas con sus ejemplos 11 y 12); Goyal y Ramírez, p. 52-55 (ec. 13, 23, 29b y 30: el mismo balance con otra calibración). El agua y la energía: Lalić et al. (2018), p. 35.</p>
+</div>
+
+<div class="plate" id="noche">
+  <div class="plate-h"><span class="tag">Lámina 3</span><h3>Noche en la Sabana</h3></div>
+  <p class="how">Un lote de papa a las 9 de la noche, con el aire a 5 °C. De noche no hay sol: el balance depende solo de la onda larga. Mueve la nubosidad y mira cuánto se queda el suelo sin que el cielo se lo devuelva.</p>
+  <div class="panel">
+    <svg id="m3svg" viewBox="0 0 560 380" role="img" aria-label="Lote de papa de noche: onda larga que emite el lote, la que devuelve el cielo y la pérdida neta"></svg>
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="m3c">Cielo <output id="m3co"></output></label>
+        <input id="m3c" type="range" min="0.3" max="1" step="0.01" value="1">
+        <p class="hint">Se mide con R<sub>s</sub>/R<sub>so</sub> de 2 a 3 horas antes del ocaso: 0.3 es cubierto y 1 es despejado.</p>
+      </div>
+      <div class="ctrl">
+        <label for="m3h">Humedad relativa del aire <output id="m3ho"></output></label>
+        <input id="m3h" type="range" min="40" max="100" step="1" value="60">
+      </div>
+      <div class="ctrl">
+        <span class="lbl">Viento</span>
+        <div class="steps" style="margin:6px 0 0" role="group" aria-label="Viento">
+          <button class="btn sm" id="m3calm" aria-pressed="true" type="button">Calma</button>
+          <button class="btn sm" id="m3wind" aria-pressed="false" type="button">Viento moderado</button>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="card"><div class="k">Pérdida neta de onda larga</div><div class="v"><span id="m3net"></span> <small>W m<sup>−2</sup></small></div></div>
+        <div class="card"><div class="k">En 10 h de noche</div><div class="v"><span id="m3mj"></span> <small>MJ m<sup>−2</sup></small></div></div>
+      </div>
+      <p style="margin:12px 0 4px"><span class="badge" id="m3risk"></span></p>
+      <p class="hint" id="m3why"></p>
+    </div>
+  </div>
+  <p class="src">Pérdida neta: FAO-56, ec. 39 en su versión horaria (σ = 2.043 × 10<sup>−10</sup> MJ K<sup>−4</sup> m<sup>−2</sup> h<sup>−1</sup>; de noche se usa el R<sub>s</sub>/R<sub>so</sub> de la tarde, y 0.3 supone cielo cubierto), cap. 3 y 4; presión de vapor con la ec. 11. La flecha que sube es σT<sup>4</sup> del aire a 5 °C y la que baja es la diferencia: cálculo propio. Factores de la helada y tipo de helada: Goyal y Ramírez, p. 67-68. La señal de riesgo cuenta esos factores con umbrales elegidos para la animación; no es un pronóstico.</p>
+</div>
+
+<div class="plate" id="lab">
+  <div class="plate-h"><span class="tag">Lámina 4</span><h3>Laboratorio: radiación neta de un día</h3></div>
+  <p class="how">Facatativá (2586 m), 15 de abril. Del Tema 1: R<sub>a</sub> = 37.47 y R<sub>so</sub> = 30.04 MJ m<sup>−2</sup> día<sup>−1</sup>. Cambia la cobertura, el sol y las temperaturas, y mira cómo se reparte R<sub>s</sub>.</p>
+  <div class="panel">
+    <div>
+      <div class="svgscroll"><svg id="labsvg" viewBox="0 0 560 270" role="img" aria-label="Cascada: radiación que llega, menos la reflejada, menos la pérdida de onda larga, igual a la radiación neta"></svg></div>
+      <div class="readout">
+        <div class="card"><div class="k">R<sub>s</sub> que llega</div><div class="v" id="lRs"></div></div>
+        <div class="card"><div class="k">Reflejada (α R<sub>s</sub>)</div><div class="v" id="lRef"></div></div>
+        <div class="card"><div class="k">Pérdida de onda larga R<sub>nl</sub></div><div class="v" id="lRnl"></div></div>
+        <div class="card"><div class="k">Radiación neta R<sub>n</sub></div><div class="v" id="lRn"></div></div>
+        <div class="card"><div class="k">R<sub>n</sub> como agua</div><div class="v" id="lmm"></div></div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="lcov">Cobertura</label>
+        <select id="lcov">
+          <option value="0.13">Bosque tropical (0.13)</option>
+          <option value="0.20">Cultivo o pasto natural (0.20)</option>
+          <option value="0.23" selected>Pasto de referencia (0.23)</option>
+          <option value="0.28">Suelo arcilloso seco (0.28, mitad del rango)</option>
+          <option value="0.35">Suelo arenoso seco (0.35, mitad del rango)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="lnN">Brillo solar n/N <output id="lnNo"></output></label>
+        <input id="lnN" type="range" min="0" max="1" step="0.01" value="0.5">
+        <p class="hint">Fracción de horas de sol (Tema 1). R<sub>s</sub> = (0.25 + 0.50 n/N) R<sub>a</sub>.</p>
+      </div>
+      <div class="ctrl">
+        <label for="ltx">Temperatura máxima <output id="ltxo"></output></label>
+        <input id="ltx" type="range" min="12" max="26" step="0.5" value="19">
+      </div>
+      <div class="ctrl">
+        <label for="ltn">Temperatura mínima <output id="ltno"></output></label>
+        <input id="ltn" type="range" min="-2" max="12" step="0.5" value="6">
+        <p class="hint">La presión de vapor se estima con la mínima (e<sub>a</sub> ≈ e°(T<sub>mín</sub>), FAO-56 ec. 48): <span id="lea"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Ecuaciones: FAO-56, cap. 3, ec. 11, 35, 38, 39, 40 y 48. Albedos: Lalić et al. (2018), tabla 2.1; Goyal y Ramírez, tabla 6; FAO-56. Temperaturas de partida inventadas para practicar.</p>
+</div>
+</section>
+
+<!-- 6. Agronomía -->
+<section id="agronomia">
+<h2>6. ¿Por qué importa en agronomía?</h2>
+<div class="grid2">
+  <article class="agro"><div class="num">01</div><h3>Explica las heladas de la Sabana</h3>
+    <p>En Colombia son más comunes las heladas por radiación: de noche el balance de onda larga se vuelve negativo y el suelo y las plantas pierden calor rápido. Pasan con cielo despejado, poca humedad, sin viento y tarde fría, en los altiplanos de Cundinamarca, Boyacá y Nariño, sobre todo de mediados de diciembre a marzo y, con menos frecuencia, en julio y agosto.</p>
+    <p class="src">Goyal y Ramírez, p. 66-67.</p></article>
+  <article class="agro"><div class="num">02</div><h3>Distingue la helada blanca de la negra</h3>
+    <p>Con aire húmedo se forma escarcha sobre las hojas (helada blanca) y el cultivo se recupera con más facilidad. Con aire seco no se forma rocío y se congela el agua dentro de los tejidos (helada negra), que es la más dañina. Por eso la humedad de la tarde es un dato clave.</p>
+    <p class="src">Goyal y Ramírez, p. 67-68.</p></article>
+  <article class="agro"><div class="num">03</div><h3>Orienta la protección</h3>
+    <p>Las medidas buscan que el balance de radiación no se vuelva negativo: cubiertas sobre el cultivo, humos o nieblas artificiales (que pueden subir la temperatura de 2 a 3 °C en terreno plano), riego, ventiladores que mezclan el aire frío del suelo con el aire más tibio de arriba, y calentadores. La mejor herramienta es tener registros históricos de heladas para planear la siembra.</p>
+    <p class="src">Goyal y Ramírez, p. 69.</p></article>
+  <article class="agro"><div class="num">04</div><h3>Muestra que la cobertura cambia la energía del lote</h3>
+    <p>Un suelo desnudo y claro refleja más que un cultivo o un bosque, y las plantas cambian su albedo a medida que crecen. La radiación neta es además la entrada principal para calcular cuánta agua usa un cultivo, que se verá en el Tema 7 con FAO Penman-Monteith.</p>
+    <p class="src">Lalić et al. (2018), p. 30-31 y 38; Goyal y Ramírez, p. 42; FAO-56, cap. 4.</p></article>
+</div>
+<p class="note">Las hondonadas acumulan el aire frío que baja de las laderas, y por eso tienen más riesgo de helada (Goyal y Ramírez, p. 68). Este balance no explica las heladas por advección, que llegan con una masa de aire frío.</p>
+</section>
+
+<!-- 7. Taller -->
+<section id="taller">
+<h2>Taller práctico</h2>
+<p class="sec-lead">Resuelve con calculadora y comprueba después en las láminas. Usa 4 decimales en los pasos intermedios. Todos los datos de clima de este taller son inventados para practicar.</p>
+
+<div class="ex">
+  <h3>Ejemplo resuelto: radiación neta en Facatativá</h3>
+  <p><strong>Enunciado.</strong> Facatativá, 15 de abril, pasto de referencia (α = 0.23). R<sub>a</sub> = 37.47 y R<sub>so</sub> = 30.04 MJ m<sup>−2</sup> día<sup>−1</sup> (Tema 1). El heliógrafo marcó n/N = 0.5, la máxima fue 19 °C y la mínima 6 °C. Calcula R<sub>n</sub> y su equivalente en agua.</p>
+  <ol>
+    <li><strong>Radiación solar:</strong> R<sub>s</sub> = (0.25 + 0.50 × 0.5) × 37.47 = 18.735 MJ m<sup>−2</sup> día<sup>−1</sup>.</li>
+    <li><strong>Neta de onda corta:</strong> R<sub>ns</sub> = (1 − 0.23) × 18.735 = 14.426.</li>
+    <li><strong>Presión de vapor:</strong> e<sub>a</sub> ≈ e°(6 °C) = 0.6108 exp[17.27 × 6 / (6 + 237.3)] = 0.9351 kPa; √0.9351 = 0.9670; 0.34 − 0.14 × 0.9670 = 0.2046.</li>
+    <li><strong>Nubosidad:</strong> R<sub>s</sub>/R<sub>so</sub> = 18.735 / 30.04 = 0.6237; 1.35 × 0.6237 − 0.35 = 0.4920.</li>
+    <li><strong>Emisión:</strong> σ T<sub>máx,K</sub><sup>4</sup> = 4.903 × 10<sup>−9</sup> × 292.16<sup>4</sup> = 35.72; σ T<sub>mín,K</sub><sup>4</sup> = 4.903 × 10<sup>−9</sup> × 279.16<sup>4</sup> = 29.78; promedio = 32.75.</li>
+    <li><strong>Pérdida de onda larga:</strong> R<sub>nl</sub> = 32.75 × 0.2046 × 0.4920 = 3.30 MJ m<sup>−2</sup> día<sup>−1</sup>.</li>
+    <li><strong>Radiación neta:</strong> R<sub>n</sub> = 14.43 − 3.30 = <strong>11.13 MJ m<sup>−2</sup> día<sup>−1</sup></strong>, o sea 0.408 × 11.13 = <strong>4.5 mm día<sup>−1</sup></strong>.</li>
+  </ol>
+  <p><strong>Lectura:</strong> de los 18.7 MJ que llegaron, el pasto se quedó con 11.1 (el 59 %). El resto se reflejó (4.3) o se perdió en onda larga (3.3).</p>
+  <button class="btn sm" type="button" id="loadEx">Cargar en el laboratorio ↑</button>
+</div>
+
+<div class="ex">
+  <h3>Ejercicio 1. Un planeta más brillante</h3>
+  <p>Con el modelo de la Lámina 2 sin gases (f = 0), calcula la temperatura de equilibrio si el albedo del planeta subiera de 0.30 a 0.35, por ejemplo por más nubes o hielo. Usa 342 W m<sup>−2</sup> y σ = 5.67 × 10<sup>−8</sup> W m<sup>−2</sup> K<sup>−4</sup>. Da el resultado en °C.</p>
+  <div class="ans"><input type="number" step="0.1" id="e1" aria-label="Temperatura en grados Celsius"> <span>°C</span> <button class="btn sm" type="button" data-check="e1">Verificar</button> <span class="fb" id="e1fb" aria-live="polite"></span></div>
+  <details class="sol"><summary>Ver cómo se resuelve</summary>
+    <ol>
+      <li>Absorbe: 342 × (1 − 0.35) = 222.3 W m<sup>−2</sup>.</li>
+      <li>T = (222.3 / 5.67 × 10<sup>−8</sup>)<sup>1/4</sup> = 250.2 K.</li>
+      <li>250.2 − 273.15 = <strong>−22.9 °C</strong>, unos 4.7 °C menos que con 0.30 (−18.2 °C).</li>
+    </ol>
+    <p>Qué no se puede concluir: el modelo no tiene océanos, vientos ni nubes que cambien con la temperatura, así que muestra la dirección del cambio, no su tamaño real.</p>
+  </details>
+</div>
+
+<div class="ex">
+  <h3>Ejercicio 2. Misma luz, distinta cobertura</h3>
+  <p>El mismo día del ejemplo (R<sub>s</sub> = 18.735 MJ m<sup>−2</sup> día<sup>−1</sup>) calcula la radiación neta de onda corta R<sub>ns</sub> de un bosque tropical (α = 0.13) y de un suelo arenoso seco (α = 0.35).</p>
+  <div class="ans"><label for="e2a">Bosque</label><input type="number" step="0.01" id="e2a"> <span>MJ m<sup>−2</sup> día<sup>−1</sup></span></div>
+  <div class="ans"><label for="e2b">Arena seca</label><input type="number" step="0.01" id="e2b"> <span>MJ m<sup>−2</sup> día<sup>−1</sup></span> <button class="btn sm" type="button" data-check="e2">Verificar</button> <span class="fb" id="e2fb" aria-live="polite"></span></div>
+  <details class="sol"><summary>Ver cómo se resuelve</summary>
+    <ol>
+      <li>Bosque: (1 − 0.13) × 18.735 = <strong>16.30</strong>.</li>
+      <li>Arena seca: (1 − 0.35) × 18.735 = <strong>12.18</strong>.</li>
+      <li>Diferencia: 4.12 MJ m<sup>−2</sup> día<sup>−1</sup>, que equivalen a 0.408 × 4.12 = 1.7 mm día<sup>−1</sup> de agua que podría evaporar el bosque y la arena no.</li>
+    </ol>
+    <p>Qué no se puede concluir: con R<sub>ns</sub> no sabes cuánta agua se evapora de verdad. La arena seca no tiene agua que evaporar, y la R<sub>nl</sub> también cambia con la cobertura.</p>
+  </details>
+</div>
+
+<div class="ex" id="ej3">
+  <h3>Ejercicio 3. ¿Esta noche hiela? Siete tardes en un lote de papa</h3>
+  <p>Eres el agrónomo de una finca de papa en la Sabana. Cada tarde, a las 6 p. m., recibes los datos de la estación. Si activas el plan contra heladas (riego y cubiertas listas), gastas agua y mano de obra; si no lo activas y hiela, pierdes follaje. La última columna es la pérdida neta de onda larga al anochecer, calculada como en la Lámina 3.</p>
+  <div class="tscroll"><table class="tbl nights">
+    <thead><tr><th>Tarde</th><th class="n">Cielo (R<sub>s</sub>/R<sub>so</sub>)</th><th class="n">Humedad relativa</th><th>Viento</th><th class="n">Aire a las 6 p. m.</th><th class="n">Pérdida neta (W m<sup>−2</sup>)</th><th>¿Activas?</th><th class="n tmin">Mínima de la noche (garita, 2 m)</th></tr></thead>
+    <tbody id="nightsBody"></tbody>
+  </table></div>
+  <div class="ans"><button class="btn sm" type="button" id="e3btn">Comprobar y ver las mínimas</button> <span class="fb" id="e3fb" aria-live="polite"></span></div>
+  <p>Después responde: en las noches que marcaste, ¿la helada sería blanca o negra?</p>
+  <details class="sol"><summary>Ver cómo se resuelve</summary>
+    <ul>
+      <li><strong>Activar: tardes 1, 3 y 6.</strong> Cielo casi despejado (0.85 a 0.95), calma y pérdida neta cercana o mayor a 57 W m<sup>−2</sup>. Las tres terminaron con mínimas de 1 °C o menos en la garita.</li>
+      <li><strong>Tarde 4:</strong> cielo despejado y aire seco (pérdida de 70 W m<sup>−2</sup>), pero el viento mezcló el aire frío del suelo con el de arriba y la mínima quedó en 4 °C. Era una noche para vigilar, no necesariamente para activar todo.</li>
+      <li><strong>Tardes 2, 5 y 7:</strong> nubes (0.35 a 0.5) que devuelven onda larga; la pérdida no pasa de 24 W m<sup>−2</sup>.</li>
+      <li><strong>Blanca o negra:</strong> la 3 tenía 92 % de humedad, así que lo esperable es escarcha (blanca). La 1 y la 6, con 50 a 55 %, eran candidatas a helada negra, la más dañina: eran las prioritarias.</li>
+    </ul>
+    <p><strong>Qué no se puede concluir con estos datos:</strong> la garita mide a 2 m, y el aire junto al suelo se enfría más, así que la tarde 1 (0.5 °C) pudo helar a la altura del follaje aunque la garita no marcara 0 °C. Siete noches no dicen con qué frecuencia hiela en la finca; para eso se necesitan años de registros. Tampoco sabes si el lote está en una hondonada, ni si llegó una masa de aire frío (helada por advección), que este balance no explica.</p>
+    <p class="src">Criterios: Goyal y Ramírez, p. 66-69. Pérdida neta: FAO-56, ec. 39 horaria, cálculo propio. Datos inventados para practicar.</p>
+  </details>
+</div>
+
+<div class="next">
+  <p style="margin:0"><strong>Hacia el Tema 3.</strong> Ya sabes cuánta energía le queda al cultivo (R<sub>n</sub>). El Tema 3 la reparte entre calentar el suelo, calentar el aire y evaporar agua.</p>
+</div>
+</section>
+
+<footer>
+  <p><strong>Fuentes.</strong> Lalić, B., Eitzinger, J., Dalla Marta, A., Orlandini, S., Firanj Sremac, A. y Pacher, B. (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press, cap. 2, p. 25-40. Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc, p. 41-42 (tabla 6), 52-55 y 66-69. Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Crop evapotranspiration.</em> FAO Irrigation and Drainage Paper 56, cap. 3 (ec. 11, 35, 37, 38, 39, 40 y 48; ejemplos 11 y 12) y cap. 4 (paso horario); <a href="https://www.fao.org/4/x0490e/x0490e07.htm">en línea</a>.</p>
+  <p>Todos los dibujos son propios. Los modelos son simplificados con fines didácticos. Material de apoyo para el curso de Agroclimatología.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- Tema claro / oscuro ----------
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ btn.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+  try { var saved = localStorage.getItem('tema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch(e){} label(); });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function fmt(x, d){ return x.toFixed(d).replace('-', '−'); }
+  var SIG = 5.67e-8;
+  function e0(T){ return 0.6108 * Math.exp(17.27 * T / (T + 237.3)); }
+
+  // ---------- Utilidades de dibujo ----------
+  // Cinta de flujo: trazo grueso (ancho proporcional) que termina en punta.
+  function ribbon(g, d, w, color, head, round){
+    if (w < 0.4) return;
+    el('path', {d:d, fill:'none', stroke:color, 'stroke-width':w, 'stroke-linecap': round ? 'round' : 'butt', 'stroke-linejoin':'round'}, g);
+    if (head){ var x = head[0], y = head[1], dir = head[2], hw = w/2 + 6, hl = Math.min(16, 8 + w*0.25);
+      el('polygon', {points:(x-hw)+','+y+' '+(x+hw)+','+y+' '+x+','+(y+dir*hl), fill:color}, g); }
+  }
+  var SUBC = 'var(--ink2)';
+  function pill(g, x, y, txt, color, sub, side){
+    var w = 12 + txt.length*8.2;
+    el('rect', {x:x-w/2, y:y-11, width:w, height:22, rx:11, fill:'var(--surface)', stroke:color, 'stroke-width':1.5}, g);
+    el('text', {x:x, y:y+5, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'var(--ink)'}, g, txt);
+    if (sub){ var left = side === 'l'; el('text', {x: left ? x-w/2-6 : x+w/2+6, y:y+4.5, 'text-anchor': left ? 'end' : 'start', 'font-size':12, fill:SUBC}, g, sub); }
+  }
+  function cloud(g, cx, cy, s, fill, op){
+    var c = el('g', {opacity: op == null ? 1 : op}, g);
+    el('ellipse', {cx:cx, cy:cy+6*s, rx:34*s, ry:11*s, fill:fill}, c);
+    el('circle', {cx:cx-12*s, cy:cy, r:12*s, fill:fill}, c);
+    el('circle', {cx:cx+8*s, cy:cy-4*s, r:16*s, fill:fill}, c);
+    return c;
+  }
+  function crop(g, x, y, color){
+    el('line', {x1:x, y1:y, x2:x, y2:y-18, stroke:color, 'stroke-width':2.5, 'stroke-linecap':'round'}, g);
+    el('ellipse', {cx:x-6, cy:y-12, rx:6, ry:3.2, fill:color, transform:'rotate(-30 '+(x-6)+' '+(y-12)+')'}, g);
+    el('ellipse', {cx:x+6, cy:y-16, rx:6, ry:3.2, fill:color, transform:'rotate(30 '+(x+6)+' '+(y-16)+')'}, g);
+    el('circle', {cx:x, cy:y-20, r:3.2, fill:color}, g);
+  }
+  function wave(g, x, y, len, amp, period, color){
+    var d = 'M'+x+' '+y; for (var t=0; t<=len; t+=2) d += ' L'+(x+t)+' '+(y - amp*Math.sin(2*Math.PI*t/period)).toFixed(1);
+    el('path', {d:d, fill:'none', stroke:color, 'stroke-width':2}, g);
+  }
+
+  // ---------- Lámina 1: 100 unidades ----------
+  (function(){
+    var svg = document.getElementById('m2svg'), K = 0.5;
+    var SW = 'var(--sw)', LW = 'var(--lw)', LAT = 'var(--lat)', SEN = 'var(--sen)';
+    el('rect', {x:0, y:0, width:800, height:470, fill:'var(--surface)'}, svg);
+    el('rect', {x:0, y:84, width:800, height:176, fill:'var(--atm)'}, svg);
+    el('rect', {x:0, y:400, width:800, height:70, fill:'var(--soil)'}, svg);
+    for (var i=0;i<16;i++) crop(svg, 24 + i*50, 400, 'var(--plant)');
+    el('text', {x:788, y:28, 'text-anchor':'end', 'font-size':12, 'letter-spacing':'.08em', fill:'var(--muted)'}, svg, 'ESPACIO');
+    el('text', {x:788, y:104, 'text-anchor':'end', 'font-size':12, 'letter-spacing':'.08em', fill:'var(--muted)'}, svg, 'ATMÓSFERA');
+    el('text', {x:788, y:452, 'text-anchor':'end', 'font-size':12, 'letter-spacing':'.08em', fill:'#fff'}, svg, 'SUPERFICIE');
+    // títulos de bloque con su onda
+    var tg = el('g', {}, svg);
+    el('text', {x:40, y:440, 'font-size':13, 'font-weight':700, fill:'#fff'}, tg, 'Onda corta');
+    wave(tg, 120, 436, 40, 3.5, 6, '#fff');
+    el('text', {x:390, y:440, 'font-size':13, 'font-weight':700, fill:'#fff'}, tg, 'Onda larga');
+    wave(tg, 470, 436, 40, 3.5, 20, '#fff');
+    el('text', {x:640, y:440, 'font-size':13, 'font-weight':700, fill:'#fff'}, tg, 'Calor');
+    // Sol
+    var sun = el('g', {}, svg);
+    for (var r=0;r<8;r++){ var a = r*Math.PI/4; el('line', {x1:139+Math.cos(a)*20, y1:28+Math.sin(a)*20, x2:139+Math.cos(a)*26, y2:28+Math.sin(a)*26, stroke:'var(--sun)', 'stroke-width':2.5, 'stroke-linecap':'round'}, sun); }
+    el('circle', {cx:139, cy:28, r:15, fill:'var(--sun)'}, sun);
+    var groups = {1:[],2:[],3:[]}, info = document.getElementById('m2info');
+    function grp(step, desc){
+      var g = el('g', {tabindex:0, role:'button', 'aria-label':desc, style:'cursor:pointer'}, svg);
+      function show(){ info.textContent = desc; }
+      g.addEventListener('mouseenter', show); g.addEventListener('click', show); g.addEventListener('focus', show);
+      groups[step].push(g); return g;
+    }
+    // nube que refleja
+    var cl = grp(1, 'Las nubes reflejan 20 unidades hacia el espacio.');
+    cloud(cl, 186, 176, 1.15, 'var(--axis)');
+    el('text', {x:186, y:186, 'text-anchor':'middle', 'font-size':12, 'font-weight':600, fill:'var(--ink)'}, cl, 'nubes');
+    // Onda corta (de izquierda a derecha: suelo, atmósfera, dispersión, nubes)
+    var g;
+    g = grp(1, 'Llegan 100 unidades de radiación solar al tope de la atmósfera (en promedio 342 W m⁻²).');
+    ribbon(g, 'M139 46 V112', 100*K, SW); pill(g, 139, 72, '100', SW);
+    g = grp(1, '20 unidades las reflejan las nubes hacia el espacio.');
+    ribbon(g, 'M158 111 V140 C158 168 212 168 212 140 V36', 20*K, SW, [212,36,-1]); pill(g, 212, 70, '20', SW);
+    g = grp(1, '6 unidades vuelven al espacio por dispersión en el aire.');
+    ribbon(g, 'M151.5 111 V205 C151.5 240 252 240 252 205 V36', 6*K, SW, [252,36,-1]); pill(g, 252, 112, '6', SW, 'aire');
+    g = grp(1, 'La atmósfera absorbe 19 unidades de onda corta (vapor de agua, ozono, nubes).');
+    ribbon(g, 'M145.25 111 V214', 19*K, SW, null, true); pill(g, 145.25, 198, '19', SW);
+    el('text', {x:152, y:266, 'font-size':12, fill:SUBC}, g, '19 se quedan en el aire');
+    g = grp(1, '51 unidades llegan a la superficie: 28 como radiación directa y 23 como difusa.');
+    ribbon(g, 'M127.75 111 V386', 51*K, SW, [127.75,386,1]); pill(g, 127.75, 330, '51', SW, 'llegan al suelo');
+    g = grp(1, '4 de esas 51 las refleja la superficie (su albedo).');
+    ribbon(g, 'M300 400 V36', 4*K, SW, [300,36,-1]); pill(g, 300, 360, '4', SW, 'refleja');
+    // Onda larga
+    g = grp(2, 'La superficie emite 117 unidades de onda larga: más de lo que le llega del Sol, porque también recibe de la atmósfera. La atmósfera absorbe 111.');
+    ribbon(g, 'M420 400 V268', 117*K, LW); ribbon(g, 'M418.5 270 V200', 111*K, LW, null, true);
+    pill(g, 420, 340, '117', LW, 'emite', 'l'); pill(g, 418.5, 214, '111', LW, 'absorben', 'l');
+    g = grp(2, 'Solo 6 unidades escapan directo al espacio por la ventana atmosférica.');
+    ribbon(g, 'M447.75 270 V36', 6*K, LW, [447.75,36,-1]); pill(g, 447.75, 120, '6', LW, 'ventana', 'l');
+    g = grp(2, 'La atmósfera devuelve 96 unidades de onda larga a la superficie. Este es el efecto invernadero.');
+    ribbon(g, 'M530 150 V386', 96*K, LW, [530,386,1]); pill(g, 530, 300, '96', LW, 'devuelve');
+    g = grp(2, 'La atmósfera emite 64 unidades al espacio.');
+    ribbon(g, 'M600 112 V36', 64*K, LW, [600,36,-1]); pill(g, 600, 60, '64', LW);
+    // Calor
+    var cl2 = grp(3, 'El vapor se condensa en las nubes y libera allí el calor latente.');
+    cloud(cl2, 690, 150, 1, 'var(--axis)');
+    g = grp(3, '23 unidades suben como calor latente: la energía que se usó para evaporar agua y que se libera cuando el vapor se condensa.');
+    ribbon(g, 'M690 400 V184', 23*K, LAT, [690,184,-1]); pill(g, 690, 330, '23', LAT, 'latente', 'l');
+    g = grp(3, '7 unidades suben como calor sensible: aire calentado por el suelo.');
+    ribbon(g, 'M748 400 V200', 7*K, SEN, [748,200,-1]); pill(g, 748, 300, '7', SEN);
+    el('text', {x:748, y:328, 'text-anchor':'middle', 'font-size':12, fill:SUBC}, g, 'sensible');
+    var msgs = {1:'Paso 1. De cada 100 unidades de onda corta, 30 vuelven al espacio (20 + 6 + 4: el albedo del planeta es 0.30), 19 se quedan en la atmósfera y 51 llegan al suelo.',
+      2:'Paso 2. El suelo emite 117 de onda larga. La atmósfera absorbe 111 y devuelve 96 al suelo. Sin esos 96 el suelo estaría mucho más frío.',
+      3:'Paso 3. El suelo también entrega 30 unidades al aire sin radiación: 23 al evaporar agua (calor latente) y 7 al calentar el aire (calor sensible).',
+      4:'Paso 4. En cada capa entra lo mismo que sale. Revisa la tabla.'};
+    var table = document.getElementById('m2table');
+    function setStep(s){
+      for (var k in groups) groups[k].forEach(function(g){ g.style.opacity = (+k <= s) ? 1 : 0.08; g.style.pointerEvents = (+k <= s) ? '' : 'none'; });
+      document.querySelectorAll('#m2 button[data-step]').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.step === s ? 'true' : 'false'); });
+      info.textContent = msgs[s]; table.hidden = s < 4;
+    }
+    document.querySelectorAll('#m2 button[data-step]').forEach(function(b){ b.addEventListener('click', function(){ setStep(+b.dataset.step); }); });
+    setStep(1);
+  })();
+
+  // ---------- Lámina 2: termómetro del planeta (modelo de una capa) ----------
+  (function(){
+    var svg = document.getElementById('m1svg'), S0 = 342, KW = 0.085;
+    var SW = 'var(--sw)', LW = 'var(--lw)';
+    el('rect', {x:0, y:0, width:640, height:360, fill:'var(--surface)'}, svg);
+    var slab = el('rect', {x:0, y:130, width:520, height:44, fill:'var(--lw)', opacity:0}, svg);
+    el('line', {x1:0, y1:130, x2:520, y2:130, stroke:'var(--axis)', 'stroke-dasharray':'4 4'}, svg);
+    el('line', {x1:0, y1:174, x2:520, y2:174, stroke:'var(--axis)', 'stroke-dasharray':'4 4'}, svg);
+    el('text', {x:512, y:157, 'text-anchor':'end', 'font-size':12, 'letter-spacing':'.06em', fill:'var(--ink2)'}, svg, 'CAPA DE GASES');
+        el('rect', {x:0, y:300, width:520, height:60, fill:'var(--soil)'}, svg);
+    for (var i=0;i<10;i++) crop(svg, 22 + i*52, 300, 'var(--plant)');
+    el('text', {x:512, y:340, 'text-anchor':'end', 'font-size':12, 'letter-spacing':'.06em', fill:'#fff'}, svg, 'SUPERFICIE');
+    var dyn = el('g', {}, svg);
+    // termómetro
+    var tx = 584, ty0 = 40, ty1 = 280;
+    el('rect', {x:tx-10, y:ty0, width:20, height:ty1-ty0+10, rx:10, fill:'var(--page)', stroke:'var(--axis)', 'stroke-width':1.5}, svg);
+    el('circle', {cx:tx, cy:ty1+18, r:17, fill:'var(--lw)'}, svg);
+    var col = el('rect', {x:tx-5, y:ty1, width:10, height:10, fill:'var(--lw)'}, svg);
+    function yOf(c){ return ty1 - (c + 40) / 80 * (ty1 - ty0); }
+    [-40,-20,0,20,40].forEach(function(c){ var y=yOf(c); el('line',{x1:tx-22,y1:y,x2:tx-12,y2:y,stroke:'var(--axis)'},svg); el('text',{x:tx-26,y:y+4,'font-size':11,'text-anchor':'end',fill:'var(--muted)'},svg,(c>0?'+':'')+String(c).replace('-','−')+'°'); });
+    el('line', {x1:tx-12, y1:yOf(0), x2:tx+12, y2:yOf(0), stroke:'var(--s1)', 'stroke-width':1.5}, svg);
+    var tlabel = el('text', {x:tx, y:26, 'text-anchor':'middle', 'font-size':15, 'font-weight':700, fill:'var(--ink)'}, svg);
+    var f = document.getElementById('m1f'), a = document.getElementById('m1a');
+    function upd(){
+      var fv = +f.value, av = +a.value;
+      var S = S0 * (1 - av), E = S / (1 - fv/2), Ts = Math.pow(E / SIG, .25), C = Ts - 273.15;
+      var through = (1 - fv) * E, back = fv * E / 2, outA = fv * E / 2;
+      while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+      // sol absorbido y reflejado
+      ribbon(dyn, 'M80 20 V286', S*KW, SW, [80,286,1]); pill(dyn, 80, 250, fmt(S,0), SW, 'absorbe');
+      ribbon(dyn, 'M130 300 V22', S0*av*KW, SW, [130,22,-1]); pill(dyn, 130, 64, fmt(S0*av,0), SW, 'refleja');
+      // emisión del suelo
+      ribbon(dyn, 'M250 300 V176', E*KW, LW); pill(dyn, 250, 250, fmt(E,0), LW, 'emite');
+      ribbon(dyn, 'M250 176 V22', through*KW, LW, [250,22,-1]); if (through > 3) pill(dyn, 250, 72, fmt(through,0), LW, 'escapa');
+      // la capa devuelve y emite
+      ribbon(dyn, 'M370 176 V286', back*KW, LW, [370,286,1]); if (back > 3) pill(dyn, 370, 236, fmt(back,0), LW, 'devuelve');
+      ribbon(dyn, 'M450 130 V22', outA*KW, LW, [450,22,-1]); if (outA > 3) pill(dyn, 450, 72, fmt(outA,0), LW, 'al espacio');
+      slab.setAttribute('opacity', (fv * 0.28).toFixed(2));
+      document.getElementById('m1fo').textContent = fmt(fv, 2);
+      document.getElementById('m1ao').textContent = fmt(av, 2);
+      document.getElementById('m1abs').innerHTML = fmt(S, 0) + ' <small>W m⁻²</small>';
+      document.getElementById('m1t').innerHTML = fmt(C, 1) + ' <small>°C</small>';
+      var y = yOf(Math.max(-40, Math.min(40, C))); col.setAttribute('y', y); col.setAttribute('height', ty1 + 10 - y);
+      tlabel.textContent = fmt(C, 1) + ' °C';
+      var m;
+      if (fv < 0.05) m = 'Sin gases, todo lo que emite el suelo escapa: el planeta queda bajo cero.';
+      else if (Math.abs(C - 15) < 1.5) m = 'Cerca de la temperatura media actual de la superficie (unos 15 °C).';
+      else if (C > 16.5) m = 'La capa devuelve tanta onda larga que la superficie sigue calentándose.';
+      else m = 'La capa devuelve parte de la onda larga y la superficie se calienta.';
+      document.getElementById('m1msg').textContent = m + ' Lo que sale al espacio (' + fmt(through + outA, 0) + ') es igual a lo que se absorbe (' + fmt(S, 0) + ').';
+    }
+    f.addEventListener('input', upd); a.addEventListener('input', upd); upd();
+  })();
+
+  // ---------- Lámina 3: noche en la Sabana ----------
+  var nightLoss = function(T, HR, fcloud){
+    var ea = e0(T) * HR / 100, sh = 2.043e-10, emis = sh * Math.pow(T + 273.16, 4);
+    var net = emis * (0.34 - 0.14 * Math.sqrt(ea)) * (1.35 * fcloud - 0.35);
+    return {emis: emis * 277.78, net: net * 277.78, ea: ea};
+  };
+  (function(){
+    var svg = document.getElementById('m3svg'), KW = 0.12, LW = 'var(--lw)';
+    el('rect', {x:0, y:0, width:560, height:380, fill:'var(--night1)'}, svg);
+    var stars = el('g', {}, svg);
+    [[40,30],[110,64],[170,22],[300,40],[350,18],[420,58],[500,30],[470,90],[60,110],[250,96]].forEach(function(p){ el('circle', {cx:p[0], cy:p[1], r:1.6, fill:'#fff'}, stars); });
+    el('circle', {cx:516, cy:44, r:14, fill:'#efe9cf'}, svg);
+    var clouds = el('g', {}, svg);
+    [70,170,270,370,470].forEach(function(x,i){ cloud(clouds, x, 70 + (i%2)*14, 1.25, '#aeb8c8'); });
+    var cold = el('rect', {x:0, y:250, width:560, height:50, fill:'#8fc3ff', opacity:0}, svg);
+    var fog = el('rect', {x:0, y:220, width:560, height:80, fill:'#e3e8ef', opacity:0}, svg);
+    el('rect', {x:0, y:300, width:560, height:80, fill:'var(--soil)'}, svg);
+    var frost = el('g', {}, svg);
+    for (var j=0;j<10;j++){ var x = 28 + j*56; crop(svg, x, 300, 'var(--plant)'); el('circle', {cx:x, cy:279, r:3, fill:'#f4fbff'}, frost); el('circle', {cx:x-7, cy:288, r:2.2, fill:'#f4fbff'}, frost); el('circle', {cx:x+7, cy:284, r:2.2, fill:'#f4fbff'}, frost); }
+    var windG = el('g', {}, svg);
+    [236, 262].forEach(function(y){ for (var k=0;k<3;k++){ var x0 = 30 + k*180; el('path', {d:'M'+x0+' '+y+' h90', stroke:'#d6e6fb', 'stroke-width':2.5, 'stroke-linecap':'round'}, windG); el('polygon', {points:(x0+90)+','+(y-5)+' '+(x0+100)+','+y+' '+(x0+90)+','+(y+5), fill:'#d6e6fb'}, windG); } });
+    el('text', {x:12, y:368, 'font-size':12, fill:'#fff'}, svg, 'Aire a 5 °C · esquema, no está a escala');
+    var dyn = el('g', {}, svg);
+    var c = document.getElementById('m3c'), h = document.getElementById('m3h'), bc = document.getElementById('m3calm'), bw = document.getElementById('m3wind');
+    var windy = false;
+    function setWind(w){ windy = w; bc.setAttribute('aria-pressed', !w); bw.setAttribute('aria-pressed', w); upd(); }
+    bc.addEventListener('click', function(){ setWind(false); }); bw.addEventListener('click', function(){ setWind(true); });
+    function skyName(f){ return f >= 0.85 ? 'despejado' : f >= 0.6 ? 'algunas nubes' : f >= 0.4 ? 'nublado' : 'cubierto'; }
+    function upd(){
+      var f = +c.value, H = +h.value, r = nightLoss(5, H, f), dn = r.emis - r.net, calm = !windy;
+      while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+      ribbon(dyn, 'M180 300 V108', r.emis*KW, LW, [180,108,-1]); pill(dyn, 180, 200, fmt(r.emis,0), LW);
+      el('text', {x:212, y:205, 'font-size':12.5, fill:'#e6ecf5'}, dyn, 'emite el lote');
+      ribbon(dyn, 'M330 118 V286', dn*KW, LW, [330,286,1]); pill(dyn, 330, 200, fmt(dn,0), LW);
+      el('text', {x:362, y:205, 'font-size':12.5, fill:'#e6ecf5'}, dyn, 'devuelve el cielo');
+      if (calm) el('text', {x:548, y:292, 'text-anchor':'end', 'font-size':12, fill:'#e6f2ff'}, dyn, 'aire frío junto al suelo');
+      // diferencia: la pérdida neta
+      var g = el('g', {}, dyn);
+      el('path', {d:'M476 150 h8 v100 h-8', fill:'none', stroke:'#fff', 'stroke-width':1.5}, g);
+      el('text', {x:492, y:194, 'font-size':12, fill:'#dfe6f1'}, g, 'pierde');
+      el('text', {x:492, y:216, 'font-size':20, 'font-weight':700, fill:'#fff'}, g, fmt(r.net,0));
+      el('text', {x:492, y:234, 'font-size':12, fill:'#dfe6f1'}, g, 'W m⁻²');
+      document.getElementById('m3co').textContent = fmt(f, 2) + ' · ' + skyName(f);
+      document.getElementById('m3ho').textContent = H + ' %';
+      document.getElementById('m3net').textContent = fmt(r.net, 0);
+      document.getElementById('m3mj').textContent = fmt(r.net * 36000 / 1e6, 2);
+      clouds.setAttribute('opacity', ((1 - f) / 0.7).toFixed(2));
+      stars.setAttribute('opacity', ((f - 0.3) / 0.7).toFixed(2));
+      fog.setAttribute('opacity', H >= 95 && !windy ? 0.35 : 0);
+      windG.setAttribute('opacity', windy ? 0.95 : 0);
+      var clear = f >= 0.8, dry = H < 70;
+      cold.setAttribute('opacity', calm ? (0.1 + 0.3 * (f - 0.3) / 0.7).toFixed(2) : 0);
+      frost.setAttribute('opacity', (clear && calm && !dry) ? 1 : 0);
+      var badge = document.getElementById('m3risk'), why = [];
+      why.push(clear ? 'cielo despejado: casi nada vuelve' : 'las nubes devuelven onda larga');
+      why.push(dry ? 'aire seco: si hiela, el agua se congela dentro de los tejidos (helada negra)' : 'aire húmedo: se forma rocío o escarcha (helada blanca), o niebla si está casi saturado');
+      why.push(calm ? 'en calma el aire frío se queda junto al suelo (franja azul)' : 'el viento mezcla el aire frío del suelo con el de arriba');
+      var n = (clear?1:0) + (dry?1:0) + (calm?1:0);
+      if (clear && calm) { badge.className = 'badge hi'; badge.textContent = dry ? 'Riesgo alto: posible helada negra' : 'Riesgo alto: posible helada blanca'; }
+      else if (n >= 2) { badge.className = 'badge mid'; badge.textContent = clear ? 'Riesgo medio: vigilar' : 'Riesgo medio'; }
+      else { badge.className = 'badge lo'; badge.textContent = 'Riesgo bajo'; }
+      document.getElementById('m3why').textContent = 'Por qué: ' + why.join('; ') + '.';
+    }
+    c.addEventListener('input', upd); h.addEventListener('input', upd); upd();
+  })();
+
+  // ---------- Lámina 4: laboratorio de Rn (cascada) ----------
+  var Ra = 37.47, Rso = 30.04;
+  function rnDay(alb, nN, Tx, Tn){
+    var Rs = (0.25 + 0.5 * nN) * Ra, Rns = (1 - alb) * Rs, ea = e0(Tn);
+    var s = 4.903e-9, em = (s * Math.pow(Tx + 273.16, 4) + s * Math.pow(Tn + 273.16, 4)) / 2;
+    var ratio = Math.min(1, Rs / Rso);
+    var Rnl = em * (0.34 - 0.14 * Math.sqrt(ea)) * (1.35 * ratio - 0.35);
+    return {Rs:Rs, Ref:alb*Rs, Rnl:Rnl, Rn:Rns - Rnl, ea:ea};
+  }
+  var labUpd;
+  (function(){
+    var svg = document.getElementById('labsvg');
+    var cov = document.getElementById('lcov'), nN = document.getElementById('lnN'), tx = document.getElementById('ltx'), tn = document.getElementById('ltn');
+    var y0 = 220, H = 180, maxV = 30, bw = 84, xs = [60, 180, 300, 420];
+    function Y(v){ return y0 - v / maxV * H; }
+    el('rect', {x:0, y:0, width:560, height:270, fill:'var(--surface)'}, svg);
+    el('line', {x1:30, y1:y0, x2:540, y2:y0, stroke:'var(--axis)'}, svg);
+    var names = [['Llega','R', 's'],['Se refleja','α·R','s'],['Pierde en','onda larga',''],['Queda','R','n']];
+    names.forEach(function(n,i){
+      var t = el('text', {x:xs[i]+bw/2, y:y0+20, 'text-anchor':'middle', 'font-size':13, fill:'var(--ink2)'}, svg, n[0]);
+      var t2 = el('text', {x:xs[i]+bw/2, y:y0+38, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'var(--ink)'}, svg, n[1]);
+      if (n[2]) el('tspan', {'baseline-shift':'sub', 'font-size':10}, t2, n[2]);
+    });
+    var dyn = el('g', {}, svg);
+    labUpd = function(){
+      if (+tn.value > +tx.value) { tn.value = tx.value; }
+      var r = rnDay(+cov.value, +nN.value, +tx.value, +tn.value);
+      document.getElementById('lnNo').textContent = fmt(+nN.value, 2);
+      document.getElementById('ltxo').textContent = fmt(+tx.value, 1) + ' °C';
+      document.getElementById('ltno').textContent = fmt(+tn.value, 1) + ' °C';
+      document.getElementById('lea').textContent = fmt(r.ea, 3) + ' kPa';
+      document.getElementById('lRs').innerHTML = fmt(r.Rs, 2) + ' <small>MJ m⁻² día⁻¹</small>';
+      document.getElementById('lRef').innerHTML = fmt(r.Ref, 2) + ' <small>MJ</small>';
+      document.getElementById('lRnl').innerHTML = fmt(r.Rnl, 2) + ' <small>MJ</small>';
+      document.getElementById('lRn').innerHTML = fmt(r.Rn, 2) + ' <small>MJ m⁻² día⁻¹</small>';
+      document.getElementById('lmm').innerHTML = fmt(0.408 * r.Rn, 1) + ' <small>mm día⁻¹</small>';
+      while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+      var bars = [[0, r.Rs, 'var(--sw)', fmt(r.Rs,1)], [r.Rs - r.Ref, r.Rs, 'var(--sw)', '−' + fmt(r.Ref,1)], [r.Rn, r.Rs - r.Ref, 'var(--lw)', '−' + fmt(r.Rnl,1)], [0, r.Rn, 'var(--s3)', fmt(r.Rn,1)]];
+      bars.forEach(function(b, i){
+        var lo = Math.min(b[0], b[1]), hi = Math.max(b[0], b[1]);
+        el('rect', {x:xs[i], y:Y(hi), width:bw, height:Math.max(1, Y(lo) - Y(hi)), rx:3, fill:b[2], opacity: i === 1 ? 0.45 : 1}, dyn);
+        el('text', {x:xs[i]+bw/2, y:Y(hi)-8, 'text-anchor':'middle', 'font-size':14, 'font-weight':700, fill:'var(--ink)'}, dyn, b[3] + (i === 3 ? '  (' + fmt(100 * r.Rn / r.Rs, 0) + ' %)' : ''));
+        if (i < 3){ var lvl = i === 0 ? r.Rs : i === 1 ? r.Rs - r.Ref : r.Rn; el('line', {x1:xs[i]+bw, y1:Y(lvl), x2:xs[i+1], y2:Y(lvl), stroke:'var(--muted)', 'stroke-dasharray':'3 3'}, dyn); }
+      });
+    };
+    [cov, nN, tx, tn].forEach(function(e){ e.addEventListener('input', labUpd); });
+    labUpd();
+    document.getElementById('loadEx').addEventListener('click', function(){
+      cov.value = '0.23'; nN.value = 0.5; tx.value = 19; tn.value = 6; labUpd();
+      document.getElementById('lab').scrollIntoView({behavior:'smooth'});
+    });
+  })();
+
+  // ---------- Taller ----------
+  function near(v, target, tol){ return isFinite(v) && Math.abs(v - target) <= tol; }
+  document.querySelector('[data-check="e1"]').addEventListener('click', function(){
+    var v = parseFloat(document.getElementById('e1').value), fb = document.getElementById('e1fb');
+    if (near(v, -22.9, 0.4)) { fb.className = 'fb ok'; fb.textContent = 'Correcto: unos −22.9 °C.'; }
+    else if (near(v, 250.2, 0.6)) { fb.className = 'fb no'; fb.textContent = 'Ese valor está en kelvin. Réstale 273.15.'; }
+    else { fb.className = 'fb no'; fb.textContent = 'Revisa: primero 342 × (1 − 0.35), luego divide por σ y saca raíz cuarta.'; }
+  });
+  document.querySelector('[data-check="e2"]').addEventListener('click', function(){
+    var a = parseFloat(document.getElementById('e2a').value), b = parseFloat(document.getElementById('e2b').value), fb = document.getElementById('e2fb');
+    var okA = near(a, 16.30, 0.1), okB = near(b, 12.18, 0.1);
+    fb.className = 'fb ' + (okA && okB ? 'ok' : 'no');
+    fb.textContent = okA && okB ? 'Correcto.' : (okA ? 'El bosque está bien; revisa la arena.' : okB ? 'La arena está bien; revisa el bosque.' : 'Revisa: R_ns = (1 − α) × R_s.');
+  });
+  var nights = [
+    [1, 0.95, 55, 'Calma', 9, 0.5],
+    [2, 0.35, 90, 'Calma', 10, 7.0],
+    [3, 0.85, 92, 'Calma', 8, 1.0],
+    [4, 0.90, 60, 'Moderado', 9, 4.0],
+    [5, 0.50, 80, 'Calma', 10, 6.0],
+    [6, 0.95, 50, 'Calma', 7, -1.5],
+    [7, 0.40, 75, 'Moderado', 11, 7.0]
+  ];
+  var body = document.getElementById('nightsBody');
+  nights.forEach(function(n){
+    var loss = nightLoss(n[4], n[2], n[1]).net;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + n[0] + '</td><td class="n">' + n[1].toFixed(2) + '</td><td class="n">' + n[2] + ' %</td><td>' + n[3] + '</td><td class="n">' + n[4] + ' °C</td><td class="n">' + Math.round(loss) + '</td>' +
+      '<td class="chk"><input type="checkbox" aria-label="Activar plan la tarde ' + n[0] + '"></td><td class="n tmin" data-t="' + n[5] + '">?</td>';
+    body.appendChild(tr);
+  });
+  document.getElementById('e3btn').addEventListener('click', function(){
+    var rows = body.querySelectorAll('tr'), right = 0, chosen = [];
+    rows.forEach(function(tr, i){
+      var cb = tr.querySelector('input'), t = +tr.querySelector('.tmin').dataset.t;
+      var should = [1,3,6].indexOf(nights[i][0]) >= 0;
+      tr.querySelector('.tmin').textContent = fmt(t, 1) + ' °C';
+      tr.classList.toggle('hit', t <= 1.0);
+      if (cb.checked === should) right++;
+      if (cb.checked) chosen.push(nights[i][0]);
+    });
+    var fb = document.getElementById('e3fb');
+    if (right === 7) { fb.className = 'fb ok'; fb.textContent = 'Bien: activaste las tres noches con cielo despejado y calma.'; }
+    else { fb.className = 'fb no'; fb.textContent = 'Acertaste ' + right + ' de 7 tardes. Mira cielo, viento y pérdida neta juntos, y compara con las mínimas.'; }
+  });
+})();
+</script>
+</body>
+</html>
