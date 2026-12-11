@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 3 · Balance de energía en el cultivo</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --sun: #d98a1c; --sw: #e0a11b; --lw: #d0553a; --lat: #2a78d6; --sen: #2f855a;
+  --sky-day: #dfeaf2; --atm: rgba(42,120,214,.10); --soil: #8a6a47; --plant: #4f8a3c;
+  --night1: #18233a; --night2: #2c3d5e; --plate: #f3f1ea; --plateline: #e3e0d4;
+  --warn: #b4441c; --ok: #2f855a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255,255,255,0.10);
+    --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+    --sky-day: #18222b; --atm: rgba(57,135,229,.16); --soil: #6b5236; --plant: #5f9d4a;
+    --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+    --warn: #f08a5d; --ok: #4cb07f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255,255,255,0.10);
+  --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+  --sky-day: #18222b; --atm: rgba(57,135,229,.16); --soil: #6b5236; --plant: #5f9d4a;
+  --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+  --warn: #f08a5d; --ok: #4cb07f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+sub, sup { line-height: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.15; margin: 72px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { font-size: 1.16rem; color: var(--ink2); max-width: 38em; }
+.sec-lead { color: var(--ink2); max-width: 44em; }
+.prose { max-width: 46em; }
+.src { font-size: .82rem; color: var(--muted); margin-top: 8px; max-width: 52em; }
+.unit { color: var(--ink2); }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+/* Navegación */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.themebtn { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+.themebtn:hover { background: var(--grid); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
+
+.hero { padding: 52px 0 6px; }
+.place { margin: 0 0 8px; color: var(--ink2); font-size: .95rem; }
+.question { border-left: 4px solid var(--sun); padding: 6px 0 6px 16px; margin: 22px 0 0; font-family: Georgia, serif; font-size: 1.2rem; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.btn { display: inline-block; font: inherit; font-size: .95rem; font-weight: 600; padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+.btn.sm { font-size: .85rem; padding: 6px 14px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Tablas */
+.tbl { border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; min-width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--grid); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; max-width: 100%; }
+
+/* Láminas */
+.plate { background: var(--plate); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 22px 0; background-image: linear-gradient(var(--plateline) 1px, transparent 1px), linear-gradient(90deg, var(--plateline) 1px, transparent 1px); background-size: 22px 22px; }
+.plate-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.plate-h .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; }
+.plate-h h3 { margin: 0; font-size: 1.15rem; }
+.plate p.how { color: var(--ink2); font-size: .95rem; margin-bottom: 12px; background: var(--surface); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.svgscroll { overflow-x: auto; }
+#m2svg { min-width: 640px; }
+#labsvg { min-width: 420px; }
+.plate svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.plate svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.panel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+.ctrls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.ctrl { margin-bottom: 14px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl label, .ctrl .lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .93rem; }
+.ctrl label output, .ctrl .lbl output { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); margin: 6px 0 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+.ctrls > p.hint { font-size: .88rem; color: var(--ink2); }
+.ctrl select { width: 100%; font: inherit; font-size: .93rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); margin-top: 6px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.card .k { font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.card .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .72rem; font-weight: 500; color: var(--ink2); }
+.badge { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .9rem; }
+.badge.hi { background: var(--warn); color: #fff; }
+.badge.mid { background: var(--sun); color: #1a1200; }
+.badge.lo { background: var(--ok); color: #fff; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+
+/* Ecuaciones */
+.eq { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+dl.vars { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .93rem; margin: 6px 0 12px; }
+dl.vars dt { font-family: "Cambria Math", Georgia, serif; font-weight: 700; }
+dl.vars dd { margin: 0; color: var(--ink2); }
+
+/* Tarjetas de agronomía */
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 16px; }
+.agro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.agro .num { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: .8rem; }
+.agro h3 { margin: 2px 0 8px; font-size: 1.12rem; }
+.agro p { font-size: .95rem; }
+
+/* Taller */
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.ex h3 { margin-top: 0; }
+.ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ans input[type=number] { font: inherit; width: 8.5em; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.fb { font-size: .92rem; font-weight: 600; }
+.fb.ok { color: var(--ok); } .fb.no { color: var(--warn); }
+details.sol { margin-top: 10px; border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--link); }
+details.sol ol, details.sol ul { padding-left: 1.3em; }
+.nights td.chk { text-align: center; }
+.nights input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--warn); }
+.nights .tmin { color: var(--muted); }
+.nights tr.hit td { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.note { font-size: .9rem; color: var(--ink2); border-left: 3px solid var(--axis); padding-left: 12px; margin: 12px 0; }
+footer { margin: 80px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); }
+footer p { max-width: 60em; }
+.next { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 24px; }
+footer a { overflow-wrap: anywhere; }
+.hatchlab { font-size: .85rem; color: var(--ink2); }
+.num-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.num-in label { display: block; font-size: .85rem; font-weight: 600; }
+.num-in input { width: 100%; font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); }
+.ctrl h4 { margin: 0 0 6px; font-size: .95rem; }
+.warnbox { font-size: .92rem; font-weight: 600; color: var(--warn); border-left: 3px solid var(--warn); padding-left: 10px; margin: 10px 0 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.plate .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.plate svg.bar { max-width: 520px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Portada</a>
+      <a href="tema-2-balance-energia.html">← Tema 2</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button">Modo oscuro</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="place">Agroclimatología · Módulo 1 · Tema 3</p>
+  <h1>Tema 3: balance de energía en el cultivo</h1>
+  <p class="lead">La radiación neta que recibe un lote no se queda quieta: se va en evaporar agua, en calentar el aire y en calentar el suelo. Cómo se reparte decide si el cultivo se refresca o se calienta, y cuánta agua pide.</p>
+</header>
+
+<!-- 1. Reparto -->
+<section id="reparto">
+<h2>1. A dónde va la radiación neta</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> la radiación neta se reparte en tres salidas: calor latente (agua que se evapora), calor sensible (aire que se calienta) y calor del suelo.</p>
+<div class="eq">R<sub>n</sub> = LE + H + G</div>
+<dl class="vars">
+  <dt>R<sub>n</sub></dt><dd>Radiación neta, la energía que le queda a la superficie después de restar lo que refleja y lo que emite (se vio en el <a href="tema-2-balance-energia.html#neta">Tema 2</a>).</dd>
+  <dt>LE</dt><dd>Flujo de calor latente. Es la energía que se gasta en evaporar agua del suelo y transpirar por las hojas. "Latente" porque no sube la temperatura: queda guardada en el vapor.</dd>
+  <dt>H</dt><dd>Flujo de calor sensible. Calienta el aire; se puede "sentir" con un termómetro.</dd>
+  <dt>G</dt><dd>Flujo de calor hacia el suelo.</dd>
+</dl>
+<p><strong>Unidades:</strong> los flujos se dan en W m<sup>−2</sup> (vatios por metro cuadrado: julios de energía que pasan cada segundo por cada metro cuadrado de terreno) o, sumados en un día, en MJ m<sup>−2</sup> día<sup>−1</sup> (megajulios, millones de julios, por metro cuadrado y por día). 1 MJ m<sup>−2</sup> día<sup>−1</sup> equivale en promedio a unos 11.6 W m<sup>−2</sup>. Algunos libros usan cal cm<sup>−2</sup> día<sup>−1</sup> (calorías por centímetro cuadrado por día): 1 cal = 4.1868 J.</p>
+<p><strong>Signos:</strong> Lalić et al. (2018, p. 31) toman H y LE como positivos cuando van de la superficie hacia la atmósfera; en ambos casos la atmósfera gana energía. Goyal y Ramírez Builes (p. 61) usan la convención contraria; en este tema seguimos la de Lalić.</p>
+<p><strong>Lo que se deja por fuera:</strong> Lalić (p. 35) añade un término de energía guardada en la biomasa, Q<sub>S</sub>, que no pasa de 20 a 30 W m<sup>−2</sup>; por eso los tres primeros términos suman más del 95 % de la radiación neta.</p>
+</div>
+</section>
+
+<!-- 2. Casos -->
+<section id="casos">
+<h2>2. Cómo se reparte en cultivos reales</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> en un cultivo bien regado la mayor parte de la radiación neta se va en evapotranspiración.</p>
+<p>Goyal y Ramírez Builes (p. 58) reúnen estos casos:</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Caso</th><th class="n">LE (evapotranspiración)</th><th class="n">H (aire)</th><th class="n">G (suelo)</th><th>Fuente citada por Goyal</th></tr></thead>
+  <tbody>
+    <tr><td>Café</td><td class="n">67 %</td><td class="n">30 %</td><td class="n">3 %</td><td>Jaramillo (1986)</td></tr>
+    <tr><td>Caña de azúcar, Puerto Rico</td><td class="n">95 %</td><td class="n">4 %</td><td class="n">1 %</td><td>Ramírez y Harmsen (2005)</td></tr>
+    <tr><td>Suelo seco</td><td class="n">16 %</td><td class="n" colspan="2">84 % entre H y G (no separados)</td><td>Hanks et al. (1968)</td></tr>
+    <tr><td>Suelo húmedo</td><td class="n">97 %</td><td class="n" colspan="2">3 % entre H y G (no separados)</td><td>Hanks et al. (1968)</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Para Hanks, la fuente solo da LE/R<sub>n</sub> (0.16 y 0.97); el resto se muestra como "H + G sin separar".</p>
+</div>
+
+<div class="plate" id="p1">
+  <div class="plate-h"><span class="tag">Lámina 1</span><h3>¿A dónde se va la energía?</h3></div>
+  <p class="how">Elige un caso. La barra representa el 100 % de la radiación neta y se divide entre calor latente (LE, azul), calor sensible (H, naranja) y calor del suelo (G, marrón).</p>
+  <div class="btns" role="group" aria-label="Casos">
+    <button class="btn sm" type="button" data-caso="cafe" aria-pressed="true">Café</button>
+    <button class="btn sm" type="button" data-caso="cana" aria-pressed="false">Caña de azúcar</button>
+    <button class="btn sm" type="button" data-caso="seco" aria-pressed="false">Suelo seco</button>
+    <button class="btn sm" type="button" data-caso="humedo" aria-pressed="false">Suelo húmedo</button>
+  </div>
+  <svg id="p1svg" class="bar" viewBox="0 0 360 120" role="img" aria-labelledby="p1title">
+    <title id="p1title">Barra apilada con el reparto de la radiación neta entre calor latente, calor sensible y calor del suelo</title>
+  </svg>
+  <div class="readout" id="p1read"></div>
+  <p id="p1msg" class="how" aria-live="polite" style="margin-top:10px"></p>
+  <p class="src">Porcentajes de Goyal y Ramírez Builes (p. 58).</p>
+</div>
+
+<div class="prose">
+<p><strong>Para qué sirve en el campo:</strong> regar no solo moja el suelo: cambia a dónde va la energía. Goyal (p. 58) señala que al pasar de bosque a pradera la energía que se usaba en evapotranspiración pasa a calentar el aire.</p>
+</div>
+</section>
+
+<!-- 3. Bowen -->
+<section id="bowen">
+<h2>3. La razón de Bowen</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> la razón de Bowen, β = H / LE, dice cuánta energía va al aire por cada unidad que va a evaporar agua. Un β pequeño indica un cultivo que transpira mucho.</p>
+<p>Fórmulas (Goyal y Ramírez Builes, p. 61-62):</p>
+<div class="eq">β = H / LE</div>
+<p>Si G es pequeño, R<sub>n</sub> = LE + H = LE (1 + β), de donde:</p>
+<div class="eq">LE = R<sub>n</sub> / (1 + β)  y  H = β · LE</div>
+<p>β se estima con dos alturas sobre el cultivo:</p>
+<div class="eq">β = (C<sub>p</sub> · ΔT) / (λ · Δq)</div>
+<dl class="vars">
+  <dt>C<sub>p</sub></dt><dd>Calor específico del aire, 0.2374 cal g<sup>−1</sup> °C<sup>−1</sup> (calorías que hacen falta para subir 1 °C un gramo de aire).</dd>
+  <dt>λ</dt><dd>Calor latente de vaporización, unas 590 cal g<sup>−1</sup> (calorías para evaporar un gramo de agua); Goyal (p. 63) da λ = 606.5 − 0.695 T (T en °C).</dd>
+  <dt>ΔT</dt><dd>Diferencia de temperatura entre las dos alturas (°C).</dd>
+  <dt>Δq</dt><dd>Diferencia de humedad específica (gramos de vapor por gramo de aire, g g<sup>−1</sup>), con q = 0.623 · e / P (e: presión de vapor, P: presión atmosférica, ambas en mb, milibares; 1 mb = 1 hPa).</dd>
+</dl>
+
+<h3>Ejemplo resuelto: maíz</h3>
+<p>Goyal y Ramírez Builes (p. 64-65). R<sub>n</sub> = 250 cal cm<sup>−2</sup> día<sup>−1</sup> (unos 10.5 MJ m<sup>−2</sup> día<sup>−1</sup>), P = 820 mb.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Altura</th><th class="n">T</th><th class="n">HR</th><th class="n">E<sub>a</sub> (saturación)</th><th class="n">e</th><th class="n">q</th></tr></thead>
+  <tbody>
+    <tr><td>10 cm</td><td class="n">25 °C</td><td class="n">80 %</td><td class="n">31.7 mb</td><td class="n">25.4 mb</td><td class="n">0.019</td></tr>
+    <tr><td>200 cm</td><td class="n">23 °C</td><td class="n">70 %</td><td class="n">28.1 mb</td><td class="n">19.7 mb</td><td class="n">0.015</td></tr>
+  </tbody>
+</table></div>
+<p>ΔT = 2 °C; Δq = 0.004; λ = 590 cal g<sup>−1</sup>.</p>
+<div class="eq">β = (0.2374 × 2) / (590 × 0.004) = 0.20</div>
+<div class="eq">LE = 250 / 1.20 ≈ 208 cal cm<sup>−2</sup> día<sup>−1</sup></div>
+<div class="eq">H = 0.20 × 208 ≈ 42 cal cm<sup>−2</sup> día<sup>−1</sup></div>
+<p>El libro da LE = 208.12 porque no redondea β. <strong>Conclusión:</strong> unos cinco sextos de la radiación neta se van en evapotranspiración.</p>
+<p class="note"><strong>Cálculo propio.</strong> Sin redondear q (0.01925 y 0.01494), β ≈ 0.19 y LE ≈ 211; el redondeo cambia poco la conclusión. El ejemplo supone G despreciable.</p>
+</div>
+
+<div class="plate" id="p2">
+  <div class="plate-h"><span class="tag">Lámina 2</span><h3>Calculadora de Bowen</h3></div>
+  <p class="how">Los valores iniciales son los del maíz. Cambia las lecturas de los dos sensores y mira cómo se reparte la radiación neta entre LE y H.</p>
+  <div class="panel">
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="bRn">Radiación neta R<sub>n</sub> <output id="bRno"></output></label>
+        <input id="bRn" type="range" min="50" max="400" step="1" value="250">
+        <p class="hint">cal cm<sup>−2</sup> día<sup>−1</sup>, de 50 a 400.</p>
+      </div>
+      <div class="ctrl">
+        <label for="bP">Presión atmosférica P <output id="bPo"></output></label>
+        <input id="bP" type="range" min="700" max="1013" step="1" value="820">
+        <p class="hint">mb, de 700 a 1013.</p>
+      </div>
+      <div class="ctrl">
+        <h4>Sensor de abajo (10 cm)</h4>
+        <div class="num-in">
+          <div><label for="bTb">T (°C)</label><input id="bTb" type="number" step="0.1" min="-10" max="50" value="25"></div>
+          <div><label for="bHb">HR (%)</label><input id="bHb" type="number" step="1" min="1" max="100" value="80"></div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <h4>Sensor de arriba (200 cm)</h4>
+        <div class="num-in">
+          <div><label for="bTa">T (°C)</label><input id="bTa" type="number" step="0.1" min="-10" max="50" value="23"></div>
+          <div><label for="bHa">HR (%)</label><input id="bHa" type="number" step="1" min="1" max="100" value="70"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="readout">
+        <div class="card"><div class="k">Razón de Bowen β</div><div class="v" id="bBeta">–</div></div>
+        <div class="card"><div class="k">LE (calor latente)</div><div class="v"><span id="bLE">–</span> <small>cal cm<sup>−2</sup> día<sup>−1</sup></small><br><span id="bLEmj">–</span> <small>MJ m<sup>−2</sup> día<sup>−1</sup></small></div></div>
+        <div class="card"><div class="k">H (calor sensible)</div><div class="v"><span id="bH">–</span> <small>cal cm<sup>−2</sup> día<sup>−1</sup></small><br><span id="bHmj">–</span> <small>MJ m<sup>−2</sup> día<sup>−1</sup></small></div></div>
+      </div>
+      <svg id="bsvg" class="bar" viewBox="0 0 360 70" role="img" aria-label="Barra con la parte de la radiación neta que va a LE y a H" style="margin-top:12px"></svg>
+      <p id="bMsg" class="warnbox" aria-live="polite" hidden></p>
+      <p class="hint" id="bAux" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <p class="src">Ecuaciones de Goyal y Ramírez Builes (p. 61-63) y Lalić (p. 314): E<sub>a</sub> = 6.1078 · exp[17.27 T / (T + 237.3)] en mb; e = E<sub>a</sub> · HR / 100; q = 0.623 · e / P; λ = 606.5 − 0.695 T<sub>media</sub>. Se supone G despreciable.</p>
+</div>
+
+<div class="prose">
+<p><strong>Para qué sirve en el campo:</strong> con dos sensores de temperatura y humedad a distinta altura se puede estimar cuánta agua está gastando el cultivo. Lalić (p. 277) describe estaciones de razón de Bowen que miden además R<sub>n</sub> y el flujo de calor del suelo, y la Guía OMM-N.° 8 (vol. I, cap. 10, p. 422) la menciona como método de medir evapotranspiración, más costoso que un lisímetro.</p>
+</div>
+</section>
+
+<!-- 4. Suelo -->
+<section id="suelo">
+<h2>4. El calor que entra al suelo</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> para un día completo G es casi cero sobre un pasto denso; hora a hora no lo es.</p>
+<p>FAO-56 (Allen et al., 1998, cap. 3):</p>
+<ul>
+  <li>Para periodos de un día o de diez días: G ≈ 0 (ec. 42), porque lo que el suelo gana de día lo devuelve de noche.</li>
+  <li>Por hora, bajo pasto denso: G = 0.1 · R<sub>n</sub> de día (ec. 45) y G = 0.5 · R<sub>n</sub> de noche (ec. 46).</li>
+</ul>
+<p>Goyal (p. 59) cita también G = 0.1 · R<sub>n</sub> (Annandale y Stockle).</p>
+<p class="note"><strong>Ejemplo (cálculo propio):</strong> al mediodía R<sub>n</sub> = 500 W m<sup>−2</sup> → G ≈ 50 W m<sup>−2</sup>. De noche R<sub>n</sub> = −60 W m<sup>−2</sup> → G ≈ −30 W m<sup>−2</sup> (el suelo entrega calor).</p>
+<p>Lalić (p. 55-56): bajo un dosel la superficie del suelo recibe solo 2 a 10 % de la radiación solar entrante, lo que reduce el flujo de calor del suelo. Para la onda de calor en el suelo, mira la <a href="instrumentos-8-suelo.html">ficha 8</a>.</p>
+</div>
+</section>
+
+<!-- 5. Cubiertas -->
+<section id="cubiertas">
+<h2>5. Luz bajo el dosel, la malla y el plástico</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> cada capa que se pone sobre el cultivo (hojas, malla o plástico) le quita una parte de la radiación.</p>
+<ul>
+  <li><strong>Dosel:</strong> con el dosel cerrado, menos del 10 % de la radiación llega al suelo (Lalić, p. 39). Una hoja verde absorbe cerca del 85 % de la radiación fotosintéticamente activa (PAR, 400 a 700 nm, la luz que usa la fotosíntesis) que le llega (Lalić, tabla 2.2, p. 38).</li>
+  <li><strong>Malla sombra:</strong> se fabrica con distintos niveles de sombreo, 30, 50, 70 o 90 %, según el tamaño de los huecos; suele ser negra o verde, y la blanca refleja más (Lalić, p. 159).</li>
+  <li><strong>Plástico (polietileno):</strong> nuevo deja pasar 85 a 87 % de la luz en una capa y 74 a 77 % en dos capas. Sin aditivos contra la radiación ultravioleta (UV) dura 1 a 2 años; con aditivos, 3 a 4 años o más. Con los años pierde transmisión por el rayado del polvo y el amarillamiento por UV, y la suciedad también la reduce (Evans, South y Stallknecht, Virginia Cooperative Extension, SPES-821, 2026).</li>
+  <li><strong>Lo que llega a las plantas es menos que la transmisión del plástico:</strong> la estructura da sombra y el ángulo del sol cuenta. En un invernadero de polietileno doble medido por esos autores, al dosel llegaba solo 45 % de la luz de afuera (SPES-821, p. 2).</li>
+</ul>
+</div>
+
+<div class="plate" id="p3">
+  <div class="plate-h"><span class="tag">Lámina 3</span><h3>Luz bajo la cubierta</h3></div>
+  <p class="how">Fija la radiación de afuera y elige una cubierta. La flecha de salida muestra cuánta luz pasa.</p>
+  <div class="panel">
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="cR">Radiación de afuera <output id="cRo"></output></label>
+        <input id="cR" type="range" min="5" max="25" step="0.5" value="15">
+        <p class="hint">MJ m<sup>−2</sup> día<sup>−1</sup>, de 5 a 25.</p>
+      </div>
+      <div class="ctrl">
+        <span class="lbl">Cubierta</span>
+        <div class="btns" style="margin:6px 0 0" role="group" aria-label="Cubierta">
+          <button class="btn sm" type="button" data-cub="0" aria-pressed="true">Sin cubierta (100 %)</button>
+          <button class="btn sm" type="button" data-cub="1" aria-pressed="false">Polietileno nuevo, una capa (85 a 87 %)</button>
+          <button class="btn sm" type="button" data-cub="2" aria-pressed="false">Polietileno nuevo, dos capas (74 a 77 %)</button>
+          <button class="btn sm" type="button" data-cub="3" aria-pressed="false">Malla 30 %</button>
+          <button class="btn sm" type="button" data-cub="4" aria-pressed="false">Malla 50 %</button>
+          <button class="btn sm" type="button" data-cub="5" aria-pressed="false">Malla 70 %</button>
+          <button class="btn sm" type="button" data-cub="6" aria-pressed="false">Malla 90 %</button>
+        </div>
+        <p class="hint">Las mallas dejan pasar 70, 50, 30 y 10 % de la luz.</p>
+      </div>
+    </div>
+    <div>
+      <svg id="p3svg" viewBox="0 0 360 300" role="img" aria-labelledby="p3title">
+        <title id="p3title">Esquema con el sol, la cubierta y las plantas; el grosor de las flechas es proporcional a la radiación</title>
+      </svg>
+      <p class="card" style="margin-top:10px;font-weight:700" id="p3out" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="note" style="background:var(--surface);border-radius:8px;padding:8px 12px">Son valores de material nuevo y limpio, perpendicular al sol. Dentro del invernadero llega menos por la estructura, el ángulo del sol, la suciedad y la edad del plástico.</p>
+</div>
+</section>
+
+<!-- 6. Agronomía -->
+<section id="agronomia">
+<h2>6. ¿Por qué importa en agronomía?</h2>
+<div class="grid2">
+  <article class="agro"><div class="num">01</div><h3>Regar enfría el cultivo</h3>
+    <p>Con agua disponible la energía se va en evaporar y no en calentar (Hanks, en Goyal p. 58).</p></article>
+  <article class="agro"><div class="num">02</div><h3>Estima el consumo de agua</h3>
+    <p>La razón de Bowen convierte dos sensores en una estimación de evapotranspiración.</p></article>
+  <article class="agro"><div class="num">03</div><h3>Decide la malla con números</h3>
+    <p>Cada nivel de sombreo quita una fracción conocida de la radiación.</p></article>
+  <article class="agro"><div class="num">04</div><h3>Vigila el plástico</h3>
+    <p>Un plástico viejo o sucio deja pasar menos luz; medir dentro y fuera dice cuánto.</p></article>
+</div>
+</section>
+
+<!-- 7. Ejercicio -->
+<section id="ejercicio">
+<h2>7. Ejercicio</h2>
+<div class="ex">
+  <h3>¿Lavar o cambiar el plástico?</h3>
+  <p class="note">Datos inventados para practicar.</p>
+  <p><strong>Caso.</strong> Invernadero de polietileno de una capa, con 3 años de uso, en la Sabana de Bogotá. Un piranómetro afuera y otro dentro, a la altura del cultivo, en el mismo sitio donde se midió cuando el plástico era nuevo. En el primer mes de uso la radiación dentro era el 74 % de la de afuera.</p>
+  <p>Radiación solar diaria (MJ m<sup>−2</sup> día<sup>−1</sup>):</p>
+  <div class="tscroll"><table class="tbl">
+    <thead><tr><th>Día</th><th class="n">Afuera</th><th class="n">Dentro</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="n">16.2</td><td class="n">10.0</td></tr>
+      <tr><td>2</td><td class="n">9.8</td><td class="n">6.1</td></tr>
+      <tr><td>3</td><td class="n">18.5</td><td class="n">11.5</td></tr>
+      <tr><td>4</td><td class="n">12.4</td><td class="n">7.7</td></tr>
+      <tr><td>5</td><td class="n">14.9</td><td class="n">9.2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Después se lavó por fuera un tramo de techo sobre el sensor y se midió dos días más:</p>
+  <div class="tscroll"><table class="tbl">
+    <thead><tr><th>Día</th><th class="n">Afuera</th><th class="n">Dentro</th></tr></thead>
+    <tbody>
+      <tr><td>6</td><td class="n">15.0</td><td class="n">9.9</td></tr>
+      <tr><td>7</td><td class="n">11.2</td><td class="n">7.4</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Pregunta:</strong> ¿qué parte de la pérdida es suciedad y qué parte es envejecimiento? ¿Recomiendas lavar o cambiar el plástico?</p>
+  <details class="sol"><summary>Ver cómo se resuelve</summary>
+    <ul>
+      <li><strong>Transmisión antes de lavar:</strong> 44.5 / 71.8 = 0.62, es decir 62 %. Es casi igual todos los días (0.617 a 0.622), con sol o nublado.</li>
+      <li><strong>Después de lavar:</strong> 17.3 / 26.2 = 0.66, es decir 66 %.</li>
+      <li>Frente al 74 % del plástico nuevo se perdieron 12 puntos: el lavado recuperó unos 4 (suciedad) y quedan unos 8 que no se van con agua (envejecimiento: rayado y amarillamiento).</li>
+      <li><strong>Decisión:</strong> lavar ayuda poco; con 3 años el plástico está en el límite de vida útil de un polietileno con aditivo UV (3 a 4 años, SPES-821), así que conviene programar el cambio. Lavar mientras tanto.</li>
+    </ul>
+    <p><strong>Qué no se puede concluir:</strong> la comparación vale porque el sensor está en el mismo sitio que cuando el plástico era nuevo; si se mueve, la sombra de la estructura cambia el resultado. El 66 % del tramo lavado no dice qué pasa en el resto del techo. Estos datos son radiación solar total; no dicen cuánto cambió la PAR. Y dos días después del lavado son pocos: un día muy nublado podría cambiar la cifra.</p>
+  </details>
+</div>
+
+<div class="next">
+  <p style="margin:0"><strong>Siguiente:</strong> <a href="tema-4-gradiente-termico.html">Tema 4: gradiente térmico y pisos térmicos</a></p>
+</div>
+</section>
+
+<footer>
+  <p><strong>Fuentes.</strong></p>
+  <ul>
+    <li>Lalić, B., Eitzinger, J., Dalla Marta, A., Orlandini, S., Firanj Sremac, A. y Pacher, B. (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. p. 31, 35, 38, 39, 55-56, 159, 277, 314.</li>
+    <li>Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. p. 58-65.</li>
+    <li>Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Evapotranspiración del cultivo</em> (FAO-56), cap. 3, ec. 42, 45 y 46. <a href="https://www.fao.org/4/x0490e/x0490e07.htm">https://www.fao.org/4/x0490e/x0490e07.htm</a></li>
+    <li>Evans, M.R., South, K.A. y Stallknecht, E.J. (2026). <em>Controlled Environment Agriculture Coverings and Glazing Materials.</em> Virginia Cooperative Extension, SPES-821NP. <a href="https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-821/SPES-821.pdf">https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-821/SPES-821.pdf</a></li>
+    <li>Organización Meteorológica Mundial (2024). <em>Guía de Instrumentos y Métodos de Observación</em> (OMM-N.° 8), vol. I, cap. 10, p. 422.</li>
+  </ul>
+  <p>Los datos del ejercicio y los ejemplos marcados como cálculo propio son inventados o calculados para practicar.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- Tema claro / oscuro ----------
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ btn.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+  try { var saved = localStorage.getItem('tema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch(e){} label(); });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function fmt(x, d){ return x.toFixed(d).replace('-', '−'); }
+  function clear(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+  function setPressed(sel, fn){ document.querySelectorAll(sel).forEach(function(b){ b.setAttribute('aria-pressed', fn(b) ? 'true' : 'false'); }); }
+
+  // ---------- Lámina 1: reparto de la radiación neta ----------
+  (function(){
+    var svg = document.getElementById('p1svg'), read = document.getElementById('p1read'), msg = document.getElementById('p1msg');
+    var LE = 'var(--lat)', H = 'var(--sun)', G = 'var(--soil)';
+    var casos = {
+      cafe:  {n:'Café', le:67, h:30, g:3, src:'Jaramillo (1986)', m:'Un tercio de la energía calienta el aire: el café transpira menos que un cultivo denso y bien regado.'},
+      cana:  {n:'Caña de azúcar, Puerto Rico', le:95, h:4, g:1, src:'Ramírez y Harmsen (2005)', m:'Casi toda la energía se va en evaporar agua: el cultivo se mantiene fresco, pero pide mucha agua.'},
+      seco:  {n:'Suelo seco', le:16, hg:84, src:'Hanks et al. (1968)', m:'Sin agua que evaporar, la energía calienta el aire y el suelo.'},
+      humedo:{n:'Suelo húmedo', le:97, hg:3, src:'Hanks et al. (1968)', m:'Con agua disponible, casi toda la energía se usa en evaporar.'}
+    };
+    function card(color, k, v, hatch){
+      var d = document.createElement('div'); d.className = 'card';
+      var kk = document.createElement('div'); kk.className = 'k';
+      var s = document.createElement('span'); s.className = 'sw'; s.style.background = color;
+      if (hatch) s.style.background = 'repeating-linear-gradient(45deg,var(--sun) 0 3px,var(--soil) 3px 6px)';
+      kk.appendChild(s); kk.appendChild(document.createTextNode(k));
+      var vv = document.createElement('div'); vv.className = 'v'; vv.textContent = v;
+      d.appendChild(kk); d.appendChild(vv); return d;
+    }
+    function show(key){
+      var c = casos[key]; clear(svg); clear(read);
+      var defs = el('defs', {}, svg);
+      var pat = el('pattern', {id:'hatchHG', width:8, height:8, patternUnits:'userSpaceOnUse', patternTransform:'rotate(45)'}, defs);
+      el('rect', {width:8, height:8, fill:H}, pat);
+      el('rect', {width:3, height:8, fill:G}, pat);
+      el('rect', {x:0, y:0, width:360, height:120, fill:'var(--surface)'}, svg);
+      el('text', {x:10, y:22, 'font-size':14, 'font-weight':700, fill:'var(--ink)'}, svg, c.n);
+      var X0 = 10, W = 340, x = X0;
+      var segs = c.hg != null ? [['LE', c.le, LE, 'LE'], ['HG', c.hg, 'url(#hatchHG)', 'H + G']] : [['LE', c.le, LE, 'LE'], ['H', c.h, H, 'H'], ['G', c.g, G, 'G']];
+      segs.forEach(function(s){
+        var w = W * s[1] / 100;
+        el('rect', {x:x, y:36, width:w, height:44, fill:s[2], stroke:'var(--surface)', 'stroke-width':1}, svg);
+        if (w >= 56){
+          el('rect', {x:x+w/2-24, y:48, width:48, height:20, rx:10, fill:'var(--surface)'}, svg);
+          el('text', {x:x+w/2, y:63, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'var(--ink)'}, svg, s[1] + ' %');
+        }
+        x += w;
+      });
+      el('text', {x:10, y:100, 'font-size':12, fill:'var(--ink2)'}, svg, '0 %');
+      el('text', {x:350, y:100, 'text-anchor':'end', 'font-size':12, fill:'var(--ink2)'}, svg, '100 % de la radiación neta');
+      read.appendChild(card(LE, 'LE (evaporación)', c.le + ' %'));
+      if (c.hg != null) read.appendChild(card('', 'H + G (la fuente no los separa)', c.hg + ' %', true));
+      else { read.appendChild(card(H, 'H (aire)', c.h + ' %')); read.appendChild(card(G, 'G (suelo)', c.g + ' %')); }
+      msg.textContent = c.m + ' (' + c.src + ')';
+      setPressed('#p1 button[data-caso]', function(b){ return b.dataset.caso === key; });
+    }
+    document.querySelectorAll('#p1 button[data-caso]').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.caso); }); });
+    show('cafe');
+  })();
+
+  // ---------- Lámina 2: calculadora de Bowen ----------
+  var Bowen = {
+    Ea: function(T){ return 6.1078 * Math.exp(17.27 * T / (T + 237.3)); },
+    calc: function(Rn, P, Tb, Hb, Ta, Ha){
+      var eb = this.Ea(Tb) * Hb / 100, ea = this.Ea(Ta) * Ha / 100;
+      var qb = 0.623 * eb / P, qa = 0.623 * ea / P;
+      var lam = 606.5 - 0.695 * (Tb + Ta) / 2;
+      var dT = Tb - Ta, dq = qb - qa;
+      var r = {eb:eb, ea:ea, qb:qb, qa:qa, lam:lam, dT:dT, dq:dq, ok:false};
+      if (!(dq > 0)) return r;
+      r.beta = 0.2374 * dT / (lam * dq);
+      if (!(1 + r.beta > 0)) return r;
+      r.ok = true; r.LE = Rn / (1 + r.beta); r.H = r.beta * r.LE;
+      return r;
+    }
+  };
+  window.__bowen = Bowen;
+  (function(){
+    var $ = function(i){ return document.getElementById(i); };
+    var CAL = 0.041868; // MJ m-2 por cal cm-2
+    var svg = $('bsvg');
+    function num(id, def){ var v = parseFloat($(id).value); return isNaN(v) ? def : v; }
+    function update(){
+      var Rn = num('bRn', 250), P = num('bP', 820);
+      $('bRno').textContent = Rn + ' cal cm⁻² día⁻¹'; $('bPo').textContent = P + ' mb';
+      var Tb = num('bTb', NaN), Hb = num('bHb', NaN), Ta = num('bTa', NaN), Ha = num('bHa', NaN);
+      var msg = $('bMsg'); clear(svg);
+      var dash = '–';
+      ['bBeta','bLE','bLEmj','bH','bHmj'].forEach(function(i){ $(i).textContent = dash; });
+      $('bAux').textContent = '';
+      if ([Tb,Hb,Ta,Ha].some(isNaN)){ msg.hidden = false; msg.textContent = 'Completa las cuatro lecturas de los sensores.'; return; }
+      var r = Bowen.calc(Rn, P, Tb, Hb, Ta, Ha);
+      $('bAux').textContent = 'Δq = ' + r.dq.toFixed(5) + ' g g⁻¹ · ΔT = ' + fmt(r.dT, 1) + ' °C · λ = ' + r.lam.toFixed(1) + ' cal g⁻¹';
+      if (!r.ok){ msg.hidden = false; msg.textContent = 'Con estos datos el método no funciona: el vapor debe disminuir con la altura (el cultivo es la fuente de vapor).'; return; }
+      $('bBeta').textContent = fmt(r.beta, 2);
+      $('bLE').textContent = fmt(r.LE, 0); $('bH').textContent = fmt(r.H, 0);
+      $('bLEmj').textContent = fmt(r.LE * CAL, 1); $('bHmj').textContent = fmt(r.H * CAL, 1);
+      if (r.beta < 0){ msg.hidden = false; msg.textContent = 'β negativo: el aire está más caliente que el cultivo y le entrega calor; pasa con aire seco y caliente que llega de un lote vecino.'; return; }
+      msg.hidden = true;
+      var fl = 1 / (1 + r.beta), wl = 340 * fl;
+      el('rect', {x:0, y:0, width:360, height:70, fill:'var(--surface)'}, svg);
+      el('rect', {x:10, y:14, width:wl, height:30, fill:'var(--lat)'}, svg);
+      el('rect', {x:10 + wl, y:14, width:340 - wl, height:30, fill:'var(--sun)'}, svg);
+      if (wl >= 60) el('text', {x:10 + wl/2, y:34, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'#fff'}, svg, 'LE ' + fmt(fl*100, 0) + ' %');
+      if (340 - wl >= 60) el('text', {x:10 + wl + (340-wl)/2, y:34, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'#1a1200'}, svg, 'H ' + fmt((1-fl)*100, 0) + ' %');
+      el('text', {x:10, y:62, 'font-size':12, fill:'var(--ink2)'}, svg, 'LE ' + fmt(fl*100, 0) + ' %  ·  H ' + fmt((1-fl)*100, 0) + ' %');
+    }
+    ['bRn','bP','bTb','bHb','bTa','bHa'].forEach(function(i){ $(i).addEventListener('input', update); });
+    update();
+  })();
+
+  // ---------- Lámina 3: luz bajo la cubierta ----------
+  (function(){
+    var $ = function(i){ return document.getElementById(i); };
+    var svg = $('p3svg');
+    var CUB = [
+      {n:'Sin cubierta', lo:100, hi:100, k:'none'},
+      {n:'Polietileno nuevo, una capa', lo:85, hi:87, k:'pe1'},
+      {n:'Polietileno nuevo, dos capas', lo:74, hi:77, k:'pe2'},
+      {n:'Malla 30 %', lo:70, hi:70, k:'mesh', sh:0.30},
+      {n:'Malla 50 %', lo:50, hi:50, k:'mesh', sh:0.50},
+      {n:'Malla 70 %', lo:30, hi:30, k:'mesh', sh:0.70},
+      {n:'Malla 90 %', lo:10, hi:10, k:'mesh', sh:0.90}
+    ];
+    var cur = 0;
+    function draw(){
+      var R = parseFloat($('cR').value), c = CUB[cur];
+      $('cRo').textContent = fmt(R, 1) + ' MJ m⁻² día⁻¹';
+      var lo = R * c.lo / 100, hi = R * c.hi / 100, tm = (c.lo + c.hi) / 200;
+      clear(svg);
+      el('rect', {x:0, y:0, width:360, height:300, fill:'var(--surface)'}, svg);
+      // sol
+      for (var r = 0; r < 8; r++){ var a = r*Math.PI/4; el('line', {x1:40+Math.cos(a)*22, y1:36+Math.sin(a)*22, x2:40+Math.cos(a)*29, y2:36+Math.sin(a)*29, stroke:'var(--sun)', 'stroke-width':2.5, 'stroke-linecap':'round'}, svg); }
+      el('circle', {cx:40, cy:36, r:17, fill:'var(--sun)'}, svg);
+      // flecha de entrada (grosor proporcional a la radiación de afuera)
+      var wIn = Math.max(2, R / 25 * 40), wOut = Math.max(1, wIn * tm);
+      var yC = 110;
+      el('path', {d:'M200 56 V'+(yC-12), stroke:'var(--sw)', 'stroke-width':wIn, fill:'none'}, svg);
+      el('polygon', {points:(200-wIn/2-6)+','+(yC-12)+' '+(200+wIn/2+6)+','+(yC-12)+' 200,'+(yC+2), fill:'var(--sw)'}, svg);
+      el('text', {x:200 + wIn/2 + 10, y:84, 'font-size':12, fill:'var(--ink2)'}, svg, 'afuera: ' + fmt(R, 1));
+      // cubierta
+      if (c.k === 'pe1' || c.k === 'pe2'){
+        var n = c.k === 'pe2' ? 2 : 1;
+        for (var i = 0; i < n; i++) el('rect', {x:90, y:yC + i*10, width:240, height:6, rx:3, fill:'var(--axis)', opacity:.75, stroke:'var(--ink2)', 'stroke-width':.6}, svg);
+        el('text', {x:336, y:yC - 8, 'text-anchor':'end', 'font-size':12, fill:'var(--ink2)'}, svg, c.n.toLowerCase());
+      } else if (c.k === 'mesh'){
+        var op = 0.25 + 0.7 * c.sh;
+        el('rect', {x:90, y:yC, width:240, height:12, fill:'none', stroke:'var(--ink2)', 'stroke-width':.8}, svg);
+        for (var xx = 90; xx <= 330; xx += 6) el('line', {x1:xx, y1:yC, x2:xx, y2:yC+12, stroke:'var(--ink)', 'stroke-width':1 + 2.2*c.sh, opacity:op}, svg);
+        el('text', {x:336, y:yC - 8, 'text-anchor':'end', 'font-size':12, fill:'var(--ink2)'}, svg, c.n.toLowerCase());
+      } else {
+        el('text', {x:336, y:yC - 8, 'text-anchor':'end', 'font-size':12, fill:'var(--ink2)'}, svg, 'sin cubierta');
+      }
+      // flecha de salida
+      var y0 = yC + 26;
+      el('path', {d:'M200 '+y0+' V196', stroke:'var(--sw)', 'stroke-width':wOut, fill:'none', opacity:.9}, svg);
+      el('polygon', {points:(200-wOut/2-6)+',196 '+(200+wOut/2+6)+',196 200,212', fill:'var(--sw)', opacity:.9}, svg);
+      var txt = c.lo === c.hi ? fmt(lo, 1) : fmt(lo, 1) + ' a ' + fmt(hi, 1);
+      el('text', {x:200 + wOut/2 + 10, y:178, 'font-size':12, fill:'var(--ink2)'}, svg, 'pasa: ' + txt);
+      // plantas y suelo
+      el('rect', {x:0, y:262, width:360, height:38, fill:'var(--soil)'}, svg);
+      for (var p = 0; p < 12; p++){ var px = 24 + p*28, py = 262; el('line', {x1:px, y1:py, x2:px, y2:py-22, stroke:'var(--plant)', 'stroke-width':2.5, 'stroke-linecap':'round'}, svg);
+        el('ellipse', {cx:px-6, cy:py-14, rx:6, ry:3.2, fill:'var(--plant)', transform:'rotate(-30 '+(px-6)+' '+(py-14)+')'}, svg);
+        el('ellipse', {cx:px+6, cy:py-19, rx:6, ry:3.2, fill:'var(--plant)', transform:'rotate(30 '+(px+6)+' '+(py-19)+')'}, svg); }
+      $('p3out').textContent = c.lo === c.hi
+        ? 'Llegan ' + fmt(lo, 1) + ' MJ m⁻² día⁻¹ (' + c.lo + ' % de lo de afuera)'
+        : 'Llegan entre ' + fmt(lo, 1) + ' y ' + fmt(hi, 1) + ' MJ m⁻² día⁻¹ (' + c.lo + ' a ' + c.hi + ' % de lo de afuera)';
+      setPressed('#p3 button[data-cub]', function(b){ return +b.dataset.cub === cur; });
+    }
+    document.querySelectorAll('#p3 button[data-cub]').forEach(function(b){ b.addEventListener('click', function(){ cur = +b.dataset.cub; draw(); }); });
+    $('cR').addEventListener('input', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 4 · Gradiente térmico y pisos térmicos</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --sun: #d98a1c; --soil: #8a6a47; --plant: #4f8a3c;
+  --night1: #18233a; --night2: #2c3d5e; --plate: #f3f1ea; --plateline: #e3e0d4;
+  --warn: #b4441c; --ok: #2f855a; --cold: #2a78d6; --warm: #d98a1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255,255,255,0.10);
+    --sun: #e6a03a; --soil: #6b5236; --plant: #5f9d4a;
+    --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+    --warn: #f08a5d; --ok: #4cb07f; --cold: #5b9cea; --warm: #e6a03a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255,255,255,0.10);
+  --sun: #e6a03a; --soil: #6b5236; --plant: #5f9d4a;
+  --night1: #0b1120; --night2: #1b2740; --plate: #151513; --plateline: #262622;
+  --warn: #f08a5d; --ok: #4cb07f; --cold: #5b9cea; --warm: #e6a03a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+sub, sup { line-height: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.15; margin: 72px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { font-size: 1.16rem; color: var(--ink2); max-width: 38em; }
+.sec-lead { color: var(--ink2); max-width: 44em; }
+.prose { max-width: 46em; }
+.src { font-size: .82rem; color: var(--muted); margin-top: 8px; max-width: 52em; }
+.short { font-size: 1.05rem; border-left: 4px solid var(--sun); padding: 4px 0 4px 14px; margin: 0 0 14px; }
+
+/* Navegación */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.themebtn { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+.themebtn:hover { background: var(--grid); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
+
+.hero { padding: 52px 0 6px; }
+.place { margin: 0 0 8px; color: var(--ink2); font-size: .95rem; }
+.question { border-left: 4px solid var(--sun); padding: 6px 0 6px 16px; margin: 22px 0 0; font-family: Georgia, serif; font-size: 1.2rem; max-width: 34em; }
+.btn { display: inline-block; font: inherit; font-size: .95rem; font-weight: 600; padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+.btn.sm { font-size: .85rem; padding: 6px 14px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Tablas */
+.tbl { border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; min-width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--grid); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl td.eqn { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; max-width: 100%; }
+
+/* Láminas */
+.plate { background: var(--plate); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 22px 0; background-image: linear-gradient(var(--plateline) 1px, transparent 1px), linear-gradient(90deg, var(--plateline) 1px, transparent 1px); background-size: 22px 22px; }
+.plate-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.plate-h .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; }
+.plate-h h3 { margin: 0; font-size: 1.15rem; }
+.plate p.how { color: var(--ink2); font-size: .95rem; margin-bottom: 12px; background: var(--surface); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.svgscroll { overflow-x: auto; }
+#m1svg { min-width: 560px; }
+#m2svg { min-width: 520px; }
+.plate svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.plate svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.panel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+.ctrls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.ctrl { margin-bottom: 14px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl label, .ctrl .lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .93rem; }
+.ctrl label output, .ctrl .lbl output { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); margin: 6px 0 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.card .k { font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.card .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .72rem; font-weight: 500; color: var(--ink2); }
+.card .v.txt { font-size: .95rem; line-height: 1.3; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.band-dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Ecuaciones */
+dl.vars { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .93rem; margin: 6px 0 12px; }
+dl.vars dt { font-family: "Cambria Math", Georgia, serif; font-weight: 700; }
+dl.vars dd { margin: 0; color: var(--ink2); }
+
+/* Tarjetas de agronomía */
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 16px; }
+.agro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.agro .num { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: .8rem; }
+.agro h3 { margin: 2px 0 8px; font-size: 1.12rem; }
+.agro p { font-size: .95rem; }
+
+/* Taller */
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.ex h3 { margin-top: 0; }
+details.sol { margin-top: 10px; border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--link); }
+details.sol ol, details.sol ul { padding-left: 1.3em; }
+.note { font-size: .9rem; color: var(--ink2); border-left: 3px solid var(--axis); padding-left: 12px; margin: 12px 0; }
+footer { margin: 80px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); }
+footer p { max-width: 60em; }
+.next { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">← Portada</a>
+      <a href="tema-3-balance-cultivo.html">← Tema 3</a>
+      <a href="#por-que">Por qué se enfría</a>
+      <a href="#colombia">Colombia</a>
+      <a href="#pisos">Pisos térmicos</a>
+      <a href="#inversion">Inversión</a>
+      <a href="#agronomia">Agronomía</a>
+      <a href="#ejercicio">Ejercicio</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button">Modo oscuro</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="place">Agroclimatología · Tema 4</p>
+  <h1>Tema 4: gradiente térmico y pisos térmicos</h1>
+  <p class="lead">En Colombia la altitud manda sobre la temperatura: subir 1000 m enfría el aire unos 6 °C. Pero de noche, en los valles, el aire frío puede quedarse abajo y la regla se invierte.</p>
+</header>
+
+<!-- 1. Por qué -->
+<section id="por-que">
+<h2>1. Por qué el aire se enfría al subir</h2>
+<div class="prose">
+<p class="short"><strong>La respuesta corta:</strong> el aire que sube encuentra menos presión, se expande y, al expandirse, se enfría.</p>
+<ul>
+  <li>El aire que asciende por una montaña se expande por la menor presión y se enfría; al bajar se comprime y se calienta (Goyal y Ramírez Builes, p. 87).</li>
+  <li><strong>Gradiente adiabático seco:</strong> 1 °C por cada 100 m que sube una masa de aire sin condensación (Lalić et al., 2018, p. 76). &laquo;Adiabático&raquo; quiere decir que la masa de aire no intercambia calor con lo que la rodea: se enfría solo por expandirse.</li>
+  <li><strong>Gradiente adiabático húmedo:</strong> cuando el vapor se condensa libera calor latente y el enfriamiento es menor, entre 0.4 y 0.8 °C por 100 m (Lalić, p. 76); unos 0.6 °C por 100 m dentro de una nube (Lalić, p. 106).</li>
+  <li><strong>Gradiente medio de la atmósfera:</strong> 6.5 °C por 1000 m hasta unos 11 km (Lalić, p. 18). La Guía OMM-N.° 8 (vol. I, cap. 3) usa este mismo valor, 0.0065 K por metro, para reducir la presión al nivel del mar.</li>
+</ul>
+<h3>Unidades</h3>
+<dl class="vars">
+  <dt>°C/100 m</dt><dd>Grados que baja la temperatura por cada 100 metros de subida.</dd>
+  <dt>msnm</dt><dd>Metros sobre el nivel del mar.</dd>
+  <dt>K</dt><dd>Kelvin. Una diferencia de 1 K es igual a una diferencia de 1 °C.</dd>
+</dl>
+<p class="src">Fuentes: Goyal y Ramírez Builes, p. 87; Lalić et al. (2018), p. 18, 76 y 106; OMM (2024), Guía OMM-N.° 8, vol. I, cap. 3.</p>
+</div>
+</section>
+
+<!-- 2. Colombia -->
+<section id="colombia">
+<h2>2. El gradiente en Colombia</h2>
+<div class="prose">
+<p class="short"><strong>La respuesta corta:</strong> en los trópicos el gradiente medido está entre 0.5 y 0.7 °C por 100 m (Goyal y Ramírez Builes, p. 77).</p>
+<ul>
+  <li><strong>Zona cafetera:</strong> 0.54 °C/100 m para la mínima, 0.60 para la media y 0.63 para la máxima (Federacafé, 1983, citado por Goyal, p. 77).</li>
+  <li><strong>Región Andina:</strong> 0.61 °C/100 m; las demás regiones, 0.55 a 0.58 (Goyal, p. 77).</li>
+  <li>A igual altitud, las laderas que dan a las grandes llanuras (Llanos Orientales, Llanura Atlántica y Pacífica) son unos 2 °C más frías que las laderas interiores, como las de las cuencas del Cauca y del Magdalena (Chávez y Jaramillo, 1998, citados por Goyal, p. 76).</li>
+</ul>
+<h3>Ecuaciones por región</h3>
+<p>Ecuaciones de Chávez y Jaramillo (1998), en Goyal y Ramírez Builes (p. 77, tabla 9). A es la altitud en m y T está en °C.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Región (rango de altitud)</th><th>Media</th><th>Máxima</th><th>Mínima</th></tr></thead>
+  <tbody>
+    <tr><td>Andina (100 a 4482 m)</td><td class="eqn">29.42 − 0.0061 A</td><td class="eqn">33.97 − 0.0058 A</td><td class="eqn">23.97 − 0.0059 A</td></tr>
+    <tr><td>Oriental (120 a 4000 m)</td><td class="eqn">27.37 − 0.0057 A</td><td class="eqn">32.13 − 0.0054 A</td><td class="eqn">22.63 − 0.0059 A</td></tr>
+    <tr><td>Atlántica (2 a 4000 m)</td><td class="eqn">27.72 − 0.0055 A</td><td class="eqn">33.06 − 0.0062 A</td><td class="eqn">23.10 − 0.0061 A</td></tr>
+    <tr><td>Pacífica (2 a 1850 m)</td><td class="eqn">27.05 − 0.0057 A</td><td>(no se da)</td><td>(no se da)</td></tr>
+  </tbody>
+</table></div>
+<p>El número que multiplica a A es el gradiente por metro: 0.0061 °C/m = 0.61 °C/100 m.</p>
+<p><strong>Ejemplo (cálculo propio):</strong> Facatativá, unos 2590 m, región Andina. Media: 29.42 − 0.0061 × 2590 = <strong>13.6 °C</strong>; máxima: <strong>18.9 °C</strong>; mínima: <strong>8.7 °C</strong>. Son promedios de la ecuación regional, no medidas de la estación.</p>
+<p class="src">Fuentes: Goyal y Ramírez Builes, p. 76-77 y tabla 9 (Chávez y Jaramillo, 1998; Federacafé, 1983). El ejemplo es cálculo propio.</p>
+</div>
+</section>
+
+<!-- 3. Pisos -->
+<section id="pisos">
+<h2>3. Pisos térmicos</h2>
+<div class="prose">
+<p class="short"><strong>La respuesta corta:</strong> un piso térmico es una franja de altitud con un rango de temperatura media característico. Más en el <a href="glosario.html#piso-termico">glosario</a>.</p>
+<p>Caldas propuso cinco pisos; el IDEAM (2025, nota técnica IDEAM-METEO/003-2025, tabla 1) los actualizó, renombró los dos más altos como muy frío y extremadamente frío y agregó el nival.</p>
+<div class="tscroll"><table class="tbl">
+  <thead><tr><th>Piso</th><th>Altitud (m)</th><th>Temperatura media</th></tr></thead>
+  <tbody>
+    <tr><td><span class="band-dot" style="background:#d98a1c"></span>Cálido</td><td>0 a 800</td><td>más de 24 °C</td></tr>
+    <tr><td><span class="band-dot" style="background:#8fae3c"></span>Templado</td><td>800 a 1800</td><td>18 a 24 °C</td></tr>
+    <tr><td><span class="band-dot" style="background:#2f9c6a"></span>Frío</td><td>1800 a 2800</td><td>12 a 18 °C</td></tr>
+    <tr><td><span class="band-dot" style="background:#2a78d6"></span>Muy frío</td><td>2800 a 3500</td><td>6 a 12 °C</td></tr>
+    <tr><td><span class="band-dot" style="background:#7a62c8"></span>Extremadamente frío</td><td>3500 a 4500</td><td>1.5 a 6 °C</td></tr>
+    <tr><td><span class="band-dot" style="background:#aab7c6"></span>Nival</td><td>4500 a 6300</td><td>menos de 1.5 °C</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Comparación (cálculo propio):</strong> con la ecuación Andina, 800 m da 24.5 °C, 1800 m da 18.4 °C y 2800 m da 12.3 °C, muy cerca de los límites de la tabla; a 3500 m da 8.1 °C, más que el límite de 6 °C. Los límites del IDEAM y la ecuación regional no son la misma cosa.</p>
+</div>
+
+<div class="plate" id="lam1">
+  <div class="plate-h"><span class="tag">Lámina 1</span><h3>Sube la montaña</h3></div>
+  <p class="how">Mueve la altitud y elige la región. El marcador sube por la montaña y el termómetro muestra la temperatura media de la ecuación regional.</p>
+  <div class="panel">
+    <div class="svgscroll"><svg id="m1svg" viewBox="0 0 600 380" role="img" aria-labelledby="m1title">
+      <title id="m1title">Montaña con franjas de colores por piso térmico, un marcador de altitud y un termómetro de temperatura media</title>
+    </svg></div>
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="m1alt">Altitud <output id="m1alto"></output></label>
+        <input id="m1alt" type="range" min="0" max="4500" step="10" value="2590">
+      </div>
+      <div class="ctrl">
+        <span class="lbl" id="m1reglbl">Región</span>
+        <div class="steps" style="margin:6px 0 0" role="group" aria-labelledby="m1reglbl" id="m1regs">
+          <button class="btn sm" type="button" data-reg="andina" aria-pressed="true">Andina</button>
+          <button class="btn sm" type="button" data-reg="oriental" aria-pressed="false">Oriental</button>
+          <button class="btn sm" type="button" data-reg="atlantica" aria-pressed="false">Atlántica</button>
+          <button class="btn sm" type="button" data-reg="pacifica" aria-pressed="false">Pacífica</button>
+        </div>
+        <p class="hint" id="m1rng"></p>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="card"><div class="k">Temperatura media</div><div class="v" id="m1tm"></div></div>
+        <div class="card"><div class="k">Temperatura máxima</div><div class="v" id="m1tx"></div></div>
+        <div class="card"><div class="k">Temperatura mínima</div><div class="v" id="m1tn"></div></div>
+        <div class="card"><div class="k">Piso térmico (IDEAM)</div><div class="v txt" id="m1piso"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Ecuaciones de Chávez y Jaramillo (1998), en Goyal y Ramírez Builes (p. 77). Pisos: IDEAM (2025).</p>
+</div>
+<p class="src">Fuentes: IDEAM (2025), nota técnica IDEAM-METEO/003-2025, tabla 1; Goyal y Ramírez Builes, p. 77 (tabla 9). La comparación es cálculo propio.</p>
+</section>
+
+<!-- 4. Inversión -->
+<section id="inversion">
+<h2>4. Cuando la regla se invierte: inversión térmica</h2>
+<div class="prose">
+<p class="short"><strong>La respuesta corta:</strong> en noches despejadas y sin viento, el aire junto al suelo se enfría más que el de arriba y la temperatura sube con la altura.</p>
+<ul>
+  <li>La inversión ocurre en noches claras y en calma, por la poca mezcla del aire y la falta de nubes (Goyal y Ramírez Builes, p. 77-78).</li>
+  <li>Las montañas se enfrían antes que los valles; el aire frío, más denso, baja por la ladera y se acumula en las hondonadas, donde aumenta el riesgo de heladas (Goyal, p. 68). Goyal (p. 119) llama a estos vientos que bajan de noche vientos catabáticos y los describe en la zona cafetera.</li>
+  <li>En un &laquo;lago de aire frío&raquo; en el fondo del valle la temperatura sube con la altitud, y las plantas pueden florecer antes más arriba que en el fondo (Lalić, p. 146).</li>
+  <li>La estabilidad de la inversión por radiación produce daño por helada (Lalić, p. 78). La pérdida de onda larga en noches despejadas se explicó en el <a href="tema-2-balance-energia.html">Tema 2</a>.</li>
+</ul>
+</div>
+
+<div class="plate" id="lam2">
+  <div class="plate-h"><span class="tag">Lámina 2</span><h3>Noche en el valle</h3></div>
+  <p class="how">Pulsa &laquo;Reproducir noche&raquo; y mira cómo el aire frío baja por la ladera y se acumula en el fondo. Después activa el viento y observa qué pasa con las capas.</p>
+  <div class="svgscroll"><svg id="m2svg" viewBox="0 0 640 360" role="img" aria-labelledby="m2title">
+    <title id="m2title">Corte de un valle de noche: aire frío que baja por las laderas y se acumula en el fondo, con tres termómetros en la cima, la media ladera y el fondo</title>
+  </svg></div>
+  <div class="steps" style="margin:12px 0 8px" role="group" aria-label="Controles de la animación">
+    <button class="btn sm main" id="m2play" type="button">Reproducir noche</button>
+    <button class="btn sm" id="m2wind" type="button" aria-pressed="false">Viento: apagado</button>
+  </div>
+  <p id="m2info" class="how" aria-live="polite" style="margin:0">Aún es de tarde. Pulsa &laquo;Reproducir noche&raquo;.</p>
+  <p class="src">Esquema cualitativo basado en Goyal (p. 67-68) y Lalić (p. 146).</p>
+</div>
+<p class="src">Fuentes: Goyal y Ramírez Builes, p. 67-68, 77-78 y 119; Lalić et al. (2018), p. 78 y 146.</p>
+</section>
+
+<!-- 5. Agronomía -->
+<section id="agronomia">
+<h2>5. ¿Por qué importa en agronomía?</h2>
+<div class="grid2">
+  <article class="agro"><div class="num">01</div><h3>Estima la temperatura de un lote sin estación</h3>
+    <p>Con la altitud del lote y la ecuación de su región obtienes una temperatura media, máxima y mínima aproximada.</p></article>
+  <article class="agro"><div class="num">02</div><h3>Ubica el cultivo en su piso</h3>
+    <p>El piso térmico resume el rango de temperatura media del lugar donde va el cultivo.</p></article>
+  <article class="agro"><div class="num">03</div><h3>Evita las hondonadas</h3>
+    <p>El aire frío se acumula en el fondo y allí hiela primero.</p></article>
+  <article class="agro"><div class="num">04</div><h3>Lee bien la estación</h3>
+    <p>La OMM pide no ubicar estaciones en hondonadas ni junto a laderas empinadas, porque medirían condiciones solo locales.</p>
+    <p class="src">OMM (2024), Guía OMM-N.° 8, vol. I, cap. 1.</p></article>
+</div>
+</section>
+
+<!-- 6. Ejercicio -->
+<section id="ejercicio">
+<h2>6. Ejercicio</h2>
+<div class="ex">
+  <h3>¿Ladera o valle para un cultivo sensible a las heladas?</h3>
+  <p class="note">Datos inventados para practicar.</p>
+  <p>Tres lotes de la misma finca, en la Sabana. Hay termómetros de mínima a 1.5 m en el fondo del valle (2550 m), a media ladera (2650 m) y en la cima (2750 m). Temperaturas mínimas en °C durante cinco noches despejadas y sin viento:</p>
+  <div class="tscroll"><table class="tbl">
+    <thead><tr><th>Noche</th><th class="n">Fondo (2550 m)</th><th class="n">Media ladera (2650 m)</th><th class="n">Cima (2750 m)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="n">−1.5</td><td class="n">2.5</td><td class="n">1.5</td></tr>
+      <tr><td>2</td><td class="n">−2.0</td><td class="n">2.0</td><td class="n">1.0</td></tr>
+      <tr><td>3</td><td class="n">0.5</td><td class="n">3.0</td><td class="n">2.0</td></tr>
+      <tr><td>4</td><td class="n">−1.0</td><td class="n">2.5</td><td class="n">1.5</td></tr>
+      <tr><td>5</td><td class="n">1.0</td><td class="n">3.5</td><td class="n">2.5</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Pregunta:</strong> ¿qué patrón ves frente al gradiente normal? ¿En qué lote sembrarías un cultivo sensible a las heladas?</p>
+  <details class="sol"><summary>Ver cómo se resuelve</summary>
+    <ul>
+      <li>Con el gradiente de la mínima de la región Andina (0.59 °C por 100 m, tabla 9), el fondo debería ser unos 0.6 °C más caliente que la media ladera. Ocurre lo contrario: el fondo es en promedio 3.3 °C más frío (promedios: fondo −0.6; media ladera 2.7; cima 1.7 °C).</li>
+      <li>Es una inversión con aire frío acumulado en el fondo: el fondo bajó de 0 °C en tres de cinco noches; la media ladera nunca.</li>
+      <li><strong>Decisión:</strong> la media ladera es el lote más seguro; el fondo del valle es el de más riesgo.</li>
+      <li><strong>Qué no se puede concluir:</strong> son cinco noches despejadas y en calma; no dicen qué pasa en noches nubladas o con viento, ni en otros años. Un termómetro a 1.5 m no mide la temperatura de la hoja ni la del suelo, que de noche pueden estar más frías. Y no dice si el cultivo se daña: eso depende de su umbral de daño, que no está en estos datos.</li>
+    </ul>
+  </details>
+</div>
+<div class="next">
+  <p style="margin:0"><strong>Siguiente:</strong> <a href="tema-5-humedad-dpv.html">Tema 5: humedad y déficit de presión de vapor</a></p>
+</div>
+</section>
+
+<footer>
+  <p><strong>Fuentes.</strong></p>
+  <p>Lalić et al. (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. p. 18, 76, 78, 106, 146.</p>
+  <p>Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. p. 67-68, 76-78, 87, 119; tabla 9 (Chávez y Jaramillo, 1998).</p>
+  <p>IDEAM (2025). Nota técnica IDEAM-METEO/003-2025, actualización de la clasificación de Caldas-Lang, tabla 1. <a href="https://bart.ideam.gov.co/meteorologia/NOTAS_TECNICAS/NT_IDEAM-2025-003_ACTUALIZACION_CALDAS_LANG.pdf">En línea</a>.</p>
+  <p>Organización Meteorológica Mundial (2024). <em>Guía de Instrumentos y Métodos de Observación</em> (OMM-N.° 8), vol. I, cap. 1 y 3.</p>
+  <p>Los dibujos son propios y los esquemas son simplificados con fines didácticos. Material de apoyo para el curso de Agroclimatología.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- Tema claro / oscuro ----------
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ btn.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+  try { var saved = localStorage.getItem('tema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch(e){} label(); });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function fmt(x, d){ return x.toFixed(d).replace('-', '−'); }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ============ LÁMINA 1: Sube la montaña ============
+  var REG = {
+    andina:    { nombre: 'Andina',    lo: 100, hi: 4482, med: [29.42, 0.0061], max: [33.97, 0.0058], min: [23.97, 0.0059] },
+    oriental:  { nombre: 'Oriental',  lo: 120, hi: 4000, med: [27.37, 0.0057], max: [32.13, 0.0054], min: [22.63, 0.0059] },
+    atlantica: { nombre: 'Atlántica', lo: 2,   hi: 4000, med: [27.72, 0.0055], max: [33.06, 0.0062], min: [23.10, 0.0061] },
+    pacifica:  { nombre: 'Pacífica',  lo: 2,   hi: 1850, med: [27.05, 0.0057], max: null, min: null }
+  };
+  var PISOS = [
+    { n: 'Cálido',              a: 0,    b: 800,  c: '#d98a1c', t: 'más de 24 °C' },
+    { n: 'Templado',            a: 800,  b: 1800, c: '#8fae3c', t: '18 a 24 °C' },
+    { n: 'Frío',                a: 1800, b: 2800, c: '#2f9c6a', t: '12 a 18 °C' },
+    { n: 'Muy frío',            a: 2800, b: 3500, c: '#2a78d6', t: '6 a 12 °C' },
+    { n: 'Extremadamente frío', a: 3500, b: 4500, c: '#7a62c8', t: '1.5 a 6 °C' },
+    { n: 'Nival',               a: 4500, b: 6300, c: '#aab7c6', t: 'menos de 1.5 °C' }
+  ];
+  function pisoDe(alt){ for (var i = 0; i < PISOS.length; i++) if (alt < PISOS[i].b) return PISOS[i]; return PISOS[PISOS.length - 1]; }
+  function temp(eq, alt){ return eq[0] - eq[1] * alt; }
+  // Calcula las salidas de la lámina 1 (también se usa para pruebas)
+  function calc(regKey, alt){
+    var r = REG[regKey], dentro = alt >= r.lo && alt <= r.hi;
+    return {
+      dentro: dentro,
+      med: dentro ? temp(r.med, alt) : null,
+      max: dentro && r.max ? temp(r.max, alt) : null,
+      min: dentro && r.min ? temp(r.min, alt) : null,
+      piso: pisoDe(alt)
+    };
+  }
+  window.__t4calc = calc;
+
+  var svg1 = document.getElementById('m1svg');
+  var Y0 = 340, PX = 310 / 6300; // y de 0 m y píxeles por metro
+  function yAlt(a){ return Y0 - a * PX; }
+  var defs = el('defs', {}, svg1);
+  var cp = el('clipPath', { id: 'm1clip' }, defs);
+  el('polygon', { points: '170,340 320,30 470,340' }, cp);
+  var sky = el('rect', { x: 0, y: 0, width: 600, height: 380, rx: 12, style: 'fill:var(--surface)' }, svg1);
+  var g = el('g', { 'clip-path': 'url(#m1clip)' }, svg1);
+  PISOS.forEach(function(p){ el('rect', { x: 150, y: yAlt(p.b), width: 340, height: (p.b - p.a) * PX + 0.5, fill: p.c }, g); });
+  el('polygon', { points: '170,340 320,30 470,340', fill: 'none', style: 'stroke:var(--ink2)', 'stroke-width': 1.5 }, svg1);
+  el('line', { x1: 150, y1: Y0, x2: 500, y2: Y0, style: 'stroke:var(--ink2)', 'stroke-width': 2 }, svg1);
+  // Leyenda a la izquierda
+  PISOS.forEach(function(p){
+    var ym = yAlt((p.a + p.b) / 2);
+    el('rect', { x: 8, y: ym - 6, width: 12, height: 12, rx: 3, fill: p.c }, svg1);
+    var t = el('text', { x: 26, y: ym - 1, 'font-size': 11, 'font-weight': 700, style: 'fill:var(--ink)' }, svg1, p.n);
+    el('text', { x: 26, y: ym + 11, 'font-size': 10, style: 'fill:var(--ink2)' }, svg1, p.a + ' a ' + p.b + ' m');
+  });
+  // Marcador
+  var mk = el('g', {}, svg1);
+  var mkLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 0, style: 'stroke:var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, mk);
+  var mkDot = el('circle', { r: 8, style: 'fill:var(--ink);stroke:var(--surface)', 'stroke-width': 2.5 }, mk);
+  var mkTxt = el('text', { 'font-size': 12, 'font-weight': 700, style: 'fill:var(--ink)' }, mk);
+  // Termómetro
+  var TX = 545, TT = 60, TB = 300, TMIN = -5, TMAX = 30;
+  function yT(v){ return TB - (v - TMIN) / (TMAX - TMIN) * (TB - TT); }
+  el('rect', { x: TX - 8, y: TT - 6, width: 16, height: TB - TT + 14, rx: 8, style: 'fill:var(--plate);stroke:var(--axis)', 'stroke-width': 1.5 }, svg1);
+  var thFill = el('rect', { x: TX - 4, y: TB, width: 8, height: 0, rx: 3, fill: '#999' }, svg1);
+  var thBulb = el('circle', { cx: TX, cy: TB + 16, r: 14, fill: '#999', style: 'stroke:var(--axis)', 'stroke-width': 1.5 }, svg1);
+  [0, 10, 20, 30].forEach(function(v){
+    el('line', { x1: TX + 10, y1: yT(v), x2: TX + 16, y2: yT(v), style: 'stroke:var(--ink2)' }, svg1);
+    el('text', { x: TX + 19, y: yT(v) + 4, 'font-size': 10, style: 'fill:var(--ink2)' }, svg1, v + '');
+  });
+  el('text', { x: TX, y: 28, 'font-size': 11, 'text-anchor': 'middle', style: 'fill:var(--ink2)' }, svg1, '°C media');
+  var thTxt = el('text', { x: TX, y: 362, 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle', style: 'fill:var(--ink)' }, svg1);
+
+  var sl = document.getElementById('m1alt'), regKey = 'andina';
+  function upd1(){
+    var alt = +sl.value, r = REG[regKey], c = calc(regKey, alt);
+    document.getElementById('m1alto').textContent = alt + ' m';
+    document.getElementById('m1rng').textContent = r.nombre + ': la ecuación vale de ' + r.lo + ' a ' + r.hi + ' m' + (r.max ? '.' : ', y solo se da la temperatura media.');
+    var FR = 'Fuera del rango de la ecuación';
+    var nd = 'No se da en la fuente';
+    document.getElementById('m1tm').innerHTML = c.dentro ? fmt(c.med, 1) + ' <small>°C</small>' : '<span style="font-size:.85rem">' + FR + '</span>';
+    document.getElementById('m1tx').innerHTML = !c.dentro ? '<span style="font-size:.85rem">' + FR + '</span>' : (c.max === null ? '<span style="font-size:.85rem">' + nd + '</span>' : fmt(c.max, 1) + ' <small>°C</small>');
+    document.getElementById('m1tn').innerHTML = !c.dentro ? '<span style="font-size:.85rem">' + FR + '</span>' : (c.min === null ? '<span style="font-size:.85rem">' + nd + '</span>' : fmt(c.min, 1) + ' <small>°C</small>');
+    document.getElementById('m1piso').innerHTML = '<span class="band-dot" style="background:' + c.piso.c + '"></span>' + c.piso.n + ' <small>(' + c.piso.t + ')</small>';
+    // Dibujo
+    var y = yAlt(alt), x = 320 + (y - 30) * (150 / 310);
+    mkLine.setAttribute('x1', x); mkLine.setAttribute('y1', y); mkLine.setAttribute('x2', 490); mkLine.setAttribute('y2', y);
+    mkDot.setAttribute('cx', x); mkDot.setAttribute('cy', y);
+    mkTxt.setAttribute('y', y - 6); mkTxt.setAttribute('x', x + 12);
+    mkTxt.textContent = alt + ' m';
+    if (c.dentro) {
+      var v = Math.max(TMIN, Math.min(TMAX, c.med)), col = c.piso.c;
+      thFill.setAttribute('y', yT(v)); thFill.setAttribute('height', TB - yT(v) + 4); thFill.setAttribute('fill', col); thBulb.setAttribute('fill', col);
+      thTxt.textContent = fmt(c.med, 1) + ' °C';
+    } else {
+      thFill.setAttribute('height', 0); thBulb.setAttribute('fill', '#999'); thTxt.textContent = 'Fuera del rango';
+    }
+  }
+  sl.addEventListener('input', upd1);
+  var rb = document.querySelectorAll('#m1regs button');
+  Array.prototype.forEach.call(rb, function(b){
+    b.addEventListener('click', function(){
+      regKey = b.getAttribute('data-reg');
+      Array.prototype.forEach.call(rb, function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      upd1();
+    });
+  });
+  upd1();
+
+  // ============ LÁMINA 2: Noche en el valle ============
+  var s2 = document.getElementById('m2svg');
+  var d2 = el('defs', {}, s2);
+  var gr = el('linearGradient', { id: 'nightg', x1: 0, y1: 0, x2: 0, y2: 1 }, d2);
+  el('stop', { offset: '0%', 'stop-color': 'var(--night1)' }, gr);
+  el('stop', { offset: '100%', 'stop-color': 'var(--night2)' }, gr);
+  var dayBg = el('rect', { x: 0, y: 0, width: 640, height: 360, rx: 12, style: 'fill:var(--plate)' }, s2);
+  var nightBg = el('rect', { x: 0, y: 0, width: 640, height: 360, rx: 12, fill: 'url(#nightg)', opacity: 0 }, s2);
+  var stars = el('g', { opacity: 0 }, s2);
+  [[60,30],[130,60],[210,25],[300,45],[380,22],[450,52],[520,30],[590,60],[340,80]].forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 1.6, fill: '#fff' }, stars); });
+  // Terreno
+  var terrain = 'M0,70 L250,290 L390,290 L640,70 L640,360 L0,360 Z';
+  var cold = el('polygon', { points: '0,0 0,0 0,0', style: 'fill:var(--cold)', opacity: 0 }, s2);
+  el('path', { d: terrain, style: 'fill:var(--soil)' }, s2);
+  el('path', { d: 'M0,70 L250,290 L390,290 L640,70', fill: 'none', style: 'stroke:var(--plant)', 'stroke-width': 4, 'stroke-linejoin': 'round' }, s2);
+  // Partículas
+  var parts = [], gp = el('g', {}, s2), N = 26;
+  for (var i = 0; i < N; i++) {
+    parts.push({ side: i % 2 ? 1 : -1, t: Math.random() * 0.9, v: 0.12 + Math.random() * 0.12, pool: false, wait: 0, px: 0, py: 0, ph: Math.random() * 6.28,
+      c: el('circle', { r: 3.2, style: 'fill:var(--cold)', opacity: 0 }, gp) });
+  }
+  // Flechas de viento
+  var wg = el('g', { opacity: 0 }, s2);
+  [[40, 25], [170, 14], [300, 24], [430, 12], [560, 26]].forEach(function(p){
+    el('path', { d: 'M' + p[0] + ',' + p[1] + ' h56 m-9,-6 l9,6 l-9,6', fill: 'none', style: 'stroke:var(--ink2)', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, wg);
+  });
+  // Termómetros
+  function thermo(x, gy, nombre){
+    var g = el('g', {}, s2), top = gy - 56;
+    el('rect', { x: x - 5, y: top, width: 10, height: 40, rx: 5, style: 'fill:var(--plate);stroke:var(--axis)', 'stroke-width': 1.5 }, g);
+    var fill = el('rect', { x: x - 2.5, y: top + 12, width: 5, height: 28, rx: 2, fill: '#999' }, g);
+    var bulb = el('circle', { cx: x, cy: gy - 12, r: 8, fill: '#999', style: 'stroke:var(--axis)', 'stroke-width': 1.5 }, g);
+    var nm = el('text', { x: x, y: top - 20, 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle', style: 'fill:var(--ink)' }, g, nombre);
+    var st = el('text', { x: x, y: top - 6, 'font-size': 11, 'text-anchor': 'middle', style: 'fill:var(--ink)' }, g, '');
+    return { fill: fill, bulb: bulb, st: st, nm: nm };
+  }
+  var TH = [ thermo(52, 110, 'Cima'), thermo(160, 205, 'Media ladera'), thermo(320, 290, 'Fondo') ];
+  function mix(c){ // c de 0 (cálido) a 1 (frío)
+    var a = [217, 138, 28], b = [42, 120, 214], r = [];
+    for (var k = 0; k < 3; k++) r.push(Math.round(a[k] + (b[k] - a[k]) * Math.min(1, c)));
+    return 'rgb(' + r.join(',') + ')';
+  }
+  var prog = 0, wm = 0, playing = false, windOn = false, last = 0, lastMsg = '';
+  function xL(y){ return (y - 70) * 250 / 220; }
+  function render(){
+    var lvl = prog * (1 - 0.85 * wm);          // altura relativa de la capa fría
+    var h = lvl * 120, yt = 290 - h;
+    if (h < 2) { cold.setAttribute('opacity', 0); }
+    else {
+      cold.setAttribute('points', xL(yt) + ',' + yt + ' ' + (640 - xL(yt)) + ',' + yt + ' 390,290 250,290');
+      cold.setAttribute('opacity', 0.32 * Math.min(1, lvl * 3));
+    }
+    nightBg.setAttribute('opacity', Math.min(1, prog * 1.5));
+    stars.setAttribute('opacity', Math.max(0, prog * 1.5 - 0.5));
+    wg.setAttribute('opacity', wm * 0.9);
+    // frío relativo: sin viento, el fondo es el más frío; con viento, se igualan
+    var cs = [ 0.50 * prog, 0.22 * prog, 1.0 * prog ], cw = [ 0.45 * prog, 0.45 * prog, 0.45 * prog ], cc = [];
+    for (var i = 0; i < 3; i++) { cc[i] = cs[i] + (cw[i] - cs[i]) * wm; }
+    var mx = Math.max.apply(null, cc), mn = Math.min.apply(null, cc), spread = mx - mn;
+    for (var j = 0; j < 3; j++) {
+      var col = mix(cc[j] * 1.0);
+      TH[j].fill.setAttribute('fill', col); TH[j].bulb.setAttribute('fill', col);
+      var tc = prog > 0.35 ? 'fill:#fff' : 'fill:var(--ink)';
+      TH[j].st.setAttribute('style', tc); TH[j].nm.setAttribute('style', tc);
+      TH[j].st.textContent =spread < 0.1 ? 'parecido' : (cc[j] === mx ? 'más frío' : 'menos frío');
+    }
+    var msg;
+    if (prog < 0.05) msg = 'Aún es de tarde. Pulsa «Reproducir noche».';
+    else if (prog < 0.98) msg = 'Cae la noche: el aire junto a las laderas se enfría, pesa más y baja.';
+    else if (wm < 0.5) msg = 'Sin viento, el aire frío se acumuló en el fondo: ahí está el termómetro más frío y ahí hiela primero.';
+    else msg = 'Con viento, las capas se mezclan y el fondo deja de ser el más frío: se reduce el riesgo de helada.';
+    if (msg !== lastMsg) { document.getElementById('m2info').textContent = msg; lastMsg = msg; }
+  }
+  function step(ts){
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
+    if (playing) { prog += dt / 9; if (prog >= 1) { prog = 1; playing = false; } }
+    var wt = windOn ? 1 : 0; wm += (wt - wm) * Math.min(1, dt * 2.5);
+    if (Math.abs(wt - wm) < 0.002) wm = wt;
+    var vis = Math.min(1, prog * 3);
+    var lvl = prog * (1 - 0.85 * wm), h = lvl * 120;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p.pool) {
+        p.t += p.v * dt * (0.4 + prog) * (1 - 0.5 * wm);
+        var yy = 70 + 220 * p.t, xx = 250 * p.t;
+        if (p.side > 0) xx = 640 - xx;
+        xx += wm * Math.sin(ts / 500 + p.ph) * 14;
+        p.c.setAttribute('cx', xx); p.c.setAttribute('cy', yy - 5);
+        if (p.t >= 1) { p.pool = true; p.wait = 2 + Math.random() * 4; p.px = 255 + Math.random() * 130; p.py = Math.random(); }
+      } else {
+        p.wait -= dt;
+        var span = Math.max(8, h - 6) * (1 + wm * 0.3);
+        var py = 284 - p.py * span + wm * Math.sin(ts / 400 + p.ph) * 18;
+        var px = p.px + Math.sin(ts / 900 + p.ph) * 6 + wm * Math.cos(ts / 450 + p.ph) * 40;
+        p.c.setAttribute('cx', px); p.c.setAttribute('cy', py);
+        if (p.wait <= 0) { p.pool = false; p.t = Math.random() * 0.25; }
+      }
+      p.c.setAttribute('opacity', vis * 0.85);
+    }
+    render();
+
+  }
+  var playBtn = document.getElementById('m2play'), windBtn = document.getElementById('m2wind');
+  playBtn.addEventListener('click', function(){
+    prog = 0; for (var i = 0; i < parts.length; i++) { parts[i].pool = false; parts[i].t = Math.random() * 0.9; }
+    if (reduce) { prog = 1; playing = false; } else { playing = true; }
+    render();
+  });
+  windBtn.addEventListener('click', function(){
+    windOn = !windOn;
+    windBtn.setAttribute('aria-pressed', windOn ? 'true' : 'false');
+    windBtn.textContent = windOn ? 'Viento: encendido' : 'Viento: apagado';
+    if (reduce) { wm = windOn ? 1 : 0; render(); }
+  });
+  window.__t4 = { state: function(){ return { prog: prog, wm: wm, labels: TH.map(function(t){ return t.st.textContent; }) }; }, finish: function(){ prog = 1; playing = false; }, step: step };
+  render();
+  function frame(ts){ step(ts); requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

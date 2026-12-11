@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 7 · Evapotranspiración</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --sun: #d98a1c; --sw: #e0a11b; --lw: #d0553a; --lat: #2a78d6; --sen: #2f855a;
+  --plate: #f3f1ea; --plateline: #e3e0d4;
+  --warn: #b4441c; --ok: #2f855a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255,255,255,0.10);
+    --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+    --plate: #151513; --plateline: #262622;
+    --warn: #f08a5d; --ok: #4cb07f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255,255,255,0.10);
+  --sun: #e6a03a; --sw: #e6b13a; --lw: #e7735a; --lat: #5b9cea; --sen: #4cb07f;
+  --plate: #151513; --plateline: #262622;
+  --warn: #f08a5d; --ok: #4cb07f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+sub, sup { line-height: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { overflow-wrap: anywhere; font-size: clamp(2rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.15; margin: 72px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { font-size: 1.16rem; color: var(--ink2); max-width: 38em; }
+.prose { max-width: 46em; }
+.src { font-size: .82rem; color: var(--muted); margin-top: 8px; max-width: 52em; }
+
+/* Navegación */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.themebtn { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+.themebtn:hover { background: var(--grid); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
+
+.hero { padding: 52px 0 6px; }
+.place { margin: 0 0 8px; color: var(--ink2); font-size: .95rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.btn { display: inline-block; font: inherit; font-size: .95rem; font-weight: 600; padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+.btn.sm { font-size: .85rem; padding: 6px 14px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Tablas */
+.tbl { border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; min-width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--grid); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; max-width: 100%; }
+
+/* Láminas */
+.plate { background: var(--plate); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 22px 0; background-image: linear-gradient(var(--plateline) 1px, transparent 1px), linear-gradient(90deg, var(--plateline) 1px, transparent 1px); background-size: 22px 22px; }
+.plate-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.plate-h .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; }
+.plate-h h3 { margin: 0; font-size: 1.15rem; }
+.plate p.how { color: var(--ink2); font-size: .95rem; margin-bottom: 12px; background: var(--surface); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.panel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+.ctrls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.ctrl { margin-bottom: 14px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl label, .ctrl .lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .93rem; }
+.ctrl label output, .ctrl .lbl output { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); margin: 6px 0 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.card .k { font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.card .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .72rem; font-weight: 500; color: var(--ink2); }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.grp { margin: 0 0 12px; }
+.grp .lbl { font-weight: 600; font-size: .93rem; margin-bottom: 6px; }
+
+/* Barras */
+.split { display: flex; height: 30px; border-radius: 8px; overflow: hidden; border: 1px solid var(--axis); background: var(--grid); }
+.split > div { height: 100%; transition: width .15s; }
+.split .rad { background: var(--sun); }
+.split .aer { background: var(--s1); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .88rem; margin-top: 6px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.bars { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.brow { margin-bottom: 14px; }
+.brow:last-child { margin-bottom: 0; }
+.brow .bl { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+.brow .bl span:last-child { font-variant-numeric: tabular-nums; color: var(--ink2); font-weight: 500; }
+.track { height: 26px; background: var(--grid); border-radius: 6px; position: relative; overflow: hidden; }
+.track > div { position: absolute; top: 0; left: 0; height: 100%; transition: width .15s; }
+.track .b0 { background: var(--s3); }
+.track .bc { background: var(--sun); }
+.track .bcx { background: var(--sun); opacity: .45; }
+
+/* Ecuaciones */
+.eq { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+dl.vars { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .93rem; margin: 6px 0 12px; }
+dl.vars dt { font-family: "Cambria Math", Georgia, serif; font-weight: 700; }
+dl.vars dd { margin: 0; color: var(--ink2); }
+
+/* Tarjetas de agronomía */
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 16px; }
+.agro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.agro .num { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: .8rem; }
+.agro h3 { margin: 2px 0 8px; font-size: 1.12rem; }
+.agro p { font-size: .95rem; }
+
+/* Taller */
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.ex h3 { margin-top: 0; }
+details.sol { margin-top: 10px; border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--link); }
+details.sol ol, details.sol ul { padding-left: 1.3em; }
+footer { margin: 80px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); }
+footer p { max-width: 60em; }
+footer a { word-break: break-all; }
+.next { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 24px; }
+.aviso { background: var(--surface); border: 1px solid var(--warn); border-left-width: 5px; border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: .95rem; }
+.aviso p { margin: 0; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">← Portada</a>
+      <a href="tema-6-grados-dia.html">← Tema 6</a>
+      <a href="#conceptos">Conceptos</a>
+      <a href="#factores">Factores</a>
+      <a href="#penman">Penman-Monteith</a>
+      <a href="#hargreaves">Hargreaves</a>
+      <a href="#kc">Kc</a>
+      <a href="#ejercicio">Ejercicio</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button">Modo oscuro</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="place">Agroclimatología · Tema 7</p>
+  <h1>Tema 7: evapotranspiración</h1>
+  <p class="lead">Cuánta agua pierde un cultivo depende de dos cosas: la energía que recibe y la capacidad del aire de llevarse el vapor. La ecuación de FAO Penman-Monteith junta las dos.</p>
+  <div class="cta">
+    <a class="btn main" href="#penman">Ir a la calculadora ↓</a>
+    <a class="btn" href="#ejercicio">Ver el ejercicio</a>
+  </div>
+</header>
+
+<!-- 1. Conceptos -->
+<section id="conceptos">
+<h2>1. Qué es y cómo se separa</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> la evapotranspiración (ET) es el agua que sale del lote por evaporación del suelo y transpiración de las plantas; se calcula primero para un cultivo de referencia (ET<sub>0</sub>) y luego se ajusta al cultivo (ET<sub>c</sub>).</p>
+<ul>
+  <li><strong>ET<sub>0</sub>, evapotranspiración de referencia:</strong> la de un pasto de referencia hipotético de 0.12 m de altura, resistencia superficial de 70 s m<sup>−1</sup> y albedo de 0.23 (Lalić et al., 2018, p. 127). Depende solo de las condiciones meteorológicas (Lalić, p. 70).</li>
+  <li><strong>ET<sub>c</sub>, evapotranspiración del cultivo:</strong> además depende del cultivo y del suelo (Lalić, p. 70).</li>
+</ul>
+<div class="eq">ET<sub>c</sub> = K<sub>c</sub> · ET<sub>0</sub></div>
+<p class="src" style="margin-top:0;margin-bottom:12px">Goyal y Ramírez Builes, ec. 127, p. 142; FAO-56, ec. 58.</p>
+<p><strong>Unidades:</strong> mm día<sup>−1</sup> (milímetros por día: una lámina de 1 mm sobre 1 m² son 1 litro de agua). R<sub>n</sub> en MJ m<sup>−2</sup> día<sup>−1</sup> (<a href="tema-3-balance-cultivo.html">Tema 3</a>). 1 mm día<sup>−1</sup> de agua evaporada equivale a 2.45 MJ m<sup>−2</sup> día<sup>−1</sup>; por eso aparece el factor 0.408 = 1/2.45 (Lalić, ec. E7.2, p. 321).</p>
+</div>
+</section>
+
+<!-- 2. Factores -->
+<section id="factores">
+<h2>2. Energía y aire seco</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> la radiación da la energía para evaporar; el viento y el déficit de presión de vapor se llevan el vapor.</p>
+<ul>
+  <li>La Guía OMM-N.° 8 (2024, vol. I, cap. 10, p. 412) divide los factores en variables energéticas (la radiación) y aerodinámicas: la velocidad del viento y la diferencia de presión de vapor rigen la transferencia del vapor.</li>
+  <li>Lalić (p. 267): el viento reemplaza el aire húmedo sobre el suelo y el dosel por aire más seco y así aumenta la evapotranspiración.</li>
+  <li>El déficit de presión de vapor (DPV) se explica en el <a href="tema-5-humedad-dpv.html">Tema 5</a> y la radiación neta R<sub>n</sub> en el <a href="tema-3-balance-cultivo.html">Tema 3</a>.</li>
+</ul>
+<p class="src">Fuentes: Organización Meteorológica Mundial (2024), Guía OMM-N.° 8, vol. I, cap. 10, p. 412. Lalić et al. (2018), p. 267.</p>
+</div>
+</section>
+
+<!-- 3. Penman-Monteith -->
+<section id="penman">
+<h2>3. La ecuación FAO Penman-Monteith</h2>
+<div class="prose">
+<p>Ecuación (Lalić, ec. 7.9, p. 127, y ec. E7.2, p. 321; Allen et al., 1998, FAO-56, ec. 6):</p>
+<div class="eq">ET<sub>0</sub> = [0.408 Δ (R<sub>n</sub> − G) + γ (900 / (T + 273)) u<sub>2</sub> (e<sub>s</sub> − e<sub>a</sub>)] / [Δ + γ (1 + 0.34 u<sub>2</sub>)]</div>
+<dl class="vars">
+  <dt>ET<sub>0</sub></dt><dd>evapotranspiración de referencia (mm día<sup>−1</sup>).</dd>
+  <dt>R<sub>n</sub>, G</dt><dd>radiación neta y flujo de calor del suelo (MJ m<sup>−2</sup> día<sup>−1</sup>); por día G ≈ 0 (<a href="tema-3-balance-cultivo.html">Tema 3</a>).</dd>
+  <dt>T</dt><dd>temperatura media a 2 m (°C).</dd>
+  <dt>u<sub>2</sub></dt><dd>velocidad del viento a 2 m (m s<sup>−1</sup>, metros por segundo).</dd>
+  <dt>e<sub>s</sub> − e<sub>a</sub></dt><dd>déficit de presión de vapor (kPa).</dd>
+  <dt>Δ</dt><dd>pendiente de la curva de presión de vapor de saturación (kPa °C<sup>−1</sup>, kilopascales por grado).</dd>
+  <dt>γ</dt><dd>constante psicrométrica (kPa °C<sup>−1</sup>).</dd>
+</dl>
+<div class="eq">Δ = 4098 · [0.6108 · exp(17.27 T / (T + 237.3))] / (T + 237.3)<sup>2</sup></div>
+<p class="src" style="margin-top:0;margin-bottom:12px">Lalić, ec. E7.3, p. 321.</p>
+<div class="eq">γ = 0.665 × 10<sup>−3</sup> · P</div>
+<p class="src" style="margin-top:0;margin-bottom:12px">P es la presión atmosférica en kPa (Lalić, ec. E7.4, p. 322).</p>
+<p>Para estimar P con la altitud z (m) se usa la ecuación 7 de FAO-56 (cap. 3):</p>
+<div class="eq">P = 101.3 · ((293 − 0.0065 z) / 293)<sup>5.26</sup></div>
+<p><strong>Cómo leerla:</strong> el primer término del numerador es el término de radiación; el segundo, el término aerodinámico (viento y aire seco).</p>
+
+<div class="ex">
+  <h3>Ejemplo resuelto</h3>
+  <p><strong>Enunciado</strong> (Lalić, ejemplo E7.1, p. 321-322). Trigo, T = 20 °C, R<sub>n</sub> = 15 MJ m<sup>−2</sup> día<sup>−1</sup>, DPV = 0.6 kPa, u<sub>2</sub> = 2 m s<sup>−1</sup>, presión 101.3 kPa, G despreciable, k<sub>c</sub> = 1.12.</p>
+  <ul>
+    <li>Δ = 0.1447 kPa °C<sup>−1</sup>; γ = 0.0674 kPa °C<sup>−1</sup>.</li>
+    <li>ET<sub>0</sub> = <strong>4.4 mm día<sup>−1</sup></strong>.</li>
+    <li>ET<sub>c</sub> = 1.12 × 4.4 = <strong>4.93 mm día<sup>−1</sup></strong>.</li>
+  </ul>
+  <p><strong>Cálculo propio:</strong> término de radiación 0.886 y término aerodinámico 0.248 en el numerador; en este ejemplo la radiación aporta cerca del 78 %.</p>
+</div>
+</div>
+
+<div class="plate" id="lam1">
+  <div class="plate-h"><span class="tag">Lámina 1</span><h3>Calculadora de ET<sub>0</sub></h3></div>
+  <p class="how">Mueve los deslizadores y mira cómo cambia ET<sub>0</sub>. La barra separa cuánto del numerador viene de la radiación y cuánto del viento y el aire seco. Con los valores iniciales sale el ejemplo resuelto.</p>
+  <div class="panel">
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="rn"><span>Radiación neta R<sub>n</sub></span> <output id="rno"></output></label>
+        <input id="rn" type="range" min="0" max="25" step="0.5" value="15">
+      </div>
+      <div class="ctrl">
+        <label for="tt"><span>Temperatura media T</span> <output id="tto"></output></label>
+        <input id="tt" type="range" min="0" max="35" step="0.5" value="20">
+      </div>
+      <div class="ctrl">
+        <label for="uu"><span>Viento a 2 m, u<sub>2</sub></span> <output id="uuo"></output></label>
+        <input id="uu" type="range" min="0" max="6" step="0.1" value="2">
+      </div>
+      <div class="ctrl">
+        <label for="dp"><span>Déficit de presión de vapor</span> <output id="dpo"></output></label>
+        <input id="dp" type="range" min="0" max="3" step="0.05" value="0.6">
+      </div>
+      <div class="ctrl">
+        <label for="zz"><span>Altitud</span> <output id="zzo"></output></label>
+        <input id="zz" type="range" min="0" max="3500" step="50" value="0">
+        <p class="hint">Con altitud 0 se usa P = 101.3 kPa.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px"><div class="k">ET<sub>0</sub> (evapotranspiración de referencia)</div><div class="v" style="font-size:2rem"><span id="oet"></span> <small>mm día<sup>−1</sup></small></div></div>
+      <div class="split" role="img" id="splitbar" aria-label="">
+        <div class="rad" id="brad"></div><div class="aer" id="baer"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--sun)"></i>Radiación: <b id="prad"></b> %</span>
+        <span><i style="background:var(--s1)"></i>Viento y aire seco: <b id="paer"></b> %</span>
+      </div>
+      <div class="readout">
+        <div class="card"><div class="k">Δ</div><div class="v"><span id="od"></span> <small>kPa °C<sup>−1</sup></small></div></div>
+        <div class="card"><div class="k">γ</div><div class="v"><span id="og"></span> <small>kPa °C<sup>−1</sup></small></div></div>
+        <div class="card"><div class="k">P</div><div class="v"><span id="op"></span> <small>kPa</small></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">FAO Penman-Monteith (Lalić, p. 127 y 321-322; FAO-56). G se toma como 0 para periodos de un día.</p>
+</div>
+</section>
+
+<!-- 4. Hargreaves -->
+<section id="hargreaves">
+<h2>4. Cuando solo hay temperatura: Hargreaves</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> si faltan radiación, humedad o viento, FAO-56 propone estimar ET<sub>0</sub> con la temperatura máxima y mínima y la radiación extraterrestre.</p>
+<div class="eq">ET<sub>0</sub> = 0.0023 (T<sub>media</sub> + 17.8) (T<sub>máx</sub> − T<sub>mín</sub>)<sup>0.5</sup> R<sub>a</sub></div>
+<p class="src" style="margin-top:0;margin-bottom:12px">FAO-56, ec. 52; Goyal y Ramírez Builes, ec. 115, p. 137.</p>
+<p>ET<sub>0</sub> y R<sub>a</sub> van en mm día<sup>−1</sup>. R<sub>a</sub> es la radiación extraterrestre del <a href="tema-1-radiacion-solar.html">Tema 1</a> dividida entre 2.45 para pasarla de MJ m<sup>−2</sup> día<sup>−1</sup> a mm día<sup>−1</sup>.</p>
+<p>Goyal (p. 137) dice que requiere solo temperaturas máxima y mínima. FAO-56 pide verificar esta ecuación en cada región nueva comparándola con Penman-Monteith en estaciones completas.</p>
+</div>
+</section>
+
+<!-- 5. Kc -->
+<section id="kc">
+<h2>5. El coeficiente de cultivo</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> K<sub>c</sub> ajusta la ET<sub>0</sub> al cultivo y cambia con la etapa: bajo al inicio, máximo a mitad del ciclo y menor al final. Lalić (p. 70) indica que debe determinarse al menos para tres periodos: inicial, mitad y final.</p>
+<div class="tscroll"><table class="tbl">
+  <caption class="src" style="text-align:left;caption-side:top">FAO-56, tabla 12; reproducida en Goyal y Ramírez Builes, tabla 23b, p. 152-155.</caption>
+  <thead><tr><th>Cultivo</th><th class="n">K<sub>c</sub> inicial</th><th class="n">K<sub>c</sub> mitad</th><th class="n">K<sub>c</sub> final</th></tr></thead>
+  <tbody>
+    <tr><td>Papa</td><td class="n">0.5</td><td class="n">1.15</td><td class="n">0.75</td></tr>
+    <tr><td>Tomate</td><td class="n">0.6</td><td class="n">1.15</td><td class="n">0.70 a 0.90</td></tr>
+    <tr><td>Maíz (grano)</td><td class="n">0.3</td><td class="n">1.20</td><td class="n">0.60 a 0.35</td></tr>
+    <tr><td>Fresa</td><td class="n">0.40</td><td class="n">0.85</td><td class="n">0.75</td></tr>
+    <tr><td>Caña de azúcar</td><td class="n">0.40</td><td class="n">1.25</td><td class="n">0.75</td></tr>
+    <tr><td>Café, suelo desnudo</td><td class="n">0.90</td><td class="n">0.95</td><td class="n">0.95</td></tr>
+    <tr><td>Café, con arvenses</td><td class="n">1.05</td><td class="n">1.10</td><td class="n">1.10</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Para papa, tomate y maíz el K<sub>c</sub> inicial es el del grupo de cultivos en la tabla de FAO-56 (raíces y tubérculos, solanáceas, cereales). Las fuentes no traen K<sub>c</sub> para flores de corte.</p>
+</div>
+
+<div class="plate" id="lam2">
+  <div class="plate-h"><span class="tag">Lámina 2</span><h3>Del pasto al cultivo</h3></div>
+  <p class="how">Escoge el cultivo y la etapa, y cambia la ET<sub>0</sub>. La barra naranja es lo que gasta el cultivo (ET<sub>c</sub> = K<sub>c</sub> × ET<sub>0</sub>); donde hay un rango, la parte clara marca el extremo mayor.</p>
+  <div class="panel">
+    <div class="ctrls">
+      <div class="grp"><div class="lbl" id="lcul">Cultivo</div>
+        <div class="steps" id="cul" role="group" aria-labelledby="lcul"></div></div>
+      <div class="grp"><div class="lbl" id="leta">Etapa</div>
+        <div class="steps" id="eta" role="group" aria-labelledby="leta"></div></div>
+      <div class="ctrl">
+        <label for="e0"><span>ET<sub>0</sub></span> <output id="e0o"></output></label>
+        <input id="e0" type="range" min="0" max="10" step="0.1" value="4.4">
+      </div>
+    </div>
+    <div>
+      <div class="readout" style="margin-top:0">
+        <div class="card"><div class="k">K<sub>c</sub></div><div class="v"><span id="okc"></span></div></div>
+        <div class="card"><div class="k">ET<sub>c</sub> = K<sub>c</sub> × ET<sub>0</sub></div><div class="v"><span id="oec"></span> <small>mm día<sup>−1</sup></small></div></div>
+      </div>
+      <div class="bars" style="margin-top:12px" role="img" id="barsbox" aria-label="">
+        <div class="brow"><div class="bl"><span>ET<sub>0</sub> (pasto de referencia)</span><span id="bl0"></span></div><div class="track"><div class="b0" id="bb0"></div></div></div>
+        <div class="brow"><div class="bl"><span>ET<sub>c</sub> (cultivo)</span><span id="blc"></span></div><div class="track"><div class="bcx" id="bbx"></div><div class="bc" id="bbc"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">K<sub>c</sub> de FAO-56, tabla 12 (Goyal y Ramírez Builes, tabla 23b, p. 152-155). Cálculo ET<sub>c</sub> = K<sub>c</sub> · ET<sub>0</sub> (FAO-56, ec. 58).</p>
+</div>
+</section>
+
+<!-- 6. Agronomía -->
+<section id="importa">
+<h2>6. ¿Por qué importa en agronomía?</h2>
+<div class="grid2">
+  <article class="agro"><div class="num">01</div><h3>Calcula la lámina de riego</h3>
+    <p>ET<sub>c</sub> dice cuánta agua repone el riego.</p></article>
+  <article class="agro"><div class="num">02</div><h3>Explica las semanas secas</h3>
+    <p>Días soleados, secos y con viento disparan la ET.</p></article>
+  <article class="agro"><div class="num">03</div><h3>Usa la estación completa</h3>
+    <p>Penman-Monteith necesita radiación, temperatura, humedad y viento; Hargreaves es el respaldo.</p></article>
+  <article class="agro"><div class="num">04</div><h3>Prepara el balance hídrico</h3>
+    <p>ET<sub>c</sub> es la demanda que se compara con la lluvia (semana 8).</p></article>
+</div>
+</section>
+
+<!-- 7. Ejercicio -->
+<section id="ejercicio">
+<h2>7. Ejercicio</h2>
+<div class="ex">
+  <h3>¿Cuánto regar en una semana soleada y en una nublada?</h3>
+  <div class="aviso"><p>Datos inventados para practicar.</p></div>
+  <p>Lote de papa en floración (K<sub>c</sub> mitad = 1.15) en la Sabana, a 2600 m (P = 74.1 kPa con FAO-56 ec. 7). Promedios diarios de dos semanas sin lluvia:</p>
+  <div class="tscroll"><table class="tbl">
+    <thead><tr><th>Semana</th><th class="n">T (°C)</th><th class="n">R<sub>n</sub> (MJ m<sup>−2</sup> día<sup>−1</sup>)</th><th class="n">u<sub>2</sub> (m s<sup>−1</sup>)</th><th class="n">DPV (kPa)</th></tr></thead>
+    <tbody>
+      <tr><td>Soleada</td><td class="n">15</td><td class="n">12</td><td class="n">2.0</td><td class="n">0.70</td></tr>
+      <tr><td>Nublada</td><td class="n">13</td><td class="n">6</td><td class="n">1.5</td><td class="n">0.25</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Pregunta.</strong> Calcula ET<sub>0</sub> y ET<sub>c</sub> de cada semana. ¿Cuánta agua hay que reponer en cada una? ¿Qué factor pesa más en la diferencia?</p>
+  <details class="sol"><summary>Ver la respuesta</summary>
+    <ul>
+      <li><strong>Semana soleada:</strong> ET<sub>0</sub> = 3.91 mm día<sup>−1</sup>; ET<sub>c</sub> = 1.15 × 3.91 = 4.50 mm día<sup>−1</sup>; en 7 días, 31.5 mm (31.5 L por m²).</li>
+      <li><strong>Semana nublada:</strong> ET<sub>0</sub> = 1.73 mm día<sup>−1</sup>; ET<sub>c</sub> = 1.99 mm día<sup>−1</sup>; en 7 días, 13.9 mm.</li>
+      <li>La semana soleada pide más del doble de agua. En ambas el término de radiación es el mayor (71 % y 80 % del numerador): la semana nublada recibe la mitad de la radiación neta (6 frente a 12), y eso explica buena parte de la diferencia; el aire más seco de la semana soleada suma el resto.</li>
+      <li><strong>Decisión:</strong> reponer unos 31 mm en la semana soleada y unos 14 mm en la nublada, más lo que se pierda por la eficiencia del sistema de riego.</li>
+    </ul>
+    <p><strong>Qué no se puede concluir:</strong> no sabemos cuánta agua tenía el suelo ni la eficiencia del riego, así que no es la lámina bruta exacta. El K<sub>c</sub> de FAO-56 es de condiciones estándar; un cultivo con estrés o mal cubierto gasta menos. Y son promedios semanales: un día muy caluroso puede pedir más.</p>
+  </details>
+</div>
+
+<div class="next">
+  <p style="margin:0">Fin de los temas del módulo 1 y 2 disponibles por ahora.</p>
+</div>
+</section>
+
+<footer>
+  <p><strong>Fuentes.</strong></p>
+  <ul>
+    <li>Allen, R.G., Pereira, L.S., Raes, D. y Smith, M. (1998). <em>Evapotranspiración del cultivo</em> (FAO-56). Ec. 6, 7, 52 y 58; tabla 12. <a href="https://www.fao.org/4/x0490e/x0490e00.htm">https://www.fao.org/4/x0490e/x0490e00.htm</a></li>
+    <li>Lalić, B., Eitzinger, J., Dalla Marta, A., Orlandini, S., Firanj Sremac, A. y Pacher, B. (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. p. 70, 127, 267, 321-322.</li>
+    <li>Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. p. 137, 142, 152-155.</li>
+    <li>Organización Meteorológica Mundial (2024). <em>Guía de Instrumentos y Métodos de Observación</em> (OMM-N.° 8), vol. I, cap. 10, p. 412.</li>
+  </ul>
+  <p>Los datos del ejercicio y los cálculos marcados como propios son inventados o calculados para practicar. Los modelos son simplificados con fines didácticos. Material de apoyo para el curso de Agroclimatología.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- Tema claro / oscuro ----------
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ btn.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+  try { var saved = localStorage.getItem('tema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch(e){} label(); });
+
+  function fmt(x, d){ return x.toFixed(d).replace('-', '−'); }
+  function $(id){ return document.getElementById(id); }
+  function setText(id, s){ $(id).textContent = s; }
+
+  // ---------- Ecuaciones ----------
+  // Presion con la altitud (FAO-56, ec. 7); con z = 0 es exactamente 101.3
+  function presion(z){ return z === 0 ? 101.3 : 101.3 * Math.pow((293 - 0.0065 * z) / 293, 5.26); }
+  // Pendiente de la curva de saturacion (Lalic, ec. E7.3)
+  function delta(T){ return 4098 * (0.6108 * Math.exp(17.27 * T / (T + 237.3))) / Math.pow(T + 237.3, 2); }
+  // FAO Penman-Monteith con G = 0 (Lalic, ec. E7.2)
+  function pm(Rn, T, u2, dpv, z){
+    var P = presion(z), D = delta(T), g = 0.665e-3 * P;
+    var rad = 0.408 * D * Rn;
+    var aer = g * (900 / (T + 273)) * u2 * dpv;
+    var den = D + g * (1 + 0.34 * u2);
+    return { P: P, D: D, g: g, rad: rad, aer: aer, et0: (rad + aer) / den };
+  }
+
+  // ---------- Lámina 1 ----------
+  var s = { rn: $('rn'), tt: $('tt'), uu: $('uu'), dp: $('dp'), zz: $('zz') };
+  function upd1(){
+    var Rn = parseFloat(s.rn.value), T = parseFloat(s.tt.value), u = parseFloat(s.uu.value),
+        d = parseFloat(s.dp.value), z = parseFloat(s.zz.value);
+    var r = pm(Rn, T, u, d, z);
+    var tot = r.rad + r.aer;
+    var pr = tot > 0 ? r.rad / tot * 100 : 0, pa = tot > 0 ? r.aer / tot * 100 : 0;
+    setText('rno', fmt(Rn, 1) + ' MJ m⁻² día⁻¹');
+    setText('tto', fmt(T, 1) + ' °C');
+    setText('uuo', fmt(u, 1) + ' m s⁻¹');
+    setText('dpo', fmt(d, 2) + ' kPa');
+    setText('zzo', fmt(z, 0) + ' m');
+    setText('oet', fmt(r.et0, 2));
+    setText('od', fmt(r.D, 4)); setText('og', fmt(r.g, 4)); setText('op', fmt(r.P, 1));
+    setText('prad', fmt(pr, 0)); setText('paer', fmt(pa, 0));
+    $('brad').style.width = pr + '%'; $('baer').style.width = pa + '%';
+    $('splitbar').setAttribute('aria-label', 'Del numerador, ' + fmt(pr, 0) + ' % es radiación y ' + fmt(pa, 0) + ' % es viento y aire seco');
+  }
+  for (var k in s) s[k].addEventListener('input', upd1);
+  upd1();
+
+  // ---------- Lámina 2 ----------
+  var CULT = [
+    { n: 'Papa',                kc: [['0.5',0.5,0.5], ['1.15',1.15,1.15], ['0.75',0.75,0.75]] },
+    { n: 'Tomate',              kc: [['0.6',0.6,0.6], ['1.15',1.15,1.15], ['0.70 a 0.90',0.70,0.90]] },
+    { n: 'Maíz (grano)',   kc: [['0.3',0.3,0.3], ['1.20',1.20,1.20], ['0.60 a 0.35',0.35,0.60]] },
+    { n: 'Fresa',               kc: [['0.40',0.40,0.40], ['0.85',0.85,0.85], ['0.75',0.75,0.75]] },
+    { n: 'Caña de azúcar', kc: [['0.40',0.40,0.40], ['1.25',1.25,1.25], ['0.75',0.75,0.75]] },
+    { n: 'Café, suelo desnudo', kc: [['0.90',0.90,0.90], ['0.95',0.95,0.95], ['0.95',0.95,0.95]] },
+    { n: 'Café, con arvenses',  kc: [['1.05',1.05,1.05], ['1.10',1.10,1.10], ['1.10',1.10,1.10]] }
+  ];
+  var ETAPAS = ['Inicial', 'Mitad', 'Final'];
+  var cur = { c: 0, e: 1 };
+  var VMAX = 14;
+  function mkBtns(host, names, key){
+    var out = [];
+    names.forEach(function(nm, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn sm'; b.textContent = nm;
+      b.addEventListener('click', function(){ cur[key] = i; upd2(); });
+      host.appendChild(b); out.push(b);
+    });
+    return out;
+  }
+  var bc = mkBtns($('cul'), CULT.map(function(c){ return c.n; }), 'c');
+  var be = mkBtns($('eta'), ETAPAS, 'e');
+  var sE = $('e0');
+  function upd2(){
+    var E = parseFloat(sE.value), k = CULT[cur.c].kc[cur.e];
+    var lo = k[1] * E, hi = k[2] * E, rango = k[1] !== k[2];
+    bc.forEach(function(b, i){ b.setAttribute('aria-pressed', i === cur.c ? 'true' : 'false'); });
+    be.forEach(function(b, i){ b.setAttribute('aria-pressed', i === cur.e ? 'true' : 'false'); });
+    var txtc = rango ? fmt(lo, 2) + ' a ' + fmt(hi, 2) : fmt(lo, 2);
+    setText('e0o', fmt(E, 1) + ' mm día⁻¹');
+    setText('okc', k[0]);
+    setText('oec', txtc);
+    setText('bl0', fmt(E, 2) + ' mm día⁻¹');
+    setText('blc', txtc + ' mm día⁻¹');
+    $('bb0').style.width = Math.min(100, E / VMAX * 100) + '%';
+    $('bbc').style.width = Math.min(100, lo / VMAX * 100) + '%';
+    $('bbx').style.width = Math.min(100, hi / VMAX * 100) + '%';
+    $('barsbox').setAttribute('aria-label', 'ET0 ' + fmt(E, 2) + ' mm por día; ETc ' + txtc + ' mm por día');
+  }
+  sE.addEventListener('input', upd2);
+  upd2();
+})();
+</script>
+</body>
+</html>

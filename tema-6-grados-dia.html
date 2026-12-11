@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 6 · Tiempo térmico (grados-día)</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #6f6d67;
+  --grid: #e1e0d9; --axis: #c3c2b7; --s1: #2a78d6; --s3: #2f855a; --link: #256abf;
+  --border: rgba(11, 11, 11, 0.10);
+  --sun: #d98a1c; --plate: #f3f1ea; --plateline: #e3e0d4;
+  --warn: #b4441c; --ok: #2f855a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+    --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+    --border: rgba(255,255,255,0.10);
+    --sun: #e6a03a; --plate: #151513; --plateline: #262622;
+    --warn: #f08a5d; --ok: #4cb07f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #a09e97;
+  --grid: #2c2c2a; --axis: #383835; --s1: #3987e5; --s3: #3aa573; --link: #6da7ec;
+  --border: rgba(255,255,255,0.10);
+  --sun: #e6a03a; --plate: #151513; --plateline: #262622;
+  --warn: #f08a5d; --ok: #4cb07f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 108px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); }
+p { margin: 0 0 12px; }
+sub, sup { line-height: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; overflow-wrap: anywhere; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); line-height: 1.15; margin: 72px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { font-size: 1.16rem; color: var(--ink2); max-width: 38em; }
+.prose { max-width: 46em; }
+.src { font-size: .82rem; color: var(--muted); margin-top: 8px; max-width: 52em; }
+
+/* Navegación */
+.topnav { position: sticky; top: 0; z-index: 30; background: var(--page); border-bottom: 1px solid var(--border); }
+.topnav-in { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { font-size: .88rem; color: var(--ink2); text-decoration: none; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--grid); color: var(--ink); }
+.themebtn { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--axis); background: transparent; color: var(--ink); cursor: pointer; }
+.themebtn:hover { background: var(--grid); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+@media (max-width: 640px) { .brand { order: 1; flex: 1; } .themebtn { order: 2; } .links { order: 3; flex: 0 0 100%; } }
+
+.hero { padding: 52px 0 6px; }
+.place { margin: 0 0 8px; color: var(--ink2); font-size: .95rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.btn { display: inline-block; font: inherit; font-size: .95rem; font-weight: 600; padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--axis); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--grid); }
+.btn.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.main:hover { opacity: .88; background: var(--ink); }
+
+/* Tablas */
+.tbl { border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; min-width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--grid); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; caption-side: top; }
+.tscroll { overflow-x: auto; max-width: 100%; }
+
+/* Láminas */
+.plate { background: var(--plate); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 22px 0; background-image: linear-gradient(var(--plateline) 1px, transparent 1px), linear-gradient(90deg, var(--plateline) 1px, transparent 1px); background-size: 22px 22px; }
+.plate-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.plate-h .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; }
+.plate-h h3 { margin: 0; font-size: 1.15rem; }
+.plate p.how { color: var(--ink2); font-size: .95rem; margin-bottom: 12px; background: var(--surface); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.svgscroll { overflow-x: auto; }
+#t6svg { min-width: 0; }
+.plate svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.plate svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.panel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+.ctrls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.ctrl { margin-bottom: 14px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl label { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .93rem; }
+.ctrl label output { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); margin: 6px 0 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.card .k { font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.card .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .72rem; font-weight: 500; color: var(--ink2); }
+.daybar { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+.daybar .track { height: 18px; background: var(--grid); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.daybar .fill { height: 100%; background: var(--s3); border-radius: 999px; width: 0; transition: width .15s; }
+.daybar .scale { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .daybar .fill { transition: none; } }
+
+/* Ecuaciones */
+.eq { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+
+/* Tarjetas de agronomía */
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); margin-top: 16px; }
+.agro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.agro .num { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: .8rem; }
+.agro h3 { margin: 2px 0 8px; font-size: 1.12rem; }
+.agro p { font-size: .95rem; }
+
+/* Taller */
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.ex h3 { margin-top: 0; }
+details.sol { margin-top: 10px; border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--link); }
+details.sol ol, details.sol ul { padding-left: 1.3em; }
+.note { font-size: .9rem; color: var(--ink2); border-left: 3px solid var(--axis); padding-left: 12px; margin: 12px 0; }
+footer { margin: 80px 0 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; color: var(--muted); }
+footer p { max-width: 60em; }
+.next { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 24px; }
+.aviso { background: var(--surface); border: 1px solid var(--warn); border-left-width: 5px; border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: .95rem; }
+.aviso p { margin: 0; }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Navegación">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">Agroclimatología</a>
+    <div class="links">
+      <a href="index.html">Portada</a>
+      <a href="tema-5-humedad-dpv.html">← Tema 5</a>
+      <a href="#idea">La idea</a>
+      <a href="#calculo">Cálculo</a>
+      <a href="#cafe">Café</a>
+      <a href="#plagas">Plagas</a>
+      <a href="#limites">Límites</a>
+      <a href="#importa">Agronomía</a>
+      <a href="#ejercicio">Ejercicio</a>
+      <a href="glosario.html">Glosario</a>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button">Modo oscuro</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="place">Agroclimatología · Tema 6</p>
+  <h1>Tema 6: tiempo térmico (grados-día)</h1>
+  <p class="lead">Una planta no cuenta días de calendario: cuenta calor. Con la misma variedad, un lote frío tarda más en florecer que uno cálido. Los grados-día traducen la temperatura en un reloj de desarrollo.</p>
+  <div class="cta">
+    <a class="btn main" href="#calculo">Ir a la primera lámina ↓</a>
+    <a class="btn" href="#ejercicio">Ver el ejercicio</a>
+  </div>
+</header>
+
+<!-- 1. La idea -->
+<section id="idea">
+<h2>1. La idea</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> el desarrollo de un cultivo avanza con la temperatura acumulada por encima de una temperatura base, no con el número de días.</p>
+<ul>
+  <li>Lalić et al. (2018, p. 305): los grados-día se usan para predecir fases fenológicas y el periodo de incubación de plagas y enfermedades porque funcionan mejor que el tiempo de calendario.</li>
+  <li>Goyal y Ramírez Builes (p. 79): cada fase de crecimiento tiene un requerimiento de unidades de calor.</li>
+  <li><strong>Temperatura base</strong> (T<sub>b</sub>): la temperatura por debajo de la cual el cultivo no se desarrolla. Para la mayoría de los cultivos está entre 5 y 10 °C (Lalić, p. 138). Goyal (p. 80) da un rango de 3 °C (trigo, avena, arveja) a 18 °C (banano y maní), y 10 °C para perennes como aguacate, café y cítricos, y para arroz y sorgo.</li>
+  <li><strong>Umbral superior:</strong> por encima de cierta temperatura el desarrollo se interrumpe (Lalić, p. 51); Goyal (p. 79) lo llama temperatura base superior o máxima.</li>
+</ul>
+<p><strong>Unidades:</strong> el grado-día (°C·día, o GD) es un grado por encima de la base durante un día. Un día con 15 °C de media y base de 10 °C aporta 5 °C·día.</p>
+
+<div class="tscroll"><table class="tbl">
+  <caption class="src">Temperaturas base (Goyal y Ramírez Builes, p. 81, tabla 10, Torres, 1995).</caption>
+  <thead><tr><th>Cultivo</th><th class="n">T<sub>b</sub> (°C)</th></tr></thead>
+  <tbody>
+    <tr><td>Arveja</td><td class="n">4</td></tr>
+    <tr><td>Fríjol</td><td class="n">7</td></tr>
+    <tr><td>Maíz</td><td class="n">7</td></tr>
+    <tr><td>Papa</td><td class="n">6</td></tr>
+    <tr><td>Tomate</td><td class="n">8</td></tr>
+    <tr><td>Trigo</td><td class="n">6</td></tr>
+    <tr><td>Zanahoria</td><td class="n">4</td></tr>
+    <tr><td>Cítricos</td><td class="n">10</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Las fuentes no siempre coinciden: Goyal da 7 °C para el maíz y Lalić (p. 51) usa 10 °C para el maíz dulce de Indiana; en el texto Goyal da 3 °C para el trigo y en la tabla 6 °C. La temperatura base depende de la variedad y de cómo se calibró.</p>
+<p class="src">Fuentes: Lalić et al. (2018), p. 51, 138 y 305. Goyal y Ramírez Builes, p. 79-81.</p>
+</div>
+</section>
+
+<!-- 2. Cálculo -->
+<section id="calculo">
+<h2>2. Cómo se calculan</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> se resta la temperatura base a la temperatura media del día y se suman los resultados.</p>
+<p>Método del promedio (McMaster y Wilhelm, 1997, en Lalić, ec. E3.2, p. 305); si sale negativo, DD = 0:</p>
+<div class="eq">DD = (T<sub>máx</sub> + T<sub>mín</sub>) / 2 − T<sub>b</sub></div>
+<p>Grados-día acumulados: suma de los DD de cada día (Lalić, ec. 8.1, p. 138; Goyal, ec. 62, p. 80):</p>
+<div class="eq">GDD = Σ DD</div>
+<div class="aviso"><p><strong>Aviso.</strong> Este método puede subestimar los grados-día cuando la temperatura del día cruza la base: la planta pasa horas por encima de T<sub>b</sub> que el promedio no cuenta (Lalić, p. 305).</p></div>
+
+<h3>Ejemplo (cálculo propio): maíz con T<sub>b</sub> = 10 °C</h3>
+<div class="tscroll"><table class="tbl">
+  <caption class="src">Cálculo propio.</caption>
+  <thead><tr><th>Día</th><th class="n">T<sub>máx</sub></th><th class="n">T<sub>mín</sub></th><th class="n">Media</th><th class="n">DD</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="n">15 °C</td><td class="n">8 °C</td><td class="n">11.5 °C</td><td class="n">1.5</td></tr>
+    <tr><td>2</td><td class="n">11 °C</td><td class="n">9 °C</td><td class="n">10.0 °C</td><td class="n">0</td></tr>
+  </tbody>
+</table></div>
+<p>El día 2 muestra el aviso de Lalić: hubo horas por encima de 10 °C (la máxima fue 11 °C), pero el método da 0.</p>
+</div>
+
+<div class="plate" id="t6l1">
+  <div class="plate-h"><span class="tag">Lámina 1</span><h3>Un día en grados-día</h3></div>
+  <p class="how">Mueve la temperatura máxima, la mínima y la base. La línea horizontal es la base; el área sombreada es lo que la curva pasa por encima de ella. La salida es el método del promedio.</p>
+  <div class="panel">
+    <div class="svgscroll"><svg id="t6svg" viewBox="0 0 480 310" role="img" aria-labelledby="t6title">
+      <title id="t6title">Curva esquemática de la temperatura durante 24 horas, con la temperatura base y el área por encima de ella sombreada</title>
+    </svg></div>
+    <div class="ctrls">
+      <div class="ctrl">
+        <label for="t6max">Temperatura máxima <output id="t6maxo"></output></label>
+        <input id="t6max" type="range" min="0" max="35" step="0.5" value="15">
+      </div>
+      <div class="ctrl">
+        <label for="t6min">Temperatura mínima <output id="t6mino"></output></label>
+        <input id="t6min" type="range" min="-5" max="25" step="0.5" value="8">
+        <p class="hint">Si la mínima pasa de la máxima, la otra se ajusta.</p>
+      </div>
+      <div class="ctrl">
+        <label for="t6b">Temperatura base <output id="t6bo"></output></label>
+        <input id="t6b" type="range" min="0" max="18" step="0.5" value="10">
+      </div>
+      <div class="readout">
+        <div class="card"><div class="k">Temperatura media</div><div class="v"><span id="t6med"></span> <small>°C</small></div></div>
+        <div class="card"><div class="k">DD (método del promedio)</div><div class="v"><span id="t6dd"></span> <small>°C·día</small></div></div>
+      </div>
+      <div class="aviso" id="t6aviso" hidden><p id="t6avisotxt" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <p class="src">Método del promedio: Lalić, ec. E3.2, p. 305. La forma de la curva es un esquema, no una medición.</p>
+</div>
+<p class="src">Fuentes: Lalić et al. (2018), p. 138 y 305. Goyal y Ramírez Builes, p. 80. El ejemplo de la tabla es cálculo propio.</p>
+</section>
+
+<!-- 3. Café -->
+<section id="cafe">
+<h2>3. Un caso colombiano: el fruto del café</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> con T<sub>b</sub> = 10 °C, el fruto del café acumuló 2836 grados-día en los 240 días de floración a madurez (Salazar et al., 1994, citados por Goyal, p. 80).</p>
+<p><strong>Cálculo propio:</strong> 2836 / 240 = 11.8 °C·día por día, es decir, una media de unos 21.8 °C.</p>
+</div>
+
+<div class="plate" id="t6l2">
+  <div class="plate-h"><span class="tag">Lámina 2</span><h3>Mismo café, otra altitud</h3></div>
+  <p class="how">Mueve la altitud. La temperatura media sale de la ecuación Andina (Tm = 29.42 − 0.0061 A; Chávez y Jaramillo, 1998, en Goyal, p. 77; ver el <a href="tema-4-gradiente-termico.html#colombia">Tema 4</a>). Con ella: DD diario = Tm − 10 y días = 2836 / (Tm − 10).</p>
+  <div class="ctrls">
+    <div class="ctrl">
+      <label for="t6alt">Altitud <output id="t6alto"></output></label>
+      <input id="t6alt" type="range" min="1000" max="2000" step="10" value="1400">
+    </div>
+    <div class="readout">
+      <div class="card"><div class="k">Temperatura media Tm</div><div class="v"><span id="t6tm"></span> <small>°C</small></div></div>
+      <div class="card"><div class="k">DD por día</div><div class="v"><span id="t6ddd"></span> <small>°C·día</small></div></div>
+      <div class="card"><div class="k">Días de floración a cosecha</div><div class="v"><span id="t6dias"></span> <small>días</small></div></div>
+    </div>
+    <div class="daybar">
+      <div class="k" style="font-size:.8rem;color:var(--muted)">Días de floración a cosecha</div>
+      <div class="track" role="img" aria-label="Barra de días de floración a cosecha" id="t6track"><div class="fill" id="t6fill"></div></div>
+      <div class="scale"><span>0</span><span>200</span><span>400 días</span></div>
+    </div>
+  </div>
+  <p class="src">Cálculo propio: supone la misma suma térmica a toda altitud y una temperatura media constante todo el año.</p>
+</div>
+<p class="src">Fuentes: Goyal y Ramírez Builes, p. 77 y 80 (Salazar et al., 1994; Chávez y Jaramillo, 1998).</p>
+</section>
+
+<!-- 4. Plagas -->
+<section id="plagas">
+<h2>4. Plagas: la constante térmica</h2>
+<div class="prose">
+<p><strong>La respuesta corta:</strong> un insecto también necesita una cantidad fija de calor para completar su ciclo.</p>
+<p>Goyal y Ramírez Builes (p. 82, ec. 64), que la atribuyen a Réaumur (1735):</p>
+<div class="eq">K = y · (t − a)</div>
+<p>K es la constante térmica en grados-día; y, los días para completar el desarrollo; t, la temperatura (°C); a, la temperatura límite de desarrollo (°C).</p>
+<h3>Ejemplo resuelto (Goyal, p. 83)</h3>
+<p>Mosca de la fruta (<em>Ceratitis capitata</em>), a = 13.5 °C.</p>
+<ul>
+  <li>A 26 °C: K = 20.0 días × (26.0 − 13.5) = 250 GD.</li>
+  <li>A 19.5 °C: K = 41.7 días × (19.5 − 13.5) = 250.2 GD.</li>
+</ul>
+</div>
+
+<div class="plate" id="t6l3">
+  <div class="plate-h"><span class="tag">Lámina 3</span><h3>Reloj de la mosca</h3></div>
+  <p class="how">Mueve la temperatura media. Los días por generación salen de 250 / (T − 13.5).</p>
+  <div class="ctrls">
+    <div class="ctrl">
+      <label for="t6T">Temperatura media <output id="t6To"></output></label>
+      <input id="t6T" type="range" min="15" max="30" step="0.5" value="26">
+    </div>
+    <div class="readout">
+      <div class="card"><div class="k">Días por generación</div><div class="v"><span id="t6gen"></span> <small>días</small></div></div>
+    </div>
+    <div class="daybar">
+      <div class="k" style="font-size:.8rem;color:var(--muted)">Días por generación</div>
+      <div class="track" role="img" aria-label="Barra de días por generación"><div class="fill" id="t6fill3"></div></div>
+      <div class="scale"><span>0</span><span>90</span><span>180 días</span></div>
+    </div>
+  </div>
+  <p class="src">K = 250 GD y a = 13.5 °C (Goyal, p. 83).</p>
+</div>
+<div class="prose">
+<p>Lalić (p. 52) menciona el uso de los grados-día para programar el riego, la fertilización y el muestreo de plagas y enfermedades.</p>
+<p class="src">Fuentes: Goyal y Ramírez Builes, p. 82-83. Lalić et al. (2018), p. 52.</p>
+</div>
+</section>
+
+<!-- 5. Límites -->
+<section id="limites">
+<h2>5. Límites</h2>
+<div class="prose">
+<ul>
+  <li>Lalić (p. 139): los modelos de suma térmica deben calibrarse con observaciones fenológicas y de temperatura de varios años (más de 10) antes de aplicarse.</li>
+  <li>Lalić (p. 144): para muchas decisiones prácticas se necesita pronosticar una fase con una precisión de unos ±3 días.</li>
+  <li>La temperatura base y la suma térmica cambian con la variedad; las cifras de este tema vienen de estudios concretos.</li>
+</ul>
+</div>
+</section>
+
+<!-- 6. Agronomía -->
+<section id="importa">
+<h2>6. ¿Por qué importa en agronomía?</h2>
+<div class="grid2">
+  <article class="agro"><div class="num">01</div><h3>Predice la cosecha</h3>
+    <p>Con la suma térmica y la temperatura del sitio.</p></article>
+  <article class="agro"><div class="num">02</div><h3>Compara sitios</h3>
+    <p>Un lote más alto y frío tarda más (<a href="tema-4-gradiente-termico.html">Tema 4</a>).</p></article>
+  <article class="agro"><div class="num">03</div><h3>Programa labores</h3>
+    <p>Riego, fertilización y muestreo de plagas (Lalić, p. 52).</p></article>
+  <article class="agro"><div class="num">04</div><h3>Anticipa generaciones de plagas</h3>
+    <p>La constante térmica dice cuántos días tarda un ciclo.</p></article>
+</div>
+</section>
+
+<!-- 7. Ejercicio -->
+<section id="ejercicio">
+<h2>7. Ejercicio</h2>
+<div class="ex">
+  <h3>¿Cuándo se cosecha el café?</h3>
+  <div class="aviso"><p>Datos inventados para practicar.</p></div>
+  <p>Finca cafetera. Dos floraciones: una el 1 de marzo y otra el 1 de septiembre. Usa T<sub>b</sub> = 10 °C y 2836 grados-día de floración a madurez (Salazar et al., 1994, en Goyal, p. 80).</p>
+  <div class="tscroll"><table class="tbl">
+    <caption class="src">Temperatura media mensual (°C) y días del mes.</caption>
+    <thead><tr><th>Mes</th><th class="n">Ene</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Abr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Ago</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dic</th></tr></thead>
+    <tbody>
+      <tr><td>T media (°C)</td><td class="n">19.8</td><td class="n">20.1</td><td class="n">20.3</td><td class="n">20.0</td><td class="n">19.7</td><td class="n">19.4</td><td class="n">19.6</td><td class="n">20.0</td><td class="n">20.2</td><td class="n">19.6</td><td class="n">19.3</td><td class="n">19.5</td></tr>
+      <tr><td>Días</td><td class="n">31</td><td class="n">28</td><td class="n">31</td><td class="n">30</td><td class="n">31</td><td class="n">30</td><td class="n">31</td><td class="n">31</td><td class="n">30</td><td class="n">31</td><td class="n">30</td><td class="n">31</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Pregunta.</strong> ¿En qué mes se cosecha cada floración? ¿Cambia mucho la duración según la fecha de floración?</p>
+  <details class="sol"><summary>Ver la respuesta</summary>
+    <div class="tscroll"><table class="tbl">
+      <caption class="src">Cálculo propio: grados-día de cada mes = (T media − 10) × días.</caption>
+      <thead><tr><th>Mes</th><th class="n">Ene</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Abr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Ago</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dic</th></tr></thead>
+      <tbody>
+        <tr><td>GD del mes</td><td class="n">303.8</td><td class="n">282.8</td><td class="n">319.3</td><td class="n">300.0</td><td class="n">300.7</td><td class="n">282.0</td><td class="n">297.6</td><td class="n">310.0</td><td class="n">306.0</td><td class="n">297.6</td><td class="n">279.0</td><td class="n">294.5</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Floración del 1 de marzo.</strong> Acumulado a fin de mes: Mar 319, Abr 619, May 920, Jun 1202, Jul 1500, Ago 1810, Sep 2116, Oct 2413, Nov 2692, Dic 2987. Pasa de 2836 en diciembre: faltan 144 GD a 9.5 por día, unos 15 días, es decir, hacia el 15 de diciembre, unos 290 días.</li>
+      <li><strong>Floración del 1 de septiembre.</strong> Acumulado a fin de mes: Sep 306, Oct 604, Nov 883, Dic 1177, Ene 1481, Feb 1764, Mar 2083, Abr 2383, May 2684, Jun 2966. Pasa de 2836 en junio: faltan 152 GD a 9.4 por día, unos 16 días, es decir, hacia el 16 de junio, unos 289 días.</li>
+      <li><strong>Conclusión:</strong> en esta finca la fecha de floración casi no cambia la duración (290 frente a 289 días), porque la temperatura varía poco en el año. Lo que más cambia la duración es la altitud (lámina 2).</li>
+    </ul>
+    <p><strong>Qué no se puede concluir:</strong> la suma de 2836 GD viene de un estudio (Salazar et al., 1994) y puede no valer para otra variedad o región; con medias mensuales no se ven los días fríos; y los grados-día no incluyen la sequía, la nutrición ni el manejo, que también cambian la fecha de cosecha. Son 240 días en el estudio original y aquí salen unos 290 porque esta finca es más fría.</p>
+  </details>
+</div>
+
+<div class="next">
+  <p style="margin:0"><strong>Siguiente:</strong> <a href="tema-7-evapotranspiracion.html">Tema 7: evapotranspiración</a></p>
+</div>
+</section>
+
+<footer>
+  <p><strong>Fuentes.</strong></p>
+  <ul>
+    <li>Lalić, B., Eitzinger, J., Dalla Marta, A., Orlandini, S., Firanj Sremac, A. y Pacher, B. (2018). <em>Agricultural Meteorology and Climatology.</em> Firenze University Press. p. 51, 52, 138, 139, 144, 305.</li>
+    <li>Goyal, M.R. y Ramírez Builes, V.H. <em>Elementos de Agroclimatología.</em> Unisarc. p. 77, 79-83; tabla 10 (Torres, 1995).</li>
+  </ul>
+  <p>Los datos del ejercicio y los cálculos marcados como propios son inventados o calculados para practicar.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- Tema claro / oscuro ----------
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ btn.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+  try { var saved = localStorage.getItem('tema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch(e){} label(); });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function fmt(x, d){ return x.toFixed(d).replace('-', '−'); }
+  function setText(id, s){ document.getElementById(id).textContent = s; }
+
+  // ---------- Lámina 1: un día en grados-día ----------
+  var svg = document.getElementById('t6svg');
+  var L = 54, R = 468, TOP = 14, BOT = 252, YMIN = -5, YMAX = 35;
+  function X(h){ return L + h / 24 * (R - L); }
+  function Y(T){ return BOT - (T - YMIN) / (YMAX - YMIN) * (BOT - TOP); }
+  el('rect', {x:0, y:0, width:480, height:310, fill:'var(--surface)'}, svg);
+  var i;
+  for (i = -5; i <= 35; i += 10){
+    el('line', {x1:L, x2:R, y1:Y(i), y2:Y(i), stroke:'var(--grid)', 'stroke-width':1}, svg);
+    el('text', {x:L-8, y:Y(i)+5, 'text-anchor':'end', 'font-size':13, fill:'var(--ink2)'}, svg, fmt(i, 0));
+  }
+  for (i = 0; i <= 24; i += 6){
+    el('line', {x1:X(i), x2:X(i), y1:BOT, y2:BOT+5, stroke:'var(--axis)', 'stroke-width':1}, svg);
+    el('text', {x:X(i), y:BOT+20, 'text-anchor':'middle', 'font-size':13, fill:'var(--ink2)'}, svg, (i < 10 ? '0' : '') + i + ':00');
+  }
+  el('line', {x1:L, x2:R, y1:BOT, y2:BOT, stroke:'var(--axis)', 'stroke-width':1.5}, svg);
+  el('line', {x1:L, x2:L, y1:TOP, y2:BOT, stroke:'var(--axis)', 'stroke-width':1.5}, svg);
+  el('text', {x:(L+R)/2, y:288, 'text-anchor':'middle', 'font-size':13, 'font-weight':600, fill:'var(--ink)'}, svg, 'Hora del día');
+  el('text', {x:14, y:(TOP+BOT)/2, 'text-anchor':'middle', 'font-size':13, 'font-weight':600, fill:'var(--ink)', transform:'rotate(-90 14 '+((TOP+BOT)/2)+')'}, svg, 'Temperatura (°C)');
+  el('text', {x:R, y:304, 'text-anchor':'end', 'font-size':11, fill:'var(--muted)'}, svg, 'forma de la curva: esquema');
+
+  var shade = el('path', {fill:'var(--sun)', opacity:.4, stroke:'none'}, svg);
+  var curve = el('path', {fill:'none', stroke:'var(--s1)', 'stroke-width':2.5, 'stroke-linejoin':'round'}, svg);
+  var bline = el('line', {x1:L, x2:R, stroke:'var(--warn)', 'stroke-width':2, 'stroke-dasharray':'6 4'}, svg);
+  var bTxt = el('text', {x:R-4, 'text-anchor':'end', 'font-size':13, 'font-weight':700, fill:'var(--warn)'}, svg, 'Tb');
+  var pMax = el('circle', {r:5, fill:'var(--ink)', stroke:'var(--surface)', 'stroke-width':2}, svg);
+  var pMin = el('circle', {r:5, fill:'var(--ink)', stroke:'var(--surface)', 'stroke-width':2}, svg);
+  var tMax = el('text', {'font-size':12, 'font-weight':700, fill:'var(--ink)', 'text-anchor':'middle'}, svg, 'Tmáx');
+  var tMin = el('text', {'font-size':12, 'font-weight':700, fill:'var(--ink)', 'text-anchor':'middle'}, svg, 'Tmín');
+
+  // Curva esquemática: coseno de Tmín (06:00) a Tmáx (14:00) y de vuelta a Tmín a las 06:00 siguientes
+  function temp(h, mx, mn){
+    var t = h < 6 ? h + 24 : h;
+    if (t <= 14) return mn + (mx - mn) * (1 - Math.cos(Math.PI * (t - 6) / 8)) / 2;
+    return mx - (mx - mn) * (1 - Math.cos(Math.PI * (t - 14) / 16)) / 2;
+  }
+
+  var sMax = document.getElementById('t6max'), sMin = document.getElementById('t6min'), sB = document.getElementById('t6b');
+  var s1 = { mx: 15, mn: 8, b: 10 };
+  function upd1(){
+    var mx = s1.mx, mn = s1.mn, b = s1.b, h;
+    var d = '', sh = 'M' + X(0).toFixed(1) + ' ' + Y(b).toFixed(1);
+    for (h = 0; h <= 24.001; h += 0.1){
+      var T = temp(Math.min(h, 24), mx, mn);
+      d += (h === 0 ? 'M' : ' L') + X(h).toFixed(1) + ' ' + Y(T).toFixed(1);
+      sh += ' L' + X(h).toFixed(1) + ' ' + Y(Math.max(T, b)).toFixed(1);
+    }
+    sh += ' L' + X(24).toFixed(1) + ' ' + Y(b).toFixed(1) + ' Z';
+    curve.setAttribute('d', d); shade.setAttribute('d', sh);
+    bline.setAttribute('y1', Y(b)); bline.setAttribute('y2', Y(b));
+    bTxt.setAttribute('y', Y(b) - 5);
+    pMax.setAttribute('cx', X(14)); pMax.setAttribute('cy', Y(mx));
+    pMin.setAttribute('cx', X(6)); pMin.setAttribute('cy', Y(mn));
+    tMax.setAttribute('x', X(14)); tMax.setAttribute('y', Y(mx) - 9);
+    tMin.setAttribute('x', X(6)); tMin.setAttribute('y', Y(mn) + 19);
+    var media = (mx + mn) / 2, dd = Math.max(0, media - b);
+    setText('t6maxo', fmt(mx, 1) + ' °C'); setText('t6mino', fmt(mn, 1) + ' °C'); setText('t6bo', fmt(b, 1) + ' °C');
+    setText('t6med', fmt(media, 1)); setText('t6dd', fmt(dd, 1));
+    sMax.value = mx; sMin.value = mn; sB.value = b;
+    var av = document.getElementById('t6aviso');
+    if (mx > b && dd === 0){
+      av.hidden = false;
+      setText('t6avisotxt', 'El promedio da 0, pero la curva pasa horas sobre la base: es el caso en que el método subestima (Lalić, p. 305).');
+    } else { av.hidden = true; setText('t6avisotxt', ''); }
+  }
+  sMax.addEventListener('input', function(){ s1.mx = parseFloat(sMax.value); if (s1.mn > s1.mx) s1.mn = s1.mx; upd1(); });
+  sMin.addEventListener('input', function(){ s1.mn = parseFloat(sMin.value); if (s1.mn > s1.mx) s1.mx = s1.mn; upd1(); });
+  sB.addEventListener('input', function(){ s1.b = parseFloat(sB.value); upd1(); });
+  upd1();
+
+  // ---------- Lámina 2: mismo café, otra altitud ----------
+  var sAlt = document.getElementById('t6alt');
+  function upd2(){
+    var A = parseFloat(sAlt.value);
+    var tm = 29.42 - 0.0061 * A, dd = tm - 10, dias = 2836 / dd;
+    setText('t6alto', fmt(A, 0) + ' m');
+    setText('t6tm', fmt(tm, 1)); setText('t6ddd', fmt(dd, 1)); setText('t6dias', fmt(dias, 0));
+    document.getElementById('t6fill').style.width = Math.min(100, dias / 400 * 100) + '%';
+  }
+  sAlt.addEventListener('input', upd2);
+  upd2();
+
+  // ---------- Lámina 3: reloj de la mosca ----------
+  var sT = document.getElementById('t6T');
+  function upd3(){
+    var T = parseFloat(sT.value), dias = 250 / (T - 13.5);
+    setText('t6To', fmt(T, 1) + ' °C');
+    setText('t6gen', fmt(dias, 1));
+    document.getElementById('t6fill3').style.width = Math.min(100, dias / 180 * 100) + '%';
+  }
+  sT.addEventListener('input', upd3);
+  upd3();
+})();
+</script>
+</body>
+</html>
